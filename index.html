@@ -1168,6 +1168,21 @@
   }
   .hchart-month-none{ color:var(--ink-soft); background:none; padding:2px 0; }
   .hchart-month-dot{ flex:none; width:6px; height:6px; border-radius:50%; }
+  .tv-grid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+  .tv-tile{ position:relative; background:#fff; border-radius:14px; box-shadow:0 0 0 1px #F0E0DB, 0 2px 4px rgba(120,60,40,.08); padding:8px 4px 7px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:3px; cursor:pointer; min-width:0; font-family:'Inter',sans-serif; }
+  .tv-tile.open{ box-shadow:0 0 0 2px #C0392B, 0 3px 8px rgba(120,60,40,.18); }
+  .tv-tile svg{ width:52px; height:52px; display:block; }
+  .tv-score{ position:absolute; top:4px; right:4px; }
+  .tv-score .variety-score{ font-size:9.5px; padding:1px 4px; }
+  .tv-name{ font-size:12px; font-weight:700; color:#3A2C28; line-height:1.15; min-height:28px; display:flex; align-items:center; justify-content:center; overflow-wrap:anywhere; }
+  .tv-meta{ display:flex; flex-wrap:wrap; justify-content:center; gap:3px; }
+  .tv-meta i{ font-style:normal; font-size:10.5px; font-weight:600; border-radius:6px; padding:1px 5px; }
+  .tv-ty-in{ background:#E8F1FB; color:#2F5E8E; } .tv-ty-d{ background:#FBEFDF; color:#8A5A1E; } .tv-ty-sd{ background:#EFE8F8; color:#5E3F8E; }
+  .tv-dtm{ background:#EEF6E4; color:#3D6B22; } .tv-f1{ background:#F4F0EE; color:#6b5a55; }
+  .tv-google{ margin-top:3px; font-size:11px; font-weight:600; color:#3A62B8 !important; text-decoration:none; border:1px solid #D5DEF0; border-radius:999px; padding:3px 10px; background:#F7F9FE; }
+  .tv-sheet{ grid-column:1 / -1; margin:0 !important; padding:8px 11px 10px !important; }
+  .tv-sheet .ft-prof-t{ display:flex; align-items:center; gap:6px; font-weight:700; margin-bottom:4px; }
+  .tv-close{ margin-left:auto; border:none; background:#F1ECEA; color:#6b5a55; width:26px; height:26px; border-radius:999px; font-size:13px; cursor:pointer; }
   .bio-sym{ font-style:normal; font-size:.95em; line-height:1; }
   .bio-sym-lg{ font-size:20px; }
   .bio-pop{ position:absolute; z-index:60; pointer-events:none; background:#fff; border-radius:16px; padding:10px 14px; box-shadow:0 10px 28px rgba(20,20,60,.35); font-family:Inter,sans-serif; min-width:170px; transform:translateX(-50%); text-align:left; }
@@ -1189,6 +1204,7 @@
   .ur-sheet h3{ margin:0 0 6px; font:700 17px Inter,sans-serif; color:#3A2C28; }
   .ur-l{ font-size:11.5px; font-weight:700; color:#7A5236; margin:10px 0 5px; text-transform:uppercase; letter-spacing:.04em; }
   .ur-in{ width:100%; box-sizing:border-box; border:1px solid #E5D6D0; border-radius:12px; padding:10px 12px; font:16px Inter,sans-serif; color:#3A2C28; background:#FFFBF9; }
+  .ur-text{ display:block; resize:none; overflow:hidden; min-height:48px; line-height:1.35; white-space:pre-wrap; overflow-wrap:anywhere; }
   .ur-strip{ display:flex; gap:6px; overflow-x:auto; padding:2px 0 6px; -webkit-overflow-scrolling:touch; }
   .ur-day{ flex:none; width:60px; border-radius:12px; padding:6px 2px 5px; text-align:center; border:2px solid transparent; font:11px Inter,sans-serif; color:#3A2C28; cursor:pointer; }
   .ur-day b{ display:block; font-size:17px; line-height:1.15; }
@@ -3786,6 +3802,70 @@
   .crop-suggest .cs-use{ display:flex; align-items:center; gap:8px; margin-top:8px; font-weight:600; color:#3E6B2F; }
   /* Garden Beds: "What's in Each Bed" button, same shape as My Bed Setup, in green */
   #bgSumBox{ margin:12px 0 6px !important; }
+  /* Garden Beds: ☀️ Sun & Shade */
+  #tab-beds #bgSunHead{ background:linear-gradient(180deg,#FFFBE6 0%,#FCEBA8 48%,#F6D66B 100%) !important; border:1px solid #DDB443 !important; color:#7A5600 !important; }
+  /* shade slider on the beds diagram */
+  .shade-bar{ display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #F0E3C6; border-radius:14px; padding:8px 10px; margin:8px 0; font-family:'Inter',sans-serif; box-shadow:0 2px 6px rgba(0,0,0,.06); }
+  @media (max-width:640px){ .shade-bar{ margin-right:40px; } }
+  .shade-tg{ flex:none; font-size:20px; line-height:1; padding:6px 7px; border-radius:12px; border:1px solid #E5D6D0; background:#F6F2EF; cursor:pointer; filter:grayscale(.7); opacity:.75; }
+  .shade-tg[aria-pressed="true"]{ background:linear-gradient(180deg,#FFFBE6,#F6D66B); border-color:#DDB443; filter:none; opacity:1; box-shadow:0 2px 0 rgba(150,110,20,.25); }
+  .shade-mid{ flex:1; min-width:0; }
+  .shade-mid small{ display:block; font-size:10px; color:#7a6a65; font-weight:700; letter-spacing:.03em; }
+  .shade-mid input{ width:100%; margin:4px 0 0; }
+  .shade-mid input:disabled{ opacity:.4; }
+  .shade-bar b{ flex:none; font-size:13px; color:#3A2C28; min-width:54px; text-align:right; }
+  .bg-bed{ position:relative; }
+  #bgScroll{ position:relative; }
+  /* room under the beds for the sun to travel through */
+  #bgScroll.shade-on{ height:calc(var(--bg-win-h, 60vh) + 46px) !important; }
+  #shadeSunLayer{ position:absolute; left:0; top:0; pointer-events:none; z-index:8; }
+  #shadeSunLayer svg{ position:absolute; left:0; top:0; overflow:visible; }
+  #shadeSunLayer em{ position:absolute; transform:translate(-50%,-50%); font:700 9.5px 'Inter',sans-serif; font-style:normal; color:#8A6200; background:rgba(255,255,255,.85); border-radius:6px; padding:0 4px; white-space:nowrap; }
+  #shadeSunLayer b{ position:absolute; transform:translate(-50%,-50%); font-size:22px; line-height:1; font-weight:400; }
+  .shade-ov{ position:absolute; inset:0; display:flex; flex-direction:column; pointer-events:none; z-index:6; border-radius:inherit; overflow:hidden; }
+  .shade-ov i{ flex:1; }
+  .sun-row{ display:flex; align-items:stretch; gap:6px; }
+  .sun-row > .bg-tools{ flex:1; min-width:0; }
+  #tab-beds .sun-tile{ flex:none; width:80px; border-radius:16px; padding:6px 4px 5px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; box-shadow:0 3px 0 rgba(150,110,20,.22), 0 4px 10px rgba(0,0,0,.08); }
+  .sun-ic{ position:relative; display:block; width:50px; height:36px; }
+  .sun-ic svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .sun-ic b{ position:absolute; left:50%; top:-1px; transform:translateX(-50%); font-size:20px; line-height:1; font-weight:400; }
+  .sun-ic-a .sa-tree{ position:absolute; left:6px; bottom:3px; font-style:normal; font-size:27px; line-height:1; }
+  .sun-ic-a .sa-sun{ position:absolute; left:auto; right:1px; top:-2px; transform:none; font-size:19px; line-height:1; font-weight:400; }
+  .sun-tx{ font:700 11.5px/1.1 'Inter',sans-serif; color:#6B4A00; text-align:center; }
+  .sun-modal{ display:none; position:fixed; inset:0; background:rgba(40,30,50,.45); z-index:9000; align-items:flex-end; justify-content:center; }
+  .sun-modal.open{ display:flex; }
+  .sun-sheet{ width:100%; max-width:620px; max-height:92vh; overflow-y:auto; -webkit-overflow-scrolling:touch; box-sizing:border-box; background:#fff; border-radius:20px 20px 0 0; padding:12px 14px 24px; box-shadow:0 -8px 30px rgba(0,0,0,.2); }
+  .sun-top{ position:sticky; top:-12px; z-index:2; display:flex; align-items:center; justify-content:space-between; background:#fff; padding:6px 0 8px; margin-top:-6px; border-bottom:1px solid #F0E6DA; font:700 17px 'Inter',sans-serif; color:#3A2C28; }
+  .sun-top button{ border:none; background:#F1ECEA; color:#5a4a45; width:32px; height:32px; border-radius:999px; font-size:15px; cursor:pointer; }
+  #bgSun{ font-family:'Inter',sans-serif; color:#3A2C28; }
+  .sun-card{ background:#fff; border-radius:14px; padding:10px 4px 12px; border-bottom:1px dashed #E3CFB2; }
+  .sun-card:last-child{ border-bottom:none; }
+  .sun-h3{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-weight:700; font-size:15px; margin-bottom:3px; }
+  .sun-h3 input[type=date]{ margin-left:auto; font:13px Inter,sans-serif; border:1px solid #E5D6D0; border-radius:10px; padding:4px 6px; background:#FFFBF9; color:#3A2C28; }
+  .sun-sub{ font-size:12px; color:#7a6a65; margin-bottom:6px; line-height:1.4; }
+  .sun-tl{ display:flex; align-items:center; gap:6px; margin:5px 0; }
+  .sun-tl b{ width:44px; font-size:12px; flex:none; }
+  .sun-bar{ flex:1; display:flex; height:16px; border-radius:5px; overflow:hidden; }
+  .sun-bar i{ flex:1; }
+  .sun-tl span{ width:38px; text-align:right; font-size:12px; font-weight:700; flex:none; }
+  .sun-ticks{ display:flex; justify-content:space-between; margin:0 44px 0 50px; font-size:9.5px; color:#7a6a65; }
+  .sun-lg{ display:flex; flex-wrap:wrap; gap:4px 10px; font-size:10.5px; color:#6b5a55; margin-top:6px; }
+  .sun-lg i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
+  .sun-hm{ display:grid; grid-template-columns:44px repeat(12, minmax(0,1fr)); gap:2px; font-size:10px; text-align:center; }
+  .sun-hm div{ padding:5px 0; border-radius:4px; }
+  .sun-hm .h{ font-weight:700; color:#7a6a65; }
+  .sun-hm .cur{ box-shadow:inset 0 0 0 2px #3A2C28; }
+  .sun-hm .h.cur{ box-shadow:none; color:#3A2C28; text-decoration:underline; }
+  .sun-water{ background:#EAF3FB; border-radius:12px; padding:10px; font-size:13px; line-height:1.45; }
+  .sun-tr{ display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px; padding:7px 0; border-top:1px dashed #E5D6D0; }
+  .sun-tr small{ color:#7a6a65; }
+  .sun-tr em{ flex:none; font-style:normal; background:#F1ECEA; border-radius:999px; padding:4px 10px; font-size:11.5px; cursor:pointer; }
+  .sun-edit{ border-top:1px dashed #E5D6D0; padding:8px 0; }
+  .sun-edit-g{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+  .sun-edit-g label{ font-size:11px; font-weight:700; color:#7A5236; display:flex; flex-direction:column; gap:3px; }
+  .sun-edit-hint{ font-size:11px; color:#7a6a65; margin-top:4px; }
+  .sun-add{ margin-top:8px; width:100%; padding:10px; border-radius:12px; border:1px dashed #C9A57E; background:#FFFBF2; color:#7A5236; font:600 13px Inter,sans-serif; cursor:pointer; }
   #tab-beds #bgSumHead{ background:linear-gradient(180deg,#F1FCE9 0%,#D1F3BA 48%,#B6E694 100%) !important; border:1px solid #8CC46A !important; color:#3E6B2F !important; }
   #bgSumHead:active{ box-shadow:0 1px 0 #ABCF98, 0 2px 4px rgba(62,107,47,.18) !important; }
   #tab-beds #bgSumHead .bgsz-now{ color:#5D8A4C !important; }
@@ -4626,13 +4706,18 @@
           <div class="bg-compass" id="bgCompass" role="img" aria-label="Compass: north is at the top"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28.6" fill="#FFFDF8" stroke="#8A5A2B" stroke-width="1.4"/><circle cx="30" cy="30" r="22.2" fill="none" stroke="#E3CFB2" stroke-width=".7"/><g stroke="#B8916A" stroke-width=".7" stroke-linecap="round"><line x1="36.63" y1="5.27" x2="36.99" y2="3.92"/><line x1="42.80" y1="7.83" x2="43.50" y2="6.62"/><line x1="47.39" y1="12.61" x2="49.09" y2="10.91"/><line x1="52.17" y1="17.20" x2="53.38" y2="16.50"/><line x1="54.73" y1="23.37" x2="56.08" y2="23.01"/><line x1="54.73" y1="36.63" x2="56.08" y2="36.99"/><line x1="52.17" y1="42.80" x2="53.38" y2="43.50"/><line x1="47.39" y1="47.39" x2="49.09" y2="49.09"/><line x1="42.80" y1="52.17" x2="43.50" y2="53.38"/><line x1="36.63" y1="54.73" x2="36.99" y2="56.08"/><line x1="23.37" y1="54.73" x2="23.01" y2="56.08"/><line x1="17.20" y1="52.17" x2="16.50" y2="53.38"/><line x1="12.61" y1="47.39" x2="10.91" y2="49.09"/><line x1="7.83" y1="42.80" x2="6.62" y2="43.50"/><line x1="5.27" y1="36.63" x2="3.92" y2="36.99"/><line x1="5.27" y1="23.37" x2="3.92" y2="23.01"/><line x1="7.83" y1="17.20" x2="6.62" y2="16.50"/><line x1="12.61" y1="12.61" x2="10.91" y2="10.91"/><line x1="17.20" y1="7.83" x2="16.50" y2="6.62"/><line x1="23.37" y1="5.27" x2="23.01" y2="3.92"/></g><polygon points="39.55,20.45 30.00,26.80 30,30" fill="#C9B79E"/><polygon points="39.55,20.45 33.20,30.00 30,30" fill="#A8957A"/><polygon points="39.55,39.55 33.20,30.00 30,30" fill="#C9B79E"/><polygon points="39.55,39.55 30.00,33.20 30,30" fill="#A8957A"/><polygon points="20.45,39.55 30.00,33.20 30,30" fill="#C9B79E"/><polygon points="20.45,39.55 26.80,30.00 30,30" fill="#A8957A"/><polygon points="20.45,20.45 26.80,30.00 30,30" fill="#C9B79E"/><polygon points="20.45,20.45 30.00,26.80 30,30" fill="#A8957A"/><polygon points="30.00,11.00 27.17,27.17 30,30" fill="#E0614D"/><polygon points="30.00,11.00 32.83,27.17 30,30" fill="#A93226"/><polygon points="49.00,30.00 32.83,27.17 30,30" fill="#7A6552"/><polygon points="49.00,30.00 32.83,32.83 30,30" fill="#5A4636"/><polygon points="30.00,49.00 32.83,32.83 30,30" fill="#7A6552"/><polygon points="30.00,49.00 27.17,32.83 30,30" fill="#5A4636"/><polygon points="11.00,30.00 27.17,32.83 30,30" fill="#7A6552"/><polygon points="11.00,30.00 27.17,27.17 30,30" fill="#5A4636"/><circle cx="30" cy="30" r="2.2" fill="#FFFDF8" stroke="#5A4636" stroke-width=".9"/><g font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="11" text-anchor="middle" dominant-baseline="central"><text x="30" y="8.2" fill="#B03A2E">N</text><text x="52" y="30.4" fill="#5A4636">E</text><text x="30" y="52" fill="#5A4636">S</text><text x="8" y="30.4" fill="#5A4636">W</text></g></svg></div>
           <button type="button" class="bg-collapse" id="bgCollapse">▲ Hide crops</button></div>
         <div class="bg-gardens" id="bgGardens" hidden></div>
-        <div class="bg-tools" id="bgTools"></div>
+        <div class="sun-row"><button type="button" class="sun-tile" id="bgSunHead" aria-expanded="false" aria-label="Sun Exposure" title="Sun Exposure"><span class="sun-ic sun-ic-a" aria-hidden="true"><svg viewBox="0 0 50 38"><rect x="3" y="32.5" width="44" height="2" rx="1" fill="#8A6A4A"/><path d="M16 33 L3 33 L1 36.5 L14 36.5 Z" fill="#6F7E9E" opacity=".75"/></svg><i class="sa-tree">🌳</i><b class="sa-sun">☀️</b></span><span class="sun-tx">Sun Exposure</span></button><div class="bg-tools" id="bgTools"></div></div>
         <div class="bg-hint" id="bgHint" hidden></div>
         <div class="bg-panel" id="bgPanel" hidden></div>
       </div>
       <div class="bg-stopbar" id="bgStopbar"><span id="bgStopText"></span><button type="button" id="bgStopBtn">✋ Done</button></div>
       <div class="bg-scroll" id="bgScroll" style="--bgc:26px;"><div class="bg-stage" id="bgStage"><div class="bg-topband" id="bgTopband"></div><div class="bg-inner" id="bgInner"></div></div>
 </div>
+      <div class="shade-bar" id="shadeBar">
+        <button type="button" class="shade-tg" id="shadeTg" aria-pressed="false" title="Show the shade on the beds">🌳☀️</button>
+        <div class="shade-mid"><small id="shadeLbl">SHADE ON THE BEDS · OFF</small><input type="range" id="shadeSlider" min="6.5" max="19" step="0.25" value="12" disabled aria-label="Time of day"></div>
+        <b id="shadeT">—</b>
+      </div>
       <div class="bg-zoomctl" id="bgZoomCtl"><button type="button" id="bgZoomOut" aria-label="Zoom out">−</button><span id="bgZoomVal">100%</span><button type="button" id="bgZoomIn" aria-label="Zoom in">+</button></div>
       <!-- Garden Beds buttons: 3 per row, Save last. Their panels open full width below. -->
       <div class="bg-actions bg-grid6">
@@ -4645,6 +4730,9 @@
       </div>
       <div class="bgsz bgsum-box" id="bgSumBox">
         <div class="bgsz-body"><div id="bgSummary" class="bg-summary-under"></div></div>
+      </div>
+      <div class="sun-modal" id="bgSunBox" role="dialog" aria-label="Sun Exposure">
+        <div class="sun-sheet"><div class="sun-top"><b>☀️ Sun Exposure</b><button type="button" id="sunClose" aria-label="Close">✕</button></div><div id="bgSun"></div></div>
       </div>
       <div id="bgSaves" class="bg-saves" hidden></div>
       <div class="bgsz" id="bgSize">
@@ -6054,8 +6142,8 @@ const SEASONS = {
       dates:[[{a:"Start (direct)", m:10, d:23, m2:10, d2:25}]],
       note:"Moved up from the Nov 1-2 leaf window to Oct 23-25 — away all of November."},
     {slug:"spinach", name:"Spinach", shape:"leaf", color:C.greenDark,
-      dates:[[{a:"Start (direct)", m:12, d:17, m2:12, d2:18}],[{a:"Start (direct)", m:1, d:4, m2:1, d2:5}]],
-      note:"Leaf crop. Tampa window Dec 11–21 (Nov 19–29 skipped — away). Sow in the Dec 16–19 leaf window (best Dec 17–18), then again Jan 3–5 for a steady harvest. First cutting late Jan. Suggested variety: Space F1."},
+      dates:[[{a:"Start (direct)", m:12, d:7, m2:12, d2:9}],[{a:"Start (direct)", m:1, d:4, m2:1, d2:5}]],
+      note:"Leaf crop. Tampa window Dec 1–21 (Nov 19–29 skipped — away). Sow Dec 7–9 (Leaf days; Dec 9 Leaf until 7pm), then again Jan 3–5 for a steady harvest. First cutting mid-to-late Jan. Suggested variety: Space F1."},
     {slug:"radishes", name:"Radishes", shape:"circle", color:C.pinkRed,
       dates:[[{a:"Start (direct)", m:10, d:27}],[{a:"Start (direct)", m:10, d:29}]]},
     {slug:"beets", name:"Beets", shape:"circle", color:C.magenta,
@@ -6902,6 +6990,7 @@ async function fillCropVarieties(card, slug){
   const clean = n => String(n).replace(/\([^)]*\)/g, "").replace(/[❤️]/g, "").replace(/\s+/g, " ").trim();
   const row = (ic, k, v) => v ? `<div class="ft-prof-row"><span>${ic} ${k}</span><b>${fertEsc(v)}</b></div>` : "";
   const open = cropOpenProf[slug] || "";
+  if(slug === "tomatoes"){ tomatoVarietyTiles(box, names, list, scoreOf, crop, part, clean, row); return; }
   box.innerHTML = names.map(n => {
     const p = cropProfileFor(slug, n), nm = clean(n), id = p ? p.v[0] : cropVarKey(n);
     const sc = scoreOf[id] ? ` <span class="variety-score pv-score" style="background:${scoreColor(scoreOf[id])}" title="Your score: ${scoreOf[id]} out of 10">⭐${scoreOf[id]}</span>` : "";
@@ -6923,6 +7012,69 @@ async function fillCropVarieties(card, slug){
     if(d.open){ box.querySelectorAll("details[data-pv]").forEach(x => { if(x !== d && x.open) x.open = false; }); cropOpenProf[slug] = d.dataset.pv; }
     else if(cropOpenProf[slug] === d.dataset.pv) cropOpenProf[slug] = "";
   }));
+}
+/* Tomatoes only: "Your Tomato varieties" as picture tiles — the drawn tomato
+   (real color & shape), name, plant type, days to maturity, F1, and a
+   Google seed search. Type/days you logged when sowing come first; the
+   app's variety info fills any gaps. Tap a tile to open its full sheet
+   right under that row. */
+function tomatoVarietyTiles(box, names, list, scoreOf, crop, part, clean, row){
+  const slug = "tomatoes";
+  const keyOf = n => { const p = cropProfileFor(slug, n); return p ? p.v[0] : cropVarKey(n); };
+  const TYPE_FULL = { IN:"Indeterminate", D:"Determinate", SD:"Semi-determinate" };
+  const logged = {};
+  list.forEach(v => {
+    if(!v || typeof v !== "object" || !v.name) return;
+    const k = keyOf(v.name), m = logged[k] || (logged[k] = {});
+    if(v.type && !m.type) m.type = TYPE_FULL[v.type] || v.type;
+    if(v.dtm && !m.dtm) m.dtm = String(v.dtm);
+    if(v.f1) m.f1 = true;
+  });
+  const lk = n => String(n).toLowerCase().replace(/[^a-z0-9]/g, "");
+  const common = n => { const c = typeof COMMON_TOMATO_VARIETIES !== "undefined" ? COMMON_TOMATO_VARIETIES : {}; const k = lk(clean(n)); return c[clean(n).toLowerCase()] || Object.values(c).find(v => lk(v.name) === k) || null; };
+  const typeFromText = t => /semi/i.test(t) ? "Semi-determinate" : /indeterminate/i.test(t) ? "Indeterminate" : /determinate/i.test(t) ? "Determinate" : "";
+  const daysFromText = t => { const m = String(t || "").match(/(\d+)(?:\s*[–-]\s*(\d+))?/); return m ? (m[2] ? `${m[1]}–${m[2]}` : m[1]) : ""; };
+  const EXTRA_TYPE = { yellowfloridaeverglades:"Indeterminate", everglades:"Indeterminate" };
+  const items = names.map(n => {
+    const k = keyOf(n), p = cropProfileFor(slug, n), c = common(n), m = logged[k] || {};
+    const type = m.type || (c && c.type) || typeFromText(p && p.plant) || EXTRA_TYPE[lk(clean(n))] || EXTRA_TYPE[k] || "";
+    const dtm = m.dtm || (c && c.dtm) || daysFromText(p && p.days);
+    return { n, k, p, type, dtm, f1: !!(m.f1 || (c && c.f1)) };
+  });
+  const sheet = it => {
+    const nm = clean(it.n), p = it.p;
+    if(p) return `${row("📍", "Origin", p.origin)}${row(part[0], part[1], p.fruit)}${row("😋", "Flavor", p.flavor)}${row("📅", "Days", p.days)}${row("🌱", "Plant", p.plant)}${row("💡", "Tip", p.tip)}
+      ${(p.src || []).length ? `<div class="ft-prof-src">${p.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${fertEsc(t)}</a>`).join(" · ")}</div>` : ""}`;
+    const g = cropAboutFor(slug, crop);
+    return g ? `${row("📍", "Origin", g.origin)}${row(g.ic || part[0], g.part || part[1], g.fruit)}${row("😋", "Flavor", g.flavor)}${row("📅", "Days", g.days)}${row("🌱", "Plant", g.plant)}${row("💡", "Tip", g.tip)}
+      <div class="ft-prof-src">General info for ${fertEsc(crop)} — no sheet for '${fertEsc(nm)}' yet.</div>` : `<div class="ft-prof-src">No sheet for '${fertEsc(nm)}' yet.</div>`;
+  };
+  const TY = { "Indeterminate":["in","Indeterminate"], "Determinate":["d","Determinate"], "Semi-determinate":["sd","Semi-det."] };
+  const draw = () => {
+    const open = cropOpenProf[slug] || "", COLS = 3;
+    const openIdx = items.findIndex(it => it.k === open);
+    const rowEnd = openIdx < 0 ? -1 : Math.min(items.length - 1, Math.floor(openIdx / COLS) * COLS + COLS - 1);
+    box.innerHTML = `<div class="tv-grid">` + items.map((it, i) => {
+      const nm = clean(it.n), ty = TY[it.type];
+      const sc = scoreOf[it.k] ? `<span class="variety-score pv-score" style="background:${scoreColor(scoreOf[it.k])}" title="Your score: ${scoreOf[it.k]} out of 10">⭐${scoreOf[it.k]}</span>` : "";
+      const tile = `<div class="tv-tile${it.k === open ? " open" : ""}" data-pv="${fertEsc(it.k)}" role="button" tabindex="0" aria-expanded="${it.k === open}">
+        ${sc ? `<div class="tv-score">${sc}</div>` : ""}${tomatoPicSVG(nm, false)}
+        <div class="tv-name">${fertEsc(nm)}</div>
+        <div class="tv-meta">${ty ? `<i class="tv-ty-${ty[0]}">${ty[1]}</i>` : ""}${it.dtm ? `<i class="tv-dtm">${fertEsc(it.dtm)} days</i>` : ""}${it.f1 ? `<i class="tv-f1">F1</i>` : ""}</div>
+        <a class="tv-google" href="${varietySearchUrl(nm, crop)}" target="_blank" rel="noopener" title="Search Google for ${fertEsc(nm)} seeds">🔍 Google</a>
+      </div>`;
+      const sh = i === rowEnd ? `<div class="tv-sheet ft-prof"><div class="ft-prof-t"><span class="pv-ic">🍅</span> ${fertEsc(clean(items[openIdx].n))}<button type="button" class="tv-close" aria-label="Close">✕</button></div>${sheet(items[openIdx])}</div>` : "";
+      return tile + sh;
+    }).join("") + `</div>`;
+    box.querySelectorAll(".tv-google").forEach(a => a.addEventListener("click", e => e.stopPropagation()));
+    box.querySelectorAll(".tv-tile").forEach(t => {
+      const go = () => { cropOpenProf[slug] = cropOpenProf[slug] === t.dataset.pv ? "" : t.dataset.pv; draw(); };
+      t.addEventListener("click", go);
+      t.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+    });
+    const cl = box.querySelector(".tv-close"); if(cl) cl.addEventListener("click", () => { cropOpenProf[slug] = ""; draw(); });
+  };
+  draw();
 }
 // Redraw every "Your … varieties" list (e.g. after a score changes).
 function refreshVarietyLists(){
@@ -12312,7 +12464,7 @@ function renderLedger(fromRefresh){
         <div class="ledger-icon">${cropIcon(x, x.sectionKey)}</div>
         <div class="ledger-mid">
           <div class="name">${x.name}</div>
-          <div class="action">${CROP_BIO_TYPE[x.slug] ? `<span class="bio-sym" title="${CROP_BIO_TYPE[x.slug].charAt(0).toUpperCase() + CROP_BIO_TYPE[x.slug].slice(1)} crop">${bioSym(CROP_BIO_TYPE[x.slug])}</span> ` : ""}${x.action}${away ? ` <span class="away-tag"><span class="bln" aria-hidden="true"></span> Away</span>` : ""}</div>
+          <div class="action">${x.action}${away ? ` <span class="away-tag"><span class="bln" aria-hidden="true"></span> Away</span>` : ""}</div>
         </div>
         ${doneHit ? `<span class="logged-check ledger-done" title="Done — ${MONTHS[doneHit.getMonth()]} ${doneHit.getDate()}">🌱</span>` : ""}<div class="ledger-when">${when}</div>
       </div>`;
@@ -17102,13 +17254,16 @@ async function renderBedGrid(){
     const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h")) || 112;
     const tab = document.querySelector("nav.tabbar");
     const zc = document.getElementById("bgZoomCtl");
-    const h = Math.max(220, Math.round(vh - top - (box ? boxH + 12 : 0) - (tab ? tab.offsetHeight : 70) - 14 - (zc ? zc.offsetHeight + 6 : 0)));
+    // leave room for the shade bar (and, while it's on, the sun's strip under the beds)
+    const sb = document.getElementById("shadeBar"), sbH = sb ? sb.offsetHeight + 16 : 0, sunH = (typeof SHADE_ON !== "undefined" && SHADE_ON) ? 46 : 0;
+    const h = Math.max(220, Math.round(vh - top - (box ? boxH + 12 : 0) - (tab ? tab.offsetHeight : 70) - 14 - (zc ? zc.offsetHeight + 6 : 0) - sbH - sunH));
     if(Math.abs(h - lastH) < 2) return;
     lastH = h;
     scroll.style.setProperty("--bg-win-h", h + "px");
     if(window.bgApplyView) window.bgApplyView();
   };
   window.addEventListener("resize", () => fitWindow());
+  window.bgFitWindow = () => fitWindow(true);
   window.addEventListener("orientationchange", () => setTimeout(() => fitWindow(true), 300));
   if(window.ResizeObserver && box) new ResizeObserver(() => fitWindow()).observe(box);
   document.querySelector('.tabbtn[data-tab="beds"]')?.addEventListener("click", () => setTimeout(() => fitWindow(true), 30));
@@ -19770,14 +19925,13 @@ function urRowHTML(x){
   let icon = `<span class="plant-icon" style="background:#FCE4EF">📌</span>`;
   if(hit){ try{ icon = cropIcon({ ...hit.p, slug:r.slug }, hit.sectionKey); }catch(e){} }
   const when = x.diff === 0 ? "Today" : x.diff === 1 ? "Tomorrow" : `in ${x.diff}d`;
-  const dayTypes = getDayBioTypes(x.d.getFullYear(), x.d.getMonth() + 1, x.d.getDate());
   return `
       <div class="ledger-row${type ? ` bio-${type}` : ""} ur-row" data-rem="${fertEsc(r.id)}">
         <div class="ledger-date">${MONTHS[x.d.getMonth()]} ${x.d.getDate()}<span class="dow">${DOW[x.d.getDay()]}</span></div>
         <div class="ledger-icon">${icon}</div>
         <div class="ledger-mid">
           <div class="name">${fertEsc(name)}<span class="ur-pin" title="Your reminder">📌</span></div>
-          <div class="action">${dayTypes.length ? `<span class="bio-sym" title="${dayTypes.join(" / ")} day">${dayTypes.map(bioSym).join("")}</span> ` : ""}${fertEsc(r.text)}</div>
+          <div class="action">${fertEsc(r.text)}</div>
         </div>
         <div class="ledger-when">${when}</div>
       </div>`;
@@ -19812,7 +19966,7 @@ function urOpen(id){
     <div class="ur-l">Crop</div>
     <select class="ur-in" id="urCrop"${locked ? " disabled" : ""}><option value="">— No crop (general reminder) —</option>${crops.map(c => `<option value="${fertEsc(c.slug)}"${c.slug === slug ? " selected" : ""}>${fertEsc(c.name)}</option>`).join("")}</select>
     <div class="ur-l">What to do</div>
-    <input class="ur-in" id="urText" placeholder="e.g. Re-sow — poor germination" value="${editing ? fertEsc(editing.text) : ""}"${locked ? " disabled" : ""}>
+    <textarea class="ur-in ur-text" id="urText" rows="2" placeholder="e.g. Re-sow — poor germination"${locked ? " disabled" : ""}>${editing ? fertEsc(editing.text) : "Start (direct)"}</textarea>
     <div class="ur-l">Pick a day · Biodynamic Calendar</div>
     <div class="ur-strip" id="urStrip"></div>
     <input type="date" class="ur-in" id="urDate" value="${selDate}" style="margin-top:4px"${locked ? " disabled" : ""}>
@@ -19855,6 +20009,10 @@ function urOpen(id){
     const sel = $("#urStrip .ur-day.sel"); if(sel && !draw.scrolled){ sel.scrollIntoView({ block:"nearest", inline:"center" }); draw.scrolled = true; }
   };
   draw();
+  // "What to do" grows to show every line as you type.
+  const txt = $("#urText");
+  const grow = () => { txt.style.height = "auto"; txt.style.height = (txt.scrollHeight + 2) + "px"; };
+  txt.addEventListener("input", grow); grow();
   const close = () => back.remove();
   back.addEventListener("click", e => { if(e.target === back) close(); });
   $("#urCancel").addEventListener("click", close);
@@ -19882,6 +20040,313 @@ function urOpen(id){
   if(btn){ if(READ_ONLY) btn.hidden = true; else btn.addEventListener("click", e => { e.stopPropagation(); urOpen(null); }); }
   urLoad().then(urRefresh);
 })();
+/* ---------------- ☀️ Sun & Shade (Garden Beds) ----------------
+   Works out the real sun path over Odessa, FL for any day, and where the
+   trees' shadows fall on the 4 beds (beds run north–south, Bed 4 on the
+   east side). Trees are estimates from the drone photo (Dec 2026): live
+   oaks ~75 ft tall, ~40 ft east of the beds. Edit them and everything
+   recalculates. Saved under `sunShadeTrees` (synced).
+   Model: each canopy is an ellipsoid; a spot on a bed is in sun when the
+   line to the sun misses every canopy (canopies reach near the ground, like
+   live oaks' low branches). Sun under 8° counts as too low. */
+const SUN_LAT = 28.19, SUN_LON = -82.59;
+const SUN_DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+// Bed layout (feet): 4 beds, ~4 ft wide on ~8 ft centers, ~45 ft long; x east, y north.
+const SUN_BEDS = [1, 2, 3, 4].map(i => ({ i, x: -(4 - i) * 8, y0: 0, y1: 45 }));
+const SUN_BOX = { x0: -26, x1: 2, y0: 0, y1: 45 }, SUN_CX = -12, SUN_CY = 22.5;
+const SUN_DEFAULT_TREES = () => [
+  { id:"t1", name:"Big live oak (southeast)", dir:"SE",  dist:40, height:75, width:62 },
+  { id:"t2", name:"Live oaks (east / northeast)", dir:"ENE", dist:45, height:75, width:60 },
+  { id:"t3", name:"Tree line toward the pasture (east)", dir:"E", dist:70, height:45, width:30, row:140 },
+  { id:"t4", name:"Queen palm (south end)", dir:"S", dist:6, height:30, width:14 }
+];
+let SUN_TREES = null, sunTime = null, sunDate = null, sunEditing = null;
+async function sunLoad(){
+  try{ const r = await window.storage.get("sunShadeTrees", false); SUN_TREES = r ? JSON.parse(r.value) : null; }catch(e){ SUN_TREES = null; }
+  if(!Array.isArray(SUN_TREES)) SUN_TREES = SUN_DEFAULT_TREES();
+}
+async function sunStore(){ try{ await window.storage.set("sunShadeTrees", JSON.stringify(SUN_TREES), false); }catch(e){} try{ shadeRefresh(); }catch(e){} }
+function sunPos(date, hour){
+  const start = new Date(date.getFullYear(), 0, 0), n = Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 864e5);
+  const tz = -date.getTimezoneOffset() / 60; // device time zone (EST/EDT in Odessa)
+  const g = 2 * Math.PI / 365 * (n - 1 + (hour - 12) / 24);
+  const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const ha = ((hour * 60 + eqt + 4 * SUN_LON - 60 * tz) / 4 - 180) * Math.PI / 180, phi = SUN_LAT * Math.PI / 180;
+  const zen = Math.acos(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(ha));
+  let az = Math.acos(Math.max(-1, Math.min(1, (Math.sin(phi) * Math.cos(zen) - Math.sin(dec)) / (Math.cos(phi) * Math.sin(zen))))) * 180 / Math.PI;
+  az = ha > 0 ? (az + 180) % 360 : (540 - az) % 360;
+  return { alt: 90 - zen * 180 / Math.PI, az };
+}
+// Tree → canopy ellipsoid. "dist" is from the nearest bed edge, in that direction.
+function sunCanopies(){
+  return (SUN_TREES || []).map(t => {
+    const b = SUN_DIRS.indexOf(t.dir) * 22.5 * Math.PI / 180, dx = Math.sin(b), dy = Math.cos(b);
+    const tx = dx > 1e-6 ? (SUN_BOX.x1 - SUN_CX) / dx : dx < -1e-6 ? (SUN_BOX.x0 - SUN_CX) / dx : Infinity;
+    const ty = dy > 1e-6 ? (SUN_BOX.y1 - SUN_CY) / dy : dy < -1e-6 ? (SUN_BOX.y0 - SUN_CY) / dy : Infinity;
+    const r = Math.min(tx, ty) + (Number(t.dist) || 0), h = Number(t.height) || 0, w = Number(t.width) || 10;
+    // A row of trees (tree line, hedge, building) is stretched sideways to its length.
+    const along = Math.max(w, Number(t.row) || 0);
+    const palm = /palm/i.test(t.name || ""); // palms: leaves only at the top
+    return { t, x: SUN_CX + dx * r, y: SUN_CY + dy * r, zc: palm ? h * 0.85 : h * 0.55, rh: w / 2, rp: along / 2, rv: Math.max(4, h * (palm ? 0.15 : 0.5)), sb: dx, cb: dy };
+  });
+}
+function sunBlocked(px, py, alt, az, cans){
+  const ca = Math.cos(alt * Math.PI / 180), d = [Math.sin(az * Math.PI / 180) * ca, Math.cos(az * Math.PI / 180) * ca, Math.sin(alt * Math.PI / 180)];
+  for(const c of cans){
+    // tree frame: radial (toward the tree's direction) and sideways
+    const ox = px - c.x, oy = py - c.y;
+    const o = [(ox * c.sb + oy * c.cb) / c.rh, (ox * c.cb - oy * c.sb) / c.rp, (1 - c.zc) / c.rv];
+    const dd = [(d[0] * c.sb + d[1] * c.cb) / c.rh, (d[0] * c.cb - d[1] * c.sb) / c.rp, d[2] / c.rv];
+    const a = dd[0] ** 2 + dd[1] ** 2 + dd[2] ** 2, b = 2 * (o[0] * dd[0] + o[1] * dd[1] + o[2] * dd[2]), cc = o[0] ** 2 + o[1] ** 2 + o[2] ** 2 - 1;
+    const disc = b * b - 4 * a * cc; if(disc < 0) continue;
+    if((-b + Math.sqrt(disc)) / (2 * a) > 0) return true;
+  }
+  return false;
+}
+function sunLit(bed, date, hour, cans, y0, y1){
+  const { alt, az } = sunPos(date, hour); if(alt <= 8) return -1;
+  const a = y0 == null ? bed.y0 : y0, b = y1 == null ? bed.y1 : y1, N = 10; let lit = 0;
+  for(let k = 0; k < N; k++) if(!sunBlocked(bed.x, a + (b - a) * (k + .5) / N, alt, az, cans)) lit++;
+  return lit / N;
+}
+function sunHoursFor(bed, date, cans){ let s = 0; for(let h = 5; h < 20; h += .25){ const f = sunLit(bed, date, h, cans); if(f > 0) s += f * .25; } return s; }
+const sunFmtH = h => { const hh = Math.floor(h + 1e-6), mm = Math.round((h - hh) * 60); return `${(hh + 11) % 12 + 1}${mm ? ":" + String(mm).padStart(2, "0") : ""}${hh >= 12 ? "pm" : "am"}`; };
+const sunISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function sunColor(v){ const t = Math.max(0, Math.min(1, (v - 5) / 7)), a = [124, 138, 168], c = [246, 201, 69]; return `rgb(${a.map((x, i) => Math.round(x + (c[i] - x) * t)).join(",")})`; }
+function sunMapSVG(D, cans){
+  // Beds fill the picture; trees and the sun sit around the edge in their real direction.
+  const W = 360, H = 410, BX0 = 92, BX1 = 268, BY0 = 84, BY1 = 330, N = 18;
+  const bw = 33, gap = (BX1 - BX0 - 4 * bw) / 3, segH = (BY1 - BY0) / N;
+  const sp = sunPos(D, sunTime), up = sp.alt > 8;
+  const cx = (BX0 + BX1) / 2, cy = (BY0 + BY1) / 2;
+  // point on the frame around the beds for a compass bearing
+  const edge = (deg, pad) => {
+    const b = deg * Math.PI / 180, dx = Math.sin(b), dy = -Math.cos(b);
+    const hx = (BX1 - BX0) / 2 + pad, hy = (BY1 - BY0) / 2 + pad;
+    const t = Math.min(Math.abs(dx) > 1e-6 ? hx / Math.abs(dx) : Infinity, Math.abs(dy) > 1e-6 ? hy / Math.abs(dy) : Infinity);
+    return [cx + dx * t, cy + dy * t];
+  };
+  let m = `<rect x="${BX0 - 14}" y="${BY0 - 30}" width="${BX1 - BX0 + 28}" height="${BY1 - BY0 + 44}" rx="14" fill="#EEF4E4"/>`;
+  SUN_BEDS.forEach((b, k) => {
+    const x = BX0 + k * (bw + gap);
+    m += `<rect x="${x - 3}" y="${BY0 - 3}" width="${bw + 6}" height="${BY1 - BY0 + 6}" rx="6" fill="#B08A64"/>`;
+    for(let s = 0; s < N; s++){
+      // segment s counts from the north end (top)
+      const yN = b.y1 - (b.y1 - b.y0) * s / N, yS = b.y1 - (b.y1 - b.y0) * (s + 1) / N;
+      const f = sunLit(b, D, sunTime, cans, yS, yN);
+      const c = f < 0 ? "#2E3550" : f > .7 ? "#F6C945" : f > .3 ? "#C9B77A" : "#7C8AA8";
+      m += `<rect x="${x}" y="${BY0 + s * segH}" width="${bw}" height="${segH - 1}" rx="2" fill="${c}"/>`;
+    }
+    m += `<text x="${x + bw / 2}" y="${BY0 - 12}" font-size="14" font-weight="800" text-anchor="middle" fill="#5a3d24">Bed ${b.i}</text>`;
+  });
+  // trees as small markers on the frame
+  cans.forEach(c => {
+    const deg = SUN_DIRS.indexOf(c.t.dir) * 22.5, [tx, ty] = edge(deg, 34);
+    const ic = /palm/i.test(c.t.name || "") ? "🌴" : "🌳";
+    const short = String(c.t.name || "").replace(/\s*\(.*\)\s*/, "").replace(/toward the pasture/i, "").trim().slice(0, 16);
+    m += `<text x="${tx}" y="${ty + 6}" font-size="20" text-anchor="middle">${ic}</text><text x="${tx}" y="${ty + 20}" font-size="8.5" font-weight="600" text-anchor="middle" fill="#2F5E2B">${short}</text>`;
+  });
+  // sun on the frame, with a dashed line to the beds
+  if(sp.alt > 0){
+    let [sx, sy] = edge(sp.az, 62); sx = Math.max(18, Math.min(W - 18, sx)); sy = Math.max(18, Math.min(H - 18, sy));
+    m += `<line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#E0A800" stroke-width="2" stroke-dasharray="5 4" opacity="${up ? 1 : .4}"/><circle cx="${sx}" cy="${sy}" r="15" fill="#FFF3C4" stroke="#E0A800"/><text x="${sx}" y="${sy + 7}" font-size="20" text-anchor="middle">${up ? "☀️" : "🌅"}</text>`;
+  }
+  m += `<text x="10" y="18" font-size="12" font-weight="700" fill="#5a6a4a">N ↑</text>`;
+  m += `<text x="14" y="${cy}" font-size="10" fill="#4C7A9A" transform="rotate(-90 14 ${cy})" text-anchor="middle">lake · west</text>`;
+  return m;
+}
+function sunRender(){
+  const el = document.getElementById("bgSun"); if(!el || !SUN_TREES) return;
+  const cans = sunCanopies();
+  const day = sunDate || new Date(); const D = new Date(day.getFullYear(), day.getMonth(), day.getDate());
+  let sr = null, ss = null; for(let h = 5; h < 20; h += 1 / 60){ const a = sunPos(D, h).alt; if(a > -0.83){ if(sr === null) sr = h; ss = h; } }
+  const T0 = 6.5, T1 = 19, step = .25;
+  const rows = [...SUN_BEDS].reverse().map(b => {
+    let segs = "", clear = null, hrs = 0;
+    for(let h = T0; h < T1; h += step){
+      const f = sunLit(b, D, h, cans);
+      if(f > 0) hrs += f * step;
+      if(h < 12.5 && f >= 0 && f < .7) clear = h + step;
+      segs += `<i style="background:${f < 0 ? "#2E3550" : f > .7 ? "#F6C945" : f > .3 ? "#C9B77A" : "#7C8AA8"}"></i>`;
+    }
+    return { b, segs, hrs, clear };
+  });
+  const clears = rows.map(r => r.clear).filter(x => x != null);
+  const isToday = sunISO(D) === sunISO(new Date());
+  if(sunTime == null) sunTime = isToday ? Math.min(Math.max(new Date().getHours() + new Date().getMinutes() / 60, 8), 17.5) : 9.5;
+  const map = sunMapSVG(D, cans);
+  // year grid
+  const MN = ["J","F","M","A","M","J","J","A","S","O","N","D"], Y = D.getFullYear();
+  const grid = [...SUN_BEDS].reverse().map(b => ({ b, v: MN.map((_, m) => sunHoursFor(b, new Date(Y, m, 21), cans)) }));
+  // watering
+  const nowH = SUN_BEDS.map(b => sunHoursFor(b, D, cans)), juneH = SUN_BEDS.map(b => sunHoursFor(b, new Date(Y, 5, 21), cans));
+  const avg = a => a.reduce((x, y) => x + y, 0) / a.length, ratio = avg(nowH) / avg(juneH);
+  const lo = Math.round(Math.min(...nowH)), hi = Math.round(Math.max(...nowH)), jun = Math.round(avg(juneH));
+  const mName = MONTHS_FULL[D.getMonth()];
+  const water = ratio < .7 ? `Water <b>much less often</b> than in summer. Check the soil 2 inches down first, and water only when it's dry.`
+    : ratio < .88 ? `Water <b>a little less often</b> than in midsummer. Check the soil 2 inches down before watering.`
+    : `Close to full summer sun. Keep your <b>regular watering</b>, more in hot, dry spells.`;
+  const locked = t => !READ_ONLY && t.at && isEntryLocked(t.at);
+  const treeRow = t => sunEditing === t.id ? `
+    <div class="sun-edit" data-id="${fertEsc(t.id)}">
+      <input class="ur-in" data-f="name" value="${fertEsc(t.name)}" placeholder="Tree name">
+      <div class="sun-edit-g">
+        <label>Direction<select class="ur-in" data-f="dir">${SUN_DIRS.map(d => `<option${d === t.dir ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+        <label>Distance (ft)<input class="ur-in" data-f="dist" type="number" inputmode="numeric" value="${t.dist}"></label>
+        <label>Height (ft)<input class="ur-in" data-f="height" type="number" inputmode="numeric" value="${t.height}"></label>
+        <label>Width (ft)<input class="ur-in" data-f="width" type="number" inputmode="numeric" value="${t.width}"></label>
+        <label>Row length (ft)<input class="ur-in" data-f="row" type="number" inputmode="numeric" value="${t.row || ""}" placeholder="single tree"></label>
+      </div>
+      <div class="sun-edit-hint">Distance = from the nearest bed edge to the trunk. Row length is for a line of trees, a hedge or a building; leave it empty for one tree.</div>
+      <div class="ur-btns"><button type="button" class="ur-del" data-act="del">Delete</button><button type="button" class="ur-cancel" data-act="cancel">Cancel</button><button type="button" class="ur-save" data-act="save">Save</button></div>
+    </div>` : `<div class="sun-tr"><span>${fertEsc(t.name)}<br><small>${t.dir} · ~${t.height} ft tall · ~${t.dist} ft away · ${t.row ? `row ~${t.row} ft long` : `${t.width} ft wide`}</small></span>${READ_ONLY ? "" : locked(t) ? `<em title="Added over 48 hours ago — unlock with 🔒 in Save a copy">🔒</em>` : `<em data-edit="${fertEsc(t.id)}">✏️ Edit</em>`}</div>`;
+  el.innerHTML = `
+    <div class="sun-card"><div class="sun-h3">${isToday ? "Today" : "Day"} · ${DOW[D.getDay()]}, ${MONTHS[D.getMonth()]} ${D.getDate()}<input type="date" id="sunDate" value="${sunISO(D)}"></div>
+      <div class="sun-sub">Sunrise ${sunFmtH(sr)} · Sunset ${sunFmtH(ss)} · ${(ss - sr).toFixed(1)} h of daylight</div>
+      ${rows.map(r => `<div class="sun-tl"><b>Bed ${r.b.i}</b><div class="sun-bar">${r.segs}</div><span>${Math.round(r.hrs * 2) / 2} h</span></div>`).join("")}
+      <div class="sun-ticks"><span>7am</span><span>10</span><span>1pm</span><span>4</span><span>7</span></div>
+      <div class="sun-lg"><span><i style="background:#F6C945"></i>Sun</span><span><i style="background:#C9B77A"></i>Partly</span><span><i style="background:#7C8AA8"></i>Shade</span><span><i style="background:#2E3550"></i>Sun too low / night</span></div>
+      <div class="sun-sub" style="margin-top:6px">${clears.length ? `Shaded by the trees until about ${sunFmtH(Math.min(...clears))}${Math.max(...clears) - Math.min(...clears) >= .25 ? `–${sunFmtH(Math.max(...clears))}` : ""}, then sun.` : "In sun from early morning."}</div></div>
+    <div class="sun-card"><div class="sun-h3">Where the shade is · <span id="sunTimeLbl">${sunFmtH(Math.round(sunTime * 4) / 4)}</span></div>
+      <div class="sun-sub">Slide the time to watch the shadows move (north is up)</div>
+      <svg viewBox="0 0 360 410" width="100%" style="display:block"><rect width="360" height="410" fill="#F6F9F0" rx="12"/><g id="sunMapG">${map}</g></svg><div class="sun-lg" style="justify-content:center"><span><i style="background:#F6C945"></i>Sun</span><span><i style="background:#C9B77A"></i>Partly</span><span><i style="background:#7C8AA8"></i>Shade</span><span>🌳 trees shown by direction, not to scale</span></div>
+      <input type="range" id="sunSlider" min="6.5" max="19" step="0.25" value="${sunTime}" style="width:100%"></div>
+    <div class="sun-card"><div class="sun-h3">Sun hours through the year</div><div class="sun-sub">Hours of direct sun per day, mid-month, ${Y}</div>
+      <div class="sun-hm"><div></div>${MN.map((m, i) => `<div class="h${i === D.getMonth() ? " cur" : ""}">${m}</div>`).join("")}
+      ${grid.map(g => `<div class="h">Bed ${g.b.i}</div>${g.v.map((v, i) => `<div class="${i === D.getMonth() ? "cur" : ""}" style="background:${sunColor(v)}">${Math.round(v)}</div>`).join("")}`).join("")}</div>
+      <div class="sun-lg"><span><i style="background:${sunColor(5)}"></i>~5 h</span><span><i style="background:${sunColor(8.5)}"></i>~8 h</span><span><i style="background:${sunColor(12)}"></i>12 h</span></div></div>
+    <div class="sun-card"><div class="sun-h3">💧 Watering</div><div class="sun-water">${mName}: the beds get about <b>${lo === hi ? lo : `${lo}–${hi}`} h of sun</b>${D.getMonth() === 5 ? " — their sunniest time of year" : `, compared with about <b>${jun} h in June</b>`}. ${water}</div></div>
+    <div class="sun-card"><div class="sun-h3">🌳 What casts the shade</div><div class="sun-sub">Estimated from your drone photo. Edit if something's off.</div>
+      ${SUN_TREES.map(treeRow).join("")}
+      ${READ_ONLY ? "" : `<button type="button" class="sun-add" id="sunAddTree">+ Add a tree or building</button>`}
+      <div class="sun-sub" style="margin-top:8px">Beds are taken as ~45 ft long, running north–south, Bed 4 on the east side. Estimates, not measurements.</div></div>`;
+  const $s = id => el.querySelector("#" + id);
+  $s("sunDate").addEventListener("change", e => { if(e.target.value){ const [y, m, d] = e.target.value.split("-").map(Number); sunDate = new Date(y, m - 1, d); sunTime = null; sunRender(); } });
+  $s("sunSlider").addEventListener("input", e => { sunTime = Number(e.target.value); $s("sunMapG").innerHTML = sunMapSVG(D, cans); $s("sunTimeLbl").textContent = sunFmtH(sunTime); });
+  el.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => { sunEditing = b.dataset.edit; sunRender(); }));
+  const add = $s("sunAddTree"); if(add) add.addEventListener("click", () => { const t = { id:"t" + Date.now().toString(36), name:"New tree", dir:"E", dist:30, height:40, width:30, at:Date.now() }; SUN_TREES.push(t); sunEditing = t.id; sunRender(); });
+  const ed = el.querySelector(".sun-edit");
+  if(ed){
+    const t = SUN_TREES.find(x => x.id === ed.dataset.id);
+    ed.querySelector('[data-act="cancel"]').addEventListener("click", () => { sunEditing = null; sunRender(); });
+    ed.querySelector('[data-act="save"]').addEventListener("click", async () => {
+      ed.querySelectorAll("[data-f]").forEach(i => { const f = i.dataset.f; t[f] = f === "name" || f === "dir" ? i.value.trim() || t[f] : Math.max(0, Number(i.value) || 0); });
+      if(!t.at) t.at = Date.now();
+      sunEditing = null; await sunStore(); sunRender();
+    });
+    ed.querySelector('[data-act="del"]').addEventListener("click", async () => {
+      const idx = SUN_TREES.indexOf(t); if(idx < 0) return;
+      SUN_TREES.splice(idx, 1); sunEditing = null; await sunStore(); sunRender();
+      try{ showUndoToast(`Removed ${t.name}`, async () => { SUN_TREES.splice(idx, 0, t); await sunStore(); sunRender(); }, "Undo"); }catch(e){}
+    });
+  }
+}
+/* Shade on the beds diagram: 🌳☀️ turns it on; the slider picks the time of
+   day (today). Each bed gets a see-through layer, one foot at a time —
+   darker where the trees shade it. Uses the Sun Exposure trees. */
+let SHADE_ON = false, SHADE_T = 12, shadeBusy = false;
+function shadeDraw(){
+  const beds = [...document.querySelectorAll("#bgInner .bg-bed")];
+  if(!SHADE_ON || !SUN_TREES){ beds.forEach(el => el.querySelector(".shade-ov")?.remove()); document.getElementById("shadeSunLayer")?.remove(); return; }
+  shadeBusy = true;
+  const cans = sunCanopies(), now = new Date(), D = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const len = (typeof BG_COLS === "number" && BG_COLS > 0) ? BG_COLS : 44;
+  beds.forEach((el, k) => {
+    const bed = SUN_BEDS[k]; if(!bed){ el.querySelector(".shade-ov")?.remove(); return; }
+    let ov = el.querySelector(".shade-ov");
+    if(!ov){ ov = document.createElement("div"); ov.className = "shade-ov"; ov.setAttribute("aria-hidden", "true"); el.appendChild(ov); }
+    let h = "";
+    for(let s = 0; s < len; s++){ // top of the bed = north end
+      const yN = len - s, yS = len - s - 1, f = sunLit({ ...bed, y0:0, y1:len }, D, SHADE_T, cans, yS, yN);
+      h += `<i style="background:${f < 0 ? "rgba(20,24,50,.55)" : f > .7 ? "rgba(255,214,90,.16)" : f > .3 ? "rgba(60,70,110,.25)" : "rgba(40,50,95,.45)"}"></i>`;
+    }
+    ov.innerHTML = h;
+  });
+  document.getElementById("shadeT").textContent = sunFmtH(SHADE_T);
+  shadeSun(D);
+  setTimeout(() => { shadeBusy = false; }, 0);
+}
+// The sun and its dashed line, placed around the beds in the sun's real direction.
+function shadeSun(D){
+  // Drawn on the white card around the beds (the visible part of it), so the sun sits in the margin.
+  const box = document.getElementById("bgScroll"), beds = [...document.querySelectorAll("#bgInner .bg-bed")];
+  if(!box || !beds.length) return;
+  let layer = document.getElementById("shadeSunLayer");
+  if(!layer){ layer = document.createElement("div"); layer.id = "shadeSunLayer"; layer.setAttribute("aria-hidden", "true"); box.appendChild(layer);
+    box.addEventListener("scroll", () => { if(SHADE_ON) shadeSun(new Date()); }, { passive:true }); }
+  const sr = box.getBoundingClientRect(), W = box.clientWidth, H = box.clientHeight;
+  layer.style.left = box.scrollLeft + "px"; layer.style.top = box.scrollTop + "px";
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  beds.forEach(b => { const r = b.getBoundingClientRect(); x0 = Math.min(x0, r.left - sr.left); y0 = Math.min(y0, r.top - sr.top); x1 = Math.max(x1, r.right - sr.left); y1 = Math.max(y1, r.bottom - sr.top); });
+  const sp = sunPos(D, SHADE_T);
+  if(sp.alt <= 0){ layer.innerHTML = ""; return; }
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, b = sp.az * Math.PI / 180, dx = Math.sin(b), dy = -Math.cos(b);
+  const hx = (x1 - x0) / 2 + 24, hy = (y1 - y0) / 2 + 24;
+  const t = Math.min(Math.abs(dx) > 1e-6 ? hx / Math.abs(dx) : Infinity, Math.abs(dy) > 1e-6 ? hy / Math.abs(dy) : Infinity);
+  const R = 15, sx = Math.max(R + 2, Math.min(W - R - 2, cx + dx * t)), sy = Math.max(R + 2, Math.min(H - R - 16, cy + dy * t)); // room for the time under it
+  const up = sp.alt > 8;
+  layer.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#E0A800" stroke-width="2.5" stroke-dasharray="6 5" opacity="${up ? 1 : .45}"/><circle cx="${sx}" cy="${sy}" r="${R}" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.5"/></svg><b style="left:${sx}px;top:${sy}px">${up ? "☀️" : "🌅"}</b><em style="left:${sx}px;top:${sy + R + 8}px">${sunFmtH(SHADE_T)}</em>`;
+}
+function shadeRefresh(){ if(SHADE_ON) shadeDraw(); }
+(function(){
+  const tg = document.getElementById("shadeTg"), sl = document.getElementById("shadeSlider"), lbl = document.getElementById("shadeLbl");
+  if(!tg || !sl) return;
+  tg.addEventListener("click", async () => {
+    SHADE_ON = !SHADE_ON;
+    tg.setAttribute("aria-pressed", SHADE_ON ? "true" : "false");
+    const scr = document.getElementById("bgScroll");
+    if(scr){ scr.classList.toggle("shade-on", SHADE_ON); try{ window.bgFitWindow && window.bgFitWindow(); }catch(e){}
+    }
+    sl.disabled = !SHADE_ON;
+    lbl.textContent = SHADE_ON ? "SHADE ON THE BEDS · TODAY" : "SHADE ON THE BEDS · OFF";
+    if(SHADE_ON){
+      if(!SUN_TREES) await sunLoad();
+      const n = new Date(); SHADE_T = Math.min(19, Math.max(6.5, Math.round((n.getHours() + n.getMinutes() / 60) * 4) / 4));
+      sl.value = SHADE_T;
+    } else document.getElementById("shadeT").textContent = "—";
+    shadeDraw();
+  });
+  sl.addEventListener("input", () => { SHADE_T = Number(sl.value); shadeDraw(); });
+  // the beds redraw when crops change — put the shade back on top
+  const inner = document.getElementById("bgInner");
+  if(inner) new MutationObserver(() => { if(SHADE_ON && !shadeBusy) requestAnimationFrame(() => { if(!shadeBusy) shadeDraw(); }); }).observe(inner, { childList:true, subtree:true });
+})();
+// Sun Exposure pop-up: ✕ or tapping outside the sheet closes it.
+function sunClosePop(){ const box = document.getElementById("bgSunBox"); if(!box) return; box.classList.remove("open"); const h = document.getElementById("bgSunHead"); if(h) h.setAttribute("aria-expanded", "false"); }
+document.getElementById("sunClose")?.addEventListener("click", sunClosePop);
+document.getElementById("bgSunBox")?.addEventListener("click", e => { if(e.target.id === "bgSunBox") sunClosePop(); });
+// Garden Beds: only one panel open at a time. Tapping any other button on the
+// page (or a tab at the bottom) closes whatever is open — What's in Each Bed,
+// My Garden's Log, My Bed Setup, Add a New Garden and Sun Exposure.
+const BG_PANELS = [
+  { head:"bgSumHead",  box:"bgSumBox", kind:"open" },
+  { head:"bgLogBtn",   box:"bgSaves",  kind:"hidden" },
+  { head:"bgSizeHead", box:"bgSize",   kind:"open", extra:["bgSzDel"] },
+  { head:"bgNewHead",  box:"bgNew",    kind:"open" },
+  { head:"bgSunHead",  box:"bgSunBox", kind:"open" }
+];
+document.addEventListener("click", e => {
+  const btn = e.target.closest && e.target.closest("button, [role=button], .tabbtn");
+  if(!btn || !(btn.closest("#tab-beds") || btn.closest(".tabbtn") || btn.closest("#bgSunBox"))) return;
+  BG_PANELS.forEach(pn => {
+    const box = document.getElementById(pn.box), head = document.getElementById(pn.head);
+    if(!box) return;
+    const isOpen = pn.kind === "open" ? box.classList.contains("open") : !box.hidden;
+    if(!isOpen) return;
+    // the panel's own button, anything inside the panel, or its extras keep it open
+    if(btn === head || box.contains(btn) || (pn.extra || []).some(id => { const x = document.getElementById(id); return x && (x === btn || x.contains(btn)); })) return;
+    if(pn.kind === "open") box.classList.remove("open"); else box.hidden = true;
+    if(head) head.setAttribute("aria-expanded", "false");
+  });
+}, true);
+document.getElementById("bgSunHead")?.addEventListener("click", async () => {
+  const box = document.getElementById("bgSunBox"), on = !box.classList.contains("open");
+  if(on && box.parentNode !== document.body) document.body.appendChild(box); // pop-up above everything
+  box.classList.toggle("open", on);
+  document.getElementById("bgSunHead").setAttribute("aria-expanded", on ? "true" : "false");
+  if(on){ if(!SUN_TREES) await sunLoad(); sunDate = null; sunTime = null; sunRender(); }
+});
 </script>
 <script>
 /* ---------------- Add snapshot of next year's calendar ----------------
