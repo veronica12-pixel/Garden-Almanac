@@ -1168,6 +1168,42 @@
   }
   .hchart-month-none{ color:var(--ink-soft); background:none; padding:2px 0; }
   .hchart-month-dot{ flex:none; width:6px; height:6px; border-radius:50%; }
+  .bio-sym{ font-style:normal; font-size:.95em; line-height:1; }
+  .bio-sym-lg{ font-size:20px; }
+  .bio-pop{ position:absolute; z-index:60; pointer-events:none; background:#fff; border-radius:16px; padding:10px 14px; box-shadow:0 10px 28px rgba(20,20,60,.35); font-family:Inter,sans-serif; min-width:170px; transform:translateX(-50%); text-align:left; }
+  .bio-pop::after{ content:""; position:absolute; left:var(--arrow-x, 50%); bottom:-8px; margin-left:-8px; border:8px solid transparent; border-bottom:0; border-top-color:#fff; }
+  .bio-pop.below::after{ bottom:auto; top:-8px; border-top:0; border-bottom:8px solid #fff; }
+  .bio-pop h5{ margin:0 0 6px; font:700 13px Inter,sans-serif; color:#3A2C28; }
+  .bio-pop .bp-r{ display:flex; align-items:center; gap:10px; margin:4px 0; }
+  .bio-pop .bp-e{ font-size:34px; line-height:1; }
+  .bio-pop b{ display:block; font-size:14px; }
+  .bio-pop small{ display:block; font-size:12px; color:#6b5a55; }
+  .bio-pop .bp-none{ font-size:12.5px; color:#6b5a55; }
+  .cal-day.pop-on{ outline:3px solid #fff; transform:scale(1.06); position:relative; z-index:2; }
+  .ledger-row .action .bio-sym{ font-size:12px; }
+  .ur-add{ display:inline-flex; align-items:center; margin-left:6px; padding:2px 9px; border-radius:999px; border:1px solid #E0B9CC; background:#FFF4F9; color:#8A3E63; font:600 13px Inter,sans-serif; vertical-align:middle; cursor:pointer; box-shadow:0 2px 0 rgba(138,62,99,.15); }
+  .read-only .ur-add, body.read-only .ur-add{ display:none; }
+  .ur-pin{ font-size:13px; margin-left:3px; }
+  .ur-back{ position:fixed; inset:0; background:rgba(40,30,50,.45); display:flex; align-items:flex-end; justify-content:center; z-index:9000; }
+  .ur-sheet{ width:100%; max-width:560px; max-height:92vh; overflow-y:auto; box-sizing:border-box; background:#fff; border-radius:20px 20px 0 0; padding:16px 14px 22px; font-family:Inter,sans-serif; box-shadow:0 -8px 30px rgba(0,0,0,.2); }
+  .ur-sheet h3{ margin:0 0 6px; font:700 17px Inter,sans-serif; color:#3A2C28; }
+  .ur-l{ font-size:11.5px; font-weight:700; color:#7A5236; margin:10px 0 5px; text-transform:uppercase; letter-spacing:.04em; }
+  .ur-in{ width:100%; box-sizing:border-box; border:1px solid #E5D6D0; border-radius:12px; padding:10px 12px; font:16px Inter,sans-serif; color:#3A2C28; background:#FFFBF9; }
+  .ur-strip{ display:flex; gap:6px; overflow-x:auto; padding:2px 0 6px; -webkit-overflow-scrolling:touch; }
+  .ur-day{ flex:none; width:60px; border-radius:12px; padding:6px 2px 5px; text-align:center; border:2px solid transparent; font:11px Inter,sans-serif; color:#3A2C28; cursor:pointer; }
+  .ur-day b{ display:block; font-size:17px; line-height:1.15; }
+  .ur-day i{ display:block; font-style:normal; font-size:10px; margin-top:2px; font-weight:600; }
+  .ur-day small{ display:block; font-size:9px; opacity:.8; }
+  .ur-day.sel{ border-color:#3A2C28; box-shadow:0 2px 6px rgba(0,0,0,.22); }
+  .ur-day.best{ outline:2px dashed #a6362c; outline-offset:-5px; }
+  .ur-tip{ font-size:12.5px; color:#3A4A2A; background:#EEF6E4; border-radius:10px; padding:7px 10px; margin-top:8px; line-height:1.4; }
+  .ur-lock{ font-size:12.5px; color:#6B3550; background:#FCE4EF; border-radius:10px; padding:7px 10px; margin-top:4px; }
+  .ur-btns{ display:flex; gap:8px; margin-top:14px; }
+  .ur-btns button{ flex:1; padding:12px; border-radius:12px; border:none; font:700 15px Inter,sans-serif; cursor:pointer; }
+  .ur-btns .ur-cancel{ background:#F1ECEA; color:#5a4a45; }
+  .ur-btns .ur-save{ background:#C0392B; color:#fff; }
+  .ur-btns .ur-del{ flex:0 0 auto; background:#fff; color:#A13636; box-shadow:inset 0 0 0 1px #E8B4B4; }
+  .hchart-away{ flex-basis:100%; font-size:9.5px; line-height:1.25; color:#9A4F74; font-style:italic; margin-top:1px; }
   .hchart-month-dot.fruit{ background:var(--clay); }
   .hchart-month-dot.vegetable{ background:var(--sage); }
   .hchart-month-count{
@@ -2431,6 +2467,15 @@
   .fruit-tint:has(.fruit-del){ padding-right:1px; }
   .fruit-tint .fruit-del{ width:12px !important; height:12px !important; font-size:9px !important; line-height:1 !important; background:rgba(255,255,255,.6) !important; }
   .fruit-key .fruit-tint{ font-size:10.5px; }
+  /* tomato pictures (tomatoes only) */
+  .fruit-day .fruit-day-chips.tom-pics{ display:grid !important; grid-template-columns:repeat(auto-fill, minmax(74px, 1fr)); gap:6px !important; }
+  .fruit-day .fruit-day-chips.tom-pics::after{ content:none; }
+  .tom-tile{ position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; padding:5px 3px 5px; border-radius:12px; background:#fff; box-shadow:0 0 0 1px #F0E0DB; font-family:'Inter',sans-serif; }
+  .tom-tile.green{ background:#F1F8EC; box-shadow:0 0 0 1px #CFE5C2; }
+  .tom-tile svg{ width:44px; height:44px; display:block; }
+  .tom-tile .tom-name{ font-size:11px; line-height:1.15; font-weight:500; text-align:center; color:#3A2C28; overflow-wrap:anywhere; }
+  .tom-tile .fruit-del{ position:absolute; top:2px; right:2px; width:20px !important; height:20px !important; font-size:13px !important; line-height:1 !important; background:rgba(0,0,0,.06) !important; color:#7a6a65 !important; border-radius:999px !important; }
+  .fruit-key .tom-tile{ display:inline-flex; flex-direction:row; padding:2px 8px; font-size:10.5px; border-radius:6px; }
 
   /* Fruiting log list: same style as the sow-entry variety list. */
   .fruit-vlist{ margin-top:2px !important; }
@@ -4300,7 +4345,7 @@
     <section class="tab-panel active" id="tab-today">
       <div id="awayBanner" class="away-banner" hidden></div>
       <h2 class="section-title" style="margin-top:0; position:relative;">Coming Up<button type="button" class="away-plane away-off" id="awayPlane" aria-label="Away Mode" title="Away Mode"><span class="bln" aria-hidden="true"></span></button></h2>
-      <div class="sub">Sowing &amp; transplant dates in the weeks ahead</div>
+      <div class="sub">Sowing &amp; transplant dates in the weeks ahead <button type="button" class="ur-add" id="urAddBtn" aria-label="Add a reminder" title="Add a reminder">📌+</button></div>
       <div class="ledger" id="ledger"></div>
 
       <h2 class="section-title" style="margin-top:22px;">By Month</h2>
@@ -5782,6 +5827,65 @@ function applyVarietySourceEl(el, sourceList){
       if(otherCheck) otherInput.style.display = "none";
     }
   }
+}
+/* ---------- Tomato pictures for the fruit log (tomatoes only) ----------
+   Each variety drawn in its real ripe color and fruit shape (researched from
+   seed-company / UF-IFAS descriptions). Keys are matched as "contains" on the
+   letters+digits of the variety name, so hearts or "(new)" don't matter.
+   s = shape (round | plum | slicer | torch | pear | heart), z = relative size,
+   c = [main color, second color / stripes]. Unknown varieties: round, in the
+   variety's saved color (or red). */
+const TOMATO_PIC_INFO = [
+  ["blackstrawberry", { s:"heart",  z:.8,  c:["#5A2230","#7C2C2C"] }],
+  ["chocolatepear",   { s:"pear",   z:.78, c:["#6B3B22"] }],
+  ["yellowpear",      { s:"pear",   z:.72, c:["#F6C21C"] }],
+  ["redpear",         { s:"pear",   z:.72, c:["#D33A2C"] }],
+  ["redtorch",        { s:"torch",  z:.82, c:["#D0302A","#F2B630"] }],
+  ["sunsettorch",     { s:"torch",  z:.82, c:["#F08A24","#FFD84A"] }],
+  ["torch",           { s:"torch",  z:.82, c:["#D0302A","#F2B630"] }],
+  ["blackcherry",     { s:"round",  z:.72, c:["#5B2A2E"] }],
+  ["blackopal",       { s:"round",  z:.7,  c:["#3E1F2B"] }],
+  ["grappoli",        { s:"plum",   z:.66, c:["#D2362B"] }],
+  ["homestead",       { s:"slicer", z:1,   c:["#D33A2C"] }],
+  ["supersweet100",   { s:"round",  z:.62, c:["#DE3B2D"] }],
+  ["sweet100",        { s:"round",  z:.62, c:["#DE3B2D"] }],
+  ["sweetmillion",    { s:"round",  z:.62, c:["#E0402F"] }],
+  ["goldnugget",      { s:"round",  z:.66, c:["#F6C21C"] }],
+  ["sungold",         { s:"round",  z:.64, c:["#F39A1E"] }],
+  ["juliet",          { s:"plum",   z:.8,  c:["#D7352B"] }],
+  ["everglades",      { s:"round",  z:.42, c:["#F7D23A"] }],
+  ["orangepeach",     { s:"round",  z:.84, c:["#F5A54A","#F7C9A0"], fuzz:true }],
+  ["gardengem",       { s:"plum",   z:.86, c:["#D8392C"] }],
+  ["principeborghese",{ s:"plum",   z:.7,  c:["#D2362B"] }]
+];
+let TOMATO_PIC_UID = 0;
+function tomatoPicInfo(name){
+  const k = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const hit = TOMATO_PIC_INFO.find(([key]) => k.includes(key));
+  if(!hit) return null;
+  if(k.includes("yellow") && hit[0] !== "everglades" && hit[0] !== "yellowpear") return { ...hit[1], c:["#F6C21C"] };
+  return hit[1];
+}
+function tomatoPicSVG(name, green, fallbackHex){
+  const v = tomatoPicInfo(name) || { s:"round", z:.72, c:(fallbackHex && fallbackHex.length ? fallbackHex : ["#D33A2C"]) };
+  const id = "tpg" + (TOMATO_PIC_UID++), z = v.z;
+  const rgb = h => { h = String(h).replace("#", ""); if(h.length === 3) h = h.split("").map(c => c + c).join(""); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const lighten = h => "rgb(" + rgb(h).map(x => Math.round(x + (255 - x) * .35)).join(",") + ")";
+  const shade = h => "rgb(" + rgb(h).map(x => Math.round(x * .7)).join(",") + ")";
+  let main = v.c[0], two = v.c[1] || v.c[0];
+  if(green){ main = "#7DBA4E"; two = "#A9D47A"; }
+  const grad = `<defs><radialGradient id="${id}" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="${v.fuzz && !green ? two : lighten(main)}"/><stop offset=".55" stop-color="${main}"/><stop offset="1" stop-color="${shade(main)}"/></radialGradient></defs>`;
+  let body = "";
+  if(v.s === "round")  body = `<ellipse cx="20" cy="23" rx="15" ry="14" fill="url(#${id})"/>`;
+  if(v.s === "slicer") body = `<path d="M5 22c0-7 7-11 15-11s15 4 15 11-6 12-15 12S5 29 5 22z" fill="url(#${id})"/><path d="M13 13c-2 4-2 9 0 13M27 13c2 4 2 9 0 13M20 11v5" stroke="${shade(main)}" stroke-opacity=".35" fill="none" stroke-width="1.2"/>`;
+  if(v.s === "plum")   body = `<ellipse cx="20" cy="23" rx="11" ry="15" fill="url(#${id})"/>`;
+  if(v.s === "torch")  body = `<path d="M20 8c7 0 11 5 11 12 0 8-6 15-11 18C15 35 9 28 9 20 9 13 13 8 20 8z" fill="url(#${id})"/><path d="M14 13c-1 7 1 15 5 21M20 9c0 9 0 18 0 27M26 13c1 7-1 15-5 21" stroke="${two}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="${green ? .6 : .9}"/>`;
+  if(v.s === "pear")   body = `<path d="M20 9c4 0 5 4 5 7 0 3 7 6 7 13 0 6-5 9-12 9s-12-3-12-9c0-7 7-10 7-13 0-3 1-7 5-7z" fill="url(#${id})"/>`;
+  if(v.s === "heart")  body = `<path d="M20 37C13 32 7 25 7 18c0-5 3-8 7-8 3 0 5 1 6 3 1-2 3-3 6-3 4 0 7 3 7 8 0 7-6 14-13 19z" fill="url(#${id})"/>` + (green ? "" : `<path d="M9 15c3-3 8-3 11 0 3-3 8-3 11 0-3 2-8 3-11 1-3 2-8 1-11-1z" fill="#4C6B2A" opacity=".75"/>`);
+  const top = { slicer:11, pear:9, heart:13, torch:8, plum:8 }[v.s] || 9;
+  const calyx = `<g transform="translate(20 ${top})"><path d="M0 0l-6 -1 4 2-5 3 6-1-1 5 2-4 3 4-1-5 6 1-5-3 4-2-6 1z" fill="#3F7A2B"/><path d="M0 0v-4" stroke="#3F7A2B" stroke-width="1.6" stroke-linecap="round"/></g>`;
+  const shine = `<ellipse cx="15" cy="17" rx="3.2" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 15 17)"/>`;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${grad}<g transform="translate(20 22) scale(${z}) translate(-20 -22)">${body}${shine}${calyx}</g></svg>`;
 }
 const COMMON_TOMATO_VARIETIES = {
   "black strawberry": { name:"Black Strawberry", type:"Indeterminate", dtm:"60", colors:["Black","Red"], url:"https://www.rareseeds.com/tomato-black-strawberry" },
@@ -8231,6 +8335,13 @@ function buildHarvestByMonth(entries){
   return result;
 }
 
+// Small travel note inside the month box where a saved trip begins.
+function hchartAwayLine(year, month){
+  let trips = [];
+  try{ trips = (AWAY_TRIPS || []).filter(tr => { const d = awayParse(tr.from); return d.getFullYear() === year && d.getMonth() === month; }); }catch(e){ return ""; }
+  return trips.map(tr => `<span class="hchart-away">✈️ Away ${awayFmt(tr)}${tr.note ? ` (${fertEsc(tr.note)})` : ""} — tasks and harvests in those weeks may be missing</span>`).join("");
+}
+
 async function renderHarvestChart(){
   const el = document.getElementById("harvestChartBody");
   if(!el) return;
@@ -8246,14 +8357,14 @@ async function renderHarvestChart(){
     .filter(m => m.year > 2026 || (m.year === 2026 && m.month >= 6)); // month is 0-indexed, so 6 = July
 
   const boxesHTML = monthGroups.map(m => `
-    <div class="hchart-month-box hm-${m.month}${m.crops.length === 0 ? " empty" : ""}">
+    <div class="hchart-month-box hm-${m.month}${m.crops.length === 0 && !hchartAwayLine(m.year, m.month) ? " empty" : ""}">
       <div class="hchart-month-title">${MONTHS[m.month]} ${m.year}</div>
       <div class="hchart-month-crop-row">
         ${m.crops.length ? m.crops.map(c => `
           <span class="hchart-month-crop">
             <span class="hchart-month-dot ${c.kind}"></span>${c.name}${c.count > 1 ? `<span class="hchart-month-count">${c.count}</span>` : ""}
           </span>
-        `).join("") : `<span class="hchart-month-crop hchart-month-none">—</span>`}
+        `).join("") : `<span class="hchart-month-crop hchart-month-none">—</span>`}${hchartAwayLine(m.year, m.month)}
       </div>
     </div>
   `).join("");
@@ -11620,11 +11731,21 @@ async function renderGrid(sectionKey, containerId){
           fLog.forEach((e, i) => { if(!byDate.has(e.date)) byDate.set(e.date, []); byDate.get(e.date).push(i); });
           fList.innerHTML = [...byDate.keys()].sort((a, b) => String(b).localeCompare(String(a))).map(d => {
             const idxs = byDate.get(d).sort((a, b) => fLog[a].variety.localeCompare(fLog[b].variety, undefined, { sensitivity:"base" }));
+            if(p.slug === "tomatoes") return `<div class="fruit-day"><div class="fruit-day-date">${fFmt(d)}</div><div class="fruit-day-chips tom-pics">${idxs.map(i => {
+              const e = fLog[i], locked = READ_ONLY || isEntryLocked(e.addedAt), green = e.stage !== "ripe";
+              let cols = fColors.get(fKeyOf(e.variety)) || [];
+              if(!cols.length){
+                const plain = String(e.variety).replace(/[\u2764\uFE0F]/g, "").replace(/\(.*?\)/g, "").trim().toLowerCase();
+                const info = (typeof COMMON_TOMATO_VARIETIES !== "undefined") && COMMON_TOMATO_VARIETIES[plain];
+                if(info && info.colors) cols = info.colors.filter(c => fHex[c]);
+              }
+              return `<div class="tom-tile${green ? " green" : ""}" title="${fertEsc(e.variety)} — ${green ? "Green" : "Ripe"}">${tomatoPicSVG(e.variety, green, cols.map(c => fHex[c]))}<span class="tom-name">${fertEsc(e.variety)}</span>${locked ? "" : `<button type="button" class="fruit-del" data-i="${i}" aria-label="Delete">×</button>`}</div>`;
+            }).join("")}</div></div>`;
             return `<div class="fruit-day"><div class="fruit-day-date">${fFmt(d)}</div><div class="fruit-day-chips">${idxs.map(i => {
               const e = fLog[i], locked = READ_ONLY || isEntryLocked(e.addedAt);
               return `<span class="fruit-tint" style="${fruitTint(e)}" title="${fertEsc(e.variety)} — ${e.stage === "ripe" ? "Ripe" : "Green"}">${fertEsc(e.variety)}${locked ? "" : `<button type="button" class="fruit-del" data-i="${i}" aria-label="Delete">×</button>`}</span>`;
             }).join("")}</div></div>`;
-          }).join("") + `<div class="fruit-key"><span class="fruit-tint" style="background:rgba(90,170,70,.25);border-color:rgba(70,140,50,.45)">Green</span><span class="fruit-tint" style="background:rgba(192,57,43,.35);border-color:rgba(192,57,43,.6)">Ripe = color of the ${({ tomatoes:"tomato", peppers:"pepper", eggplants:"eggplant" })[p.slug] || "fruit"}</span></div>`;
+          }).join("") + (p.slug === "tomatoes" ? `<div class="fruit-key"><span class="tom-tile green">Green = picked unripe</span><span class="tom-tile">Ripe = real color &amp; shape</span></div>` : `<div class="fruit-key"><span class="fruit-tint" style="background:rgba(90,170,70,.25);border-color:rgba(70,140,50,.45)">Green</span><span class="fruit-tint" style="background:rgba(192,57,43,.35);border-color:rgba(192,57,43,.6)">Ripe = color of the ${({ tomatoes:"tomato", peppers:"pepper", eggplants:"eggplant" })[p.slug] || "fruit"}</span></div>`);
           fList.querySelectorAll(".fruit-del").forEach(btn => btn.addEventListener("click", async ev => {
             ev.stopPropagation();
             const i = Number(btn.dataset.i), removed = fLog[i];
@@ -11972,6 +12093,9 @@ function nextDateOffset(p){
   return min;
 }
 
+// Little biodynamic symbols used everywhere a Fruit/Leaf/Root/Flower day shows.
+function bioSym(type){ return ({ fruit:"🍅", leaf:"🥬", root:"🥕", flower:"🌸" })[type] || ""; }
+
 const CUSTOM_REMINDERS = [
   { m: 4, d: 15, text: "Put up the shade cloth", key: "shadecloth" }
 ];
@@ -11991,6 +12115,7 @@ function getMonthEntries(m){
   CUSTOM_REMINDERS.forEach(r => {
     if(r.m === m) entries.push({ day: r.d, text: `📌 ${r.text}: ${fmtDate({m:r.m, d:r.d})}`, custom: true });
   });
+  if(typeof urMonthEntries === "function") entries.push(...urMonthEntries(m));
   entries.sort((a, b) => a.day - b.day);
   return entries;
 }
@@ -12168,11 +12293,15 @@ function renderLedger(fromRefresh){
   if(!fromRefresh) refreshLedgerDone(near);
 
   const ledger = document.getElementById("ledger");
+  // Your own 📌 reminders (from the 📌+ button) join the list by date.
+  const urItems = (typeof urLedgerItems === "function") ? urLedgerItems(now) : [];
+  if(urItems.length){ upcoming.push(...urItems); upcoming.sort((a, b) => a.diff - b.diff); }
   if(upcoming.length === 0){
     ledger.innerHTML = `<div class="empty-note">Nothing due in the next 45 days — check back soon.</div>`;
     return;
   }
   ledger.innerHTML = upcoming.map(x => {
+    if(x.isReminder) return urRowHTML(x);
     const target = new Date(now); target.setDate(now.getDate() + x.diff);
     const doneHit = LEDGER_DONE.get(ledgerKey(x));
     const away = !doneHit && typeof awayOn === "function" && awayOn(target);
@@ -12183,12 +12312,13 @@ function renderLedger(fromRefresh){
         <div class="ledger-icon">${cropIcon(x, x.sectionKey)}</div>
         <div class="ledger-mid">
           <div class="name">${x.name}</div>
-          <div class="action">${x.action}${away ? ` <span class="away-tag"><span class="bln" aria-hidden="true"></span> Away</span>` : ""}</div>
+          <div class="action">${CROP_BIO_TYPE[x.slug] ? `<span class="bio-sym" title="${CROP_BIO_TYPE[x.slug].charAt(0).toUpperCase() + CROP_BIO_TYPE[x.slug].slice(1)} crop">${bioSym(CROP_BIO_TYPE[x.slug])}</span> ` : ""}${x.action}${away ? ` <span class="away-tag"><span class="bln" aria-hidden="true"></span> Away</span>` : ""}</div>
         </div>
         ${doneHit ? `<span class="logged-check ledger-done" title="Done — ${MONTHS[doneHit.getMonth()]} ${doneHit.getDate()}">🌱</span>` : ""}<div class="ledger-when">${when}</div>
       </div>`;
   }).join("");
   ledger.querySelectorAll(".ledger-row").forEach(row => {
+    if(row.dataset.rem){ row.addEventListener("click", () => urOpen(row.dataset.rem)); return; }
     row.addEventListener("click", () => goToCropDirect(row.dataset.section, row.dataset.slug));
   });
 }
@@ -16136,8 +16266,8 @@ function renderCalDayDetail(tasksByDay){
     const label = type.charAt(0).toUpperCase() + type.slice(1);
     return `
     <div class="cal-task-row">
-      <span class="cal-dot" style="background:${BC_COLORS[type].strong}; width:8px; height:8px;"></span>
-      <span>${label} day</span>
+      <span class="bio-sym">${bioSym(type)}</span>
+      <span style="color:${BC_COLORS[type].strong}; font-weight:600;">${label} day</span>
       <span class="cal-task-action">${entry.time}</span>
     </div>`;
   }).join("");
@@ -16169,7 +16299,8 @@ function renderCalendar(){
     const isSelected = calSelectedDay === d;
     const tasks = tasksByDay[d] || [];
     const dots = tasks.slice(0, 4).map(t => `<span class="cal-dot" style="background:${t.color}"></span>`).join("");
-    const bioBg = bioCellBackground(getDayBioTypes(calYear, calMonth, d));
+    const bioTypesD = getDayBioTypes(calYear, calMonth, d);
+    const bioBg = bioCellBackground(bioTypesD);
     const styleAttr = bioBg ? ` style="background:${bioBg};"` : "";
     html += `<div class="cal-day${isToday ? " today" : ""}${isSelected ? " selected" : ""}" data-day="${d}"${styleAttr}>
       <div class="cal-daynum">${d}</div>
@@ -16177,14 +16308,63 @@ function renderCalendar(){
     </div>`;
   }
   grid.innerHTML = html;
+  const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
   grid.querySelectorAll(".cal-day[data-day]").forEach(el => {
-    el.addEventListener("click", () => {
+    el.addEventListener("click", ev => {
+      ev.stopPropagation();
       calSelectedDay = Number(el.dataset.day);
+      CAL_POP_DAY = calSelectedDay;
       renderCalendar();
     });
+    if(canHover){
+      el.addEventListener("mouseenter", () => calShowPop(el));
+      el.addEventListener("mouseleave", () => {
+        const keep = CAL_POP_DAY && grid.querySelector(`.cal-day[data-day="${CAL_POP_DAY}"]`);
+        if(keep) calShowPop(keep); else calHidePop();
+      });
+    }
   });
+  if(CAL_POP_DAY){ const el = grid.querySelector(`.cal-day[data-day="${CAL_POP_DAY}"]`); if(el) calShowPop(el); }
   renderCalDayDetail(tasksByDay);
 }
+
+/* Calendar pop-up: hover (mouse) or tap a date → a bubble with its big
+   Fruit/Leaf/Root/Flower symbols and time windows. Tap outside to close. */
+let CAL_POP_DAY = null;
+function calHidePop(){
+  document.querySelectorAll("#calGrid .bio-pop").forEach(x => x.remove());
+  document.querySelectorAll("#calGrid .cal-day.pop-on").forEach(x => x.classList.remove("pop-on"));
+}
+function calShowPop(cell){
+  calHidePop();
+  const grid = document.getElementById("calGrid"), d = Number(cell.dataset.day);
+  const types = getDayBioTypes(calYear, calMonth, d);
+  const date = new Date(calYear, calMonth - 1, d);
+  const rows = types.length ? types.map(t => {
+    const e = bcEntryFor(t, calYear, calMonth, d);
+    return `<div class="bp-r"><span class="bp-e">${bioSym(t)}</span><span><b style="color:${BC_COLORS[t].strong}">${t.charAt(0).toUpperCase() + t.slice(1)} day</b><small>${e && e.time ? e.time : ""}</small></span></div>`;
+  }).join("") : `<div class="bp-none">Not a Fruit, Leaf, Root or Flower day</div>`;
+  const pop = document.createElement("div");
+  pop.className = "bio-pop";
+  pop.innerHTML = `<h5>${DOW[date.getDay()]}, ${MONTHS[calMonth - 1]} ${d}</h5>${rows}`;
+  grid.style.position = "relative";
+  grid.appendChild(pop);
+  cell.classList.add("pop-on");
+  const gr = grid.getBoundingClientRect(), cr = cell.getBoundingClientRect();
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let left = cr.left - gr.left + cr.width / 2;
+  left = Math.max(w / 2 + 2, Math.min(gr.width - w / 2 - 2, left));
+  pop.style.left = left + "px";
+  pop.style.setProperty("--arrow-x", (cr.left - gr.left + cr.width / 2 - left + w / 2) + "px");
+  const top = cr.top - gr.top;
+  if(top - h - 10 >= -60){ pop.style.top = (top - h - 10) + "px"; }
+  else { pop.style.top = (top + cr.height + 10) + "px"; pop.classList.add("below"); }
+}
+document.addEventListener("click", e => {
+  if(!CAL_POP_DAY) return;
+  if(e.target.closest && e.target.closest("#calGrid .cal-day")) return;
+  CAL_POP_DAY = null; calHidePop();
+});
 
 document.getElementById("calendarBtn").addEventListener("click", () => {
   const wasActive = document.getElementById("calendarBtn").classList.contains("active");
@@ -16197,6 +16377,7 @@ document.getElementById("calendarBtn").addEventListener("click", () => {
   calYear = now.getFullYear();
   calMonth = now.getMonth() + 1;
   calSelectedDay = now.getDate();
+  CAL_POP_DAY = null;
   renderCalendar();
   document.getElementById("calendarModalBackdrop").classList.add("show");
   document.getElementById("calendarBtn").classList.add("active");
@@ -18628,7 +18809,7 @@ function bcNoteFor(slug, seasonKey, m, d){
   const run = bcRunFor(type, year, m, d);
   if(!run.length) return "";
   const parts = run.map(r => `${MONTHS[r.m - 1]} ${r.d} ${r.time}`);
-  return `<div class="bc-task-note bc-note-${type}">${BC_TYPE_LABEL[type]} day — ${parts.join(", ")}</div>`;
+  return `<div class="bc-task-note bc-note-${type}"><span class="bio-sym">${bioSym(type)}</span> ${BC_TYPE_LABEL[type]} day — ${parts.join(", ")}</div>`;
 }
 
 // Trims each Fruit/Leaf/Root/Flower month list down to the current month
@@ -18678,7 +18859,7 @@ function renderBiodynamic(type){
       row.innerHTML = `
         <div class="bc-date">${date}<span class="bc-dow">${dow}</span></div>
         <div class="bc-entries">
-          <div class="bc-entry">${display}${note ? `<div class="bc-transplant-note" style="margin-top:.3rem; font-size:10.5px; font-style:italic; color:var(--bc-ink-soft);">${note}</div>` : ""}</div>
+          <div class="bc-entry"><span class="bio-sym">${bioSym(type)}</span> ${display}${note ? `<div class="bc-transplant-note" style="margin-top:.3rem; font-size:10.5px; font-style:italic; color:var(--bc-ink-soft);">${note}</div>` : ""}</div>
         </div>`;
       rows.appendChild(row);
     });
@@ -18715,7 +18896,7 @@ function bcSearchByDate(){
   resultEl.innerHTML = hits.map(({ type, entry }) => {
     let display = entry.time.charAt(0).toUpperCase() + entry.time.slice(1);
     display = display.replace(/all day/gi, "<strong>ALL DAY</strong>");
-    return `<div class="bc-search-hit bc-row-${type}">${BC_TYPE_ICON[type]()}<span><strong>${BC_TYPE_LABEL[type]} day</strong> — ${display}</span></div>`;
+    return `<div class="bc-search-hit bc-row-${type}"><span class="bio-sym bio-sym-lg">${bioSym(type)}</span><span><strong>${BC_TYPE_LABEL[type]} day</strong> — ${display}</span></div>`;
   }).join("");
 }
 document.getElementById("bcSearchBtn").addEventListener("click", bcSearchByDate);
@@ -19455,6 +19636,7 @@ function awayRefreshAll(){
   try{ renderLedger(true); }catch(e){}
   try{ renderMonthDropdowns(); }catch(e){}
   awayRenderBanner(); awayRenderNotes();
+  try{ renderHarvestChart(); }catch(e){}
   if(document.getElementById("awayModalBackdrop").classList.contains("show") || (typeof sxOpen !== "undefined" && sxOpen === "away")) awayRenderPanel();
 }
 function awayRenderBanner(){
@@ -19474,7 +19656,7 @@ function awayRenderBanner(){
 }
 function awayRenderNotes(){
   const h = document.getElementById("awayNoteHarvest");
-  if(h){ const line = awaySeasonLine(activeSeason); h.hidden = !line; h.innerHTML = line; }
+  if(h){ h.hidden = true; h.innerHTML = ""; } // trip info now shown inside the Harvest Calendar
 }
 function awayRenderPanel(){
   const tripsEl = document.getElementById("awayTrips"), clEl = document.getElementById("awayChecklist");
@@ -19550,6 +19732,155 @@ function awayRenderPanel(){
   document.addEventListener("click", e => { if(e.target.closest && e.target.closest(".season-pick-btn")) setTimeout(awayRefreshAll, 400); });
   setInterval(awayRenderBanner, 60 * 60 * 1000);
   awayLoad().then(awayRefreshAll);
+})();
+/* ---------------- 📌 Your own reminders (Coming Up "📌+" button) ----------------
+   Saved under `userReminders` (synced like everything else):
+   [{ id, date:"YYYY-MM-DD", slug, text, at }]
+   • Show in Coming Up (by date, until the day passes) and in By Month.
+   • The pop-up shows the next 3 weeks colored by the Biodynamic Calendar,
+     with the chosen crop's best days outlined.
+   • Editable for 48 hours after they're added, then they lock (the 🔒 unlock
+     in Save a copy overrides). */
+let USER_REMINDERS = [];
+async function urLoad(){
+  try{ const r = await window.storage.get("userReminders", false); USER_REMINDERS = r ? (JSON.parse(r.value) || []) : []; }catch(e){ USER_REMINDERS = []; }
+}
+async function urStore(){ try{ await window.storage.set("userReminders", JSON.stringify(USER_REMINDERS), false); }catch(e){} }
+function urRefresh(){ try{ renderLedger(true); }catch(e){} try{ renderMonthDropdowns(); }catch(e){} }
+const urISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const urParse = iso => { const [y, m, d] = String(iso).split("-").map(Number); return new Date(y, m - 1, d); };
+function urPlant(slug){
+  if(!slug) return null;
+  for(const sk of Object.keys(DATA_now())){
+    const p = (DATA_now()[sk] || []).find(x => x.slug === slug);
+    if(p) return { p, sectionKey: sk };
+  }
+  return null;
+}
+function urLedgerItems(now){
+  const t0 = new Date(now); t0.setHours(0, 0, 0, 0);
+  return USER_REMINDERS.map(r => {
+    const d = urParse(r.date), diff = Math.round((d - t0) / 864e5);
+    return { isReminder:true, r, diff, d };
+  }).filter(x => x.diff >= 0 && x.diff <= 45);
+}
+function urRowHTML(x){
+  const r = x.r, hit = urPlant(r.slug), type = hit && CROP_BIO_TYPE[r.slug];
+  const name = hit ? hit.p.name : "Reminder";
+  let icon = `<span class="plant-icon" style="background:#FCE4EF">📌</span>`;
+  if(hit){ try{ icon = cropIcon({ ...hit.p, slug:r.slug }, hit.sectionKey); }catch(e){} }
+  const when = x.diff === 0 ? "Today" : x.diff === 1 ? "Tomorrow" : `in ${x.diff}d`;
+  const dayTypes = getDayBioTypes(x.d.getFullYear(), x.d.getMonth() + 1, x.d.getDate());
+  return `
+      <div class="ledger-row${type ? ` bio-${type}` : ""} ur-row" data-rem="${fertEsc(r.id)}">
+        <div class="ledger-date">${MONTHS[x.d.getMonth()]} ${x.d.getDate()}<span class="dow">${DOW[x.d.getDay()]}</span></div>
+        <div class="ledger-icon">${icon}</div>
+        <div class="ledger-mid">
+          <div class="name">${fertEsc(name)}<span class="ur-pin" title="Your reminder">📌</span></div>
+          <div class="action">${dayTypes.length ? `<span class="bio-sym" title="${dayTypes.join(" / ")} day">${dayTypes.map(bioSym).join("")}</span> ` : ""}${fertEsc(r.text)}</div>
+        </div>
+        <div class="ledger-when">${when}</div>
+      </div>`;
+}
+function urMonthEntries(m){
+  return USER_REMINDERS.filter(r => { const d = urParse(r.date); return d.getMonth() + 1 === m && d.getFullYear() === seasonYearForMonth(activeSeason, m); })
+    .map(r => { const d = urParse(r.date), hit = urPlant(r.slug);
+      return { day: d.getDate(), text: `📌 ${hit ? fertEsc(hit.p.name) + " — " : ""}${fertEsc(r.text)}: ${fmtDate({ m, d: d.getDate() })}`, custom: true }; });
+}
+function urTypeLabel(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+const UR_DAY_BG = { fruit:"#F8C9C0", leaf:"#D6EABF", root:"#E2CBAB", flower:"#FBE6A2" };
+const UR_DAY_INK = { fruit:"#a6362c", leaf:"#4a6b2a", root:"#8a5a2e", flower:"#9a6a0a" };
+function urOpen(id){
+  const old = document.getElementById("urBack"); if(old) old.remove();
+  const editing = id ? USER_REMINDERS.find(r => r.id === id) : null;
+  if(id && !editing) return;
+  const locked = !!editing && (READ_ONLY || isEntryLocked(editing.at));
+  if(READ_ONLY && !editing) return;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+  let selDate = editing ? urISO(urParse(editing.date)) : urISO(tomorrow);
+  let slug = editing ? (editing.slug || "") : "";
+  // Crop list: every crop in this season's almanac, A–Z.
+  const crops = [];
+  Object.keys(DATA_now()).forEach(sk => (DATA_now()[sk] || []).forEach(p => { if(!crops.some(c => c.slug === p.slug)) crops.push({ slug:p.slug, name:p.name }); }));
+  crops.sort((a, b) => a.name.localeCompare(b.name));
+  const back = document.createElement("div");
+  back.className = "ur-back"; back.id = "urBack";
+  back.innerHTML = `<div class="ur-sheet" role="dialog" aria-label="Reminder">
+    <h3>📌 ${editing ? "Reminder" : "New reminder"}</h3>
+    ${locked ? `<div class="ur-lock">🔒 Locked — added over 48 hours ago. Unlock editing with 🔒 in Save a copy.</div>` : ""}
+    <div class="ur-l">Crop</div>
+    <select class="ur-in" id="urCrop"${locked ? " disabled" : ""}><option value="">— No crop (general reminder) —</option>${crops.map(c => `<option value="${fertEsc(c.slug)}"${c.slug === slug ? " selected" : ""}>${fertEsc(c.name)}</option>`).join("")}</select>
+    <div class="ur-l">What to do</div>
+    <input class="ur-in" id="urText" placeholder="e.g. Re-sow — poor germination" value="${editing ? fertEsc(editing.text) : ""}"${locked ? " disabled" : ""}>
+    <div class="ur-l">Pick a day · Biodynamic Calendar</div>
+    <div class="ur-strip" id="urStrip"></div>
+    <input type="date" class="ur-in" id="urDate" value="${selDate}" style="margin-top:4px"${locked ? " disabled" : ""}>
+    <div class="ur-tip" id="urTip" hidden></div>
+    <div class="ur-btns">
+      ${editing && !locked ? `<button type="button" class="ur-del" id="urDel">Delete</button>` : ""}
+      <button type="button" class="ur-cancel" id="urCancel">${locked ? "Close" : "Cancel"}</button>
+      ${locked ? "" : `<button type="button" class="ur-save" id="urSave">Save</button>`}
+    </div>
+  </div>`;
+  document.body.appendChild(back);
+  const $ = sel => back.querySelector(sel);
+  const draw = () => {
+    const best = slug ? CROP_BIO_TYPE[slug] : null;
+    let html = "", bestDays = [];
+    for(let i = 0; i < 21; i++){
+      const d = new Date(today); d.setDate(today.getDate() + i);
+      const y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
+      const types = getDayBioTypes(y, m, dd);
+      const bg = types.length > 1 ? `linear-gradient(135deg, ${UR_DAY_BG[types[0]]} 50%, ${UR_DAY_BG[types[1]]} 50%)` : types.length ? UR_DAY_BG[types[0]] : "#F1ECEA";
+      const show = best && types.includes(best) ? best : types[0];
+      const e = show ? bcEntryFor(show, y, m, dd) : null;
+      const tm = e && e.time && !/all day/i.test(e.time) ? e.time : "";
+      const isBest = !!best && types.includes(best);
+      if(isBest) bestDays.push(`${MONTHS[m - 1]} ${dd}${tm ? ` (${tm})` : ""}`);
+      html += `<div class="ur-day${urISO(d) === selDate ? " sel" : ""}${isBest ? " best" : ""}" data-iso="${urISO(d)}" style="background:${bg}">
+        <small>${i === 0 ? "Today" : i === 1 ? "Tomorrow" : DOW[d.getDay()]}</small><b>${dd}</b>
+        <i style="color:${show ? UR_DAY_INK[show] : "#7a6a65"}">${types.length ? types.map(bioSym).join("") + " " + urTypeLabel(types[0]) + (types.length > 1 ? "+" : "") : "—"}</i>${tm ? `<small>${tm}</small>` : ""}</div>`;
+    }
+    $("#urStrip").innerHTML = html;
+    if(!locked) $("#urStrip").querySelectorAll(".ur-day").forEach(el => el.addEventListener("click", () => { selDate = el.dataset.iso; $("#urDate").value = selDate; draw(); }));
+    const sd = urParse(selDate), st = getDayBioTypes(sd.getFullYear(), sd.getMonth() + 1, sd.getDate());
+    const selTxt = `${MONTHS[sd.getMonth()]} ${sd.getDate()} is ${st.length ? st.map(t => bioSym(t) + " " + urTypeLabel(t)).join(" / ") + " day" : "not on the Biodynamic Calendar"}`;
+    const tip = $("#urTip");
+    if(best){
+      const crop = crops.find(c => c.slug === slug);
+      tip.innerHTML = `${bioSym(best)} ${fertEsc(crop ? crop.name : "This crop")} is a <b>${urTypeLabel(best)}</b> crop — ${bestDays.length ? `best days: <b>${bestDays.slice(0, 5).join(", ")}</b>` : "no matching day in the next 3 weeks"}. ${selTxt}${st.includes(best) ? " ✓" : "."}`;
+    } else tip.innerHTML = selTxt + ".";
+    tip.hidden = false;
+    const sel = $("#urStrip .ur-day.sel"); if(sel && !draw.scrolled){ sel.scrollIntoView({ block:"nearest", inline:"center" }); draw.scrolled = true; }
+  };
+  draw();
+  const close = () => back.remove();
+  back.addEventListener("click", e => { if(e.target === back) close(); });
+  $("#urCancel").addEventListener("click", close);
+  if(!locked){
+    $("#urCrop").addEventListener("change", e => { slug = e.target.value; draw(); });
+    $("#urDate").addEventListener("change", e => { if(e.target.value){ selDate = e.target.value; draw.scrolled = false; draw(); } });
+    $("#urSave").addEventListener("click", async () => {
+      const text = $("#urText").value.trim();
+      if(!text){ $("#urText").focus(); $("#urText").style.borderColor = "#C0392B"; return; }
+      if(editing){ editing.text = text; editing.slug = slug; editing.date = selDate; }
+      else USER_REMINDERS.push({ id: "r" + Date.now().toString(36), date: selDate, slug, text, at: Date.now() });
+      await urStore(); close(); urRefresh();
+      const d = urParse(selDate);
+      try{ showUndoToast(`📌 Reminder saved for ${MONTHS[d.getMonth()]} ${d.getDate()}`, null, "OK"); }catch(e){}
+    });
+    if(editing) $("#urDel").addEventListener("click", async () => {
+      const idx = USER_REMINDERS.indexOf(editing); if(idx < 0) return;
+      USER_REMINDERS.splice(idx, 1); await urStore(); close(); urRefresh();
+      try{ showUndoToast("Reminder deleted", async () => { USER_REMINDERS.splice(idx, 0, editing); await urStore(); urRefresh(); }, "Undo"); }catch(e){}
+    });
+  }
+}
+(function(){
+  const btn = document.getElementById("urAddBtn");
+  if(btn){ if(READ_ONLY) btn.hidden = true; else btn.addEventListener("click", e => { e.stopPropagation(); urOpen(null); }); }
+  urLoad().then(urRefresh);
 })();
 </script>
 <script>
