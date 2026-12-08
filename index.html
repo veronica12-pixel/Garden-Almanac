@@ -1255,6 +1255,11 @@
   .ledger-row .action .bio-sym{ font-size:12px; }
   .ur-add{ display:inline-flex; align-items:center; margin-left:6px; padding:2px 9px; border-radius:999px; border:1px solid #E0B9CC; background:#FFF4F9; color:#8A3E63; font:600 13px Inter,sans-serif; vertical-align:middle; cursor:pointer; box-shadow:0 2px 0 rgba(138,62,99,.15); }
   .read-only .ur-add, body.read-only .ur-add{ display:none; }
+  /* Coming Up: the 📌+ sits in the title's top-right corner; the line under the title stays on one row */
+  #tab-today > h2.section-title .ur-add{ position:absolute; right:0; top:50%; transform:translateY(-50%); margin:0; padding:4px 11px; }
+  #tab-today > h2.section-title .ur-add:active{ transform:translateY(-50%) scale(.94); }
+  #tab-today > h2.section-title .away-plane{ right:64px !important; }
+  #tab-today > h2.section-title + .sub{ padding-right:0 !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:clamp(12px, 3.75vw, 15px); }
   .ur-pin{ font-size:13px; margin-left:3px; }
   .ur-back{ position:fixed; inset:0; background:rgba(40,30,50,.45); display:flex; align-items:flex-end; justify-content:center; z-index:9000; }
   .ur-sheet{ width:100%; max-width:560px; max-height:92vh; overflow-y:auto; box-sizing:border-box; background:#fff; border-radius:20px 20px 0 0; padding:16px 14px 22px; font-family:Inter,sans-serif; box-shadow:0 -8px 30px rgba(0,0,0,.2); }
@@ -2236,6 +2241,65 @@
   .dose.tidy-moon-hidden .bc-task-note{ display:none; }
 
 
+
+  /* ===== Cold Night Log ===== */
+  #tab-today > h2.section-title .cold-snow{ position:absolute; right:0; top:50%; transform:translateY(-50%); display:inline-flex; align-items:center; justify-content:center; gap:3px; min-width:46px; height:38px; padding:0 12px; border-radius:999px; cursor:pointer;
+    font:700 16px Inter,sans-serif; line-height:1; border:1px solid #8DBEE3; color:#1F5E8E; background:linear-gradient(180deg,#F4FAFF 0%,#D3E9FA 100%); box-shadow:0 2px 0 rgba(47,110,158,.18), inset 0 1px 0 rgba(255,255,255,.9); }
+  #tab-today > h2.section-title .cold-snow .csn-ic{ font-size:17px; }
+  #tab-today > h2.section-title .cold-snow.mild{ color:#5F6E7A; border-color:#D2DAE2; background:linear-gradient(180deg,#FAFBFC 0%,#EDF1F4 100%); box-shadow:0 2px 0 rgba(90,105,120,.12), inset 0 1px 0 #fff; }
+  #tab-today > h2.section-title .cold-snow.freeze{ color:#4A2F9A; border-color:#A891E0; background:linear-gradient(180deg,#F5F0FF 0%,#DCD0FA 100%); box-shadow:0 2px 0 rgba(74,47,154,.2), inset 0 1px 0 rgba(255,255,255,.9); }
+  #tab-today > h2.section-title .cold-snow:active{ transform:translateY(-50%) scale(.94); }
+  #tab-today > h2.section-title .cold-snow.active{ outline:2px solid #3F86BC; outline-offset:1px; }
+  #tab-today > h2.section-title .cold-snow.freeze.active{ outline-color:#6A4FC0; }
+  .cold-panel{ background:var(--card, #fff); border:1px solid #B9D8EE; border-radius:16px; padding:12px; margin:4px 0 14px; box-shadow:0 2px 10px rgba(40,90,140,.10); }
+  .cold-panel-h{ display:flex; align-items:center; gap:8px; font-weight:800; font-size:16px; color:#1F4E73; margin-bottom:6px; }
+  .cold-panel-h button{ margin-left:auto; border:1px solid var(--line); background:#fff; border-radius:999px; width:32px; height:32px; font-size:16px; line-height:1; padding:0; cursor:pointer; }
+  .home-tabs-card .home-tab-btn.tab-cold:not(.active), .home-tabs-card .home-tab-btn.tab-cold.active{ background:linear-gradient(180deg,#F4FAFF 0%,#D6ECFB 48%,#B3D8F2 100%) !important; border:1px solid #7FB2D8 !important; }
+  .home-tabs-card .home-tab-btn.tab-cold.active{ box-shadow:inset 0 0 0 2px #3F86BC, 0 2px 8px rgba(0,0,0,.12) !important; border-color:#3F86BC !important; color:#222 !important; }
+  .cold-alert{ display:flex; align-items:center; gap:10px; margin:0 0 14px; padding:10px 12px; border-radius:14px; cursor:pointer;
+    background:linear-gradient(180deg,#EEF7FF 0%,#D3E9FA 100%); border:1px solid #8DBEE3; color:#1F4E73; font-size:14px; line-height:1.35; box-shadow:0 2px 8px rgba(40,90,140,.12); }
+  .cold-alert[hidden]{ display:none; }
+  .cold-alert .ca-ic{ font-size:26px; flex:none; }
+  .cold-alert b{ color:#173D5C; }
+  .cold-alert .ca-go{ margin-left:auto; flex:none; font-weight:700; font-size:12.5px; color:#2F6E9E; white-space:nowrap; }
+  .cold-alert.freeze{ background:linear-gradient(180deg,#F3EEFF 0%,#DCD0FA 100%); border-color:#A891E0; color:#3B2A70; }
+  .cold-sec{ margin-top:14px; }
+  .cold-sec-t{ font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#2F6E9E; margin:0 0 8px; }
+  .cold-thresh{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; color:#2D4458; }
+  .cold-thresh input{ width:72px; min-height:38px; font-size:16px; text-align:center; border:1px solid var(--line); border-radius:10px; }
+  .cold-fc{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
+  .cold-fc-d{ text-align:center; border-radius:10px; padding:6px 2px; background:#F4F7FA; border:1px solid #E1E8EF; font-size:11.5px; color:#567; }
+  .cold-fc-d b{ display:block; font-size:16px; color:#2D4458; margin-top:2px; }
+  .cold-fc-d.cold{ background:#DDEEFC; border-color:#8DBEE3; }
+  .cold-fc-d.cold b{ color:#1F5E8E; }
+  .cold-fc-d.freeze{ background:#E6DDFB; border-color:#A891E0; }
+  .cold-fc-d.freeze b{ color:#4A2F9A; }
+  .cold-form{ display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; }
+  .cold-form label{ display:flex; flex-direction:column; gap:4px; font-size:12.5px; font-weight:700; color:#46596B; min-width:0; }
+  .cold-form input{ width:100%; box-sizing:border-box; min-height:40px; font-size:16px; border:1px solid var(--line); border-radius:10px; padding:6px 10px; -webkit-appearance:none; appearance:none; background:#fff; }
+  .cold-form .cold-wide{ grid-column:1 / -1; }
+  .cold-fill{ font-size:13px !important; padding:6px 10px !important; min-height:0 !important; }
+  .cold-tbl-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .cold-tbl{ border-collapse:collapse; font-size:12.5px; min-width:100%; }
+  .cold-tbl th, .cold-tbl td{ padding:6px 6px; text-align:center; border-bottom:1px solid #E5ECF2; white-space:nowrap; }
+  .cold-tbl th{ color:#46596B; font-weight:700; }
+  .cold-tbl td:first-child, .cold-tbl th:first-child{ text-align:left; font-weight:700; color:#2D4458; position:sticky; left:0; background:var(--card, #fff); }
+  .cold-cell{ display:inline-block; min-width:38px; border-radius:8px; padding:3px 4px; line-height:1.15; }
+  .cold-cell small{ display:block; font-size:10px; opacity:.8; }
+  .cold-sum{ font-size:13.5px; color:#2D4458; line-height:1.5; margin:4px 0 0; }
+  .cold-win{ margin-top:12px; }
+  .cold-win-t{ font-weight:800; color:#1F4E73; font-size:14.5px; margin-bottom:6px; cursor:pointer; padding:6px 2px; }
+  .cold-item{ display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border:1px solid #E1E8EF; border-radius:12px; background:#fff; margin-bottom:6px; }
+  .cold-item.editing{ border-color:#3F86BC; box-shadow:0 0 0 2px rgba(63,134,188,.25); }
+  .cold-temp{ flex:none; min-width:58px; text-align:center; border-radius:10px; padding:6px 4px; font-weight:800; font-size:18px; }
+  .cold-temp small{ display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+  .cold-body{ flex:1; min-width:0; font-size:13.5px; color:#2D4458; }
+  .cold-body .cold-date{ font-weight:700; }
+  .cold-body .cold-src{ font-size:11.5px; color:#6A7C8C; }
+  .cold-body .cold-note{ margin-top:3px; overflow-wrap:anywhere; }
+  .cold-acts{ display:flex; gap:6px; margin-top:6px; }
+  .cold-acts button{ font-size:12.5px; padding:4px 10px; border-radius:8px; border:1px solid var(--line); background:#fff; }
+  .cold-acts .cold-del{ color:#B3413A; border-color:#E5B9B5; }
   /* ===== Editing unlocked: rainbow-blinking date box + reminder ===== */
   .unlock-hint{ display:none; font-family:'Inter',sans-serif; font-size:9.5px; font-weight:800; color:#6C4AB0; margin-top:2px; white-space:nowrap; }
   body.edit-unlocked .unlock-hint{ display:block; animation:unlockBlink 1.2s ease-in-out infinite; }
@@ -3881,7 +3945,26 @@
   .bg-bed{ position:relative; }
   #bgScroll{ position:relative; }
   /* room under the beds for the sun to travel through */
-  #bgScroll.shade-on{ height:calc(var(--bg-win-h, 60vh) + 46px) !important; }
+  #bgScroll.shade-on{ height:calc(var(--bg-win-h, 60vh) + 34px) !important; }
+  .bg-under{ position:relative; }
+  .shade-fab{ position:absolute; left:0; top:6px; z-index:3; display:flex; align-items:center; gap:4px; height:34px; padding:0 9px 0 5px; border-radius:17px; border:1px solid #E5D6D0; background:#F6F2EF; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.10); font:700 12px 'Inter',sans-serif; color:#7a6a65; }
+  .shade-fab .sf-ic{ position:relative; width:30px; height:24px; filter:grayscale(.8); opacity:.75; }
+  .shade-fab .sf-ic i{ position:absolute; left:0; bottom:0; font-size:19px; font-style:normal; line-height:1; }
+  .shade-fab .sf-ic b{ position:absolute; right:0; top:-1px; font-size:13px; font-weight:400; line-height:1; }
+  .shade-fab[aria-pressed="true"]{ background:linear-gradient(180deg,#FFFBE6,#F6D66B); border-color:#DDB443; color:#7A5600; }
+  .shade-fab[aria-pressed="true"] .sf-ic{ filter:none; opacity:1; }
+  #shadeSunLayer .shade-knob{ position:absolute; width:30px; height:30px; margin:-15px 0 0 -15px; pointer-events:none; display:flex; align-items:center; justify-content:center; font-size:16px; line-height:1; }
+  #shadeSunLayer .shade-knob.drag{ cursor:grabbing; transform:scale(1.15); }
+  #shadeSunLayer .shade-knob.hint::after{ content:""; position:absolute; inset:4px; border-radius:50%; border:2px solid #E0A800; animation:knobPing 1.4s ease-out 3; }
+  .shade-vbar{ position:absolute; z-index:9; width:40px; touch-action:none; cursor:pointer; }
+  .shade-vbar .sv-track{ position:absolute; left:50%; top:20px; bottom:20px; width:8px; margin-left:-4px; border-radius:4px; background:linear-gradient(180deg,#FFE9A3,#F6C445 50%,#F2A65A); box-shadow:inset 0 1px 2px rgba(0,0,0,.18); }
+  .shade-vbar .sv-end{ position:absolute; left:0; right:0; text-align:center; font:700 9.5px 'Inter',sans-serif; color:#8A6200; white-space:nowrap; }
+  .shade-vbar .sv-end.a{ top:0; } .shade-vbar .sv-end.b{ bottom:0; }
+  .shade-vbar .sv-thumb{ position:absolute; left:50%; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%; background:#FFF3C4; border:2px solid #E0A800; box-shadow:0 2px 6px rgba(0,0,0,.22); display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; }
+  .shade-vbar .sv-thumb span{ font-size:15px; }
+  .shade-vbar .sv-thumb b{ font:800 9px 'Inter',sans-serif; color:#7A5600; letter-spacing:-.3px; margin-top:1px; white-space:nowrap; }
+  .shade-vbar.drag .sv-thumb{ transform:scale(1.12); }
+  @keyframes knobPing{ from{ transform:scale(.8); opacity:.9; } to{ transform:scale(1.6); opacity:0; } }
   #shadeSunLayer{ position:absolute; left:0; top:0; pointer-events:none; z-index:8; }
   #shadeSunLayer svg{ position:absolute; left:0; top:0; overflow:visible; }
   #shadeSunLayer em{ position:absolute; transform:translate(-50%,-50%); font:700 9.5px 'Inter',sans-serif; font-style:normal; color:#8A6200; background:rgba(255,255,255,.85); border-radius:6px; padding:0 4px; white-space:nowrap; }
@@ -4401,6 +4484,16 @@
   transform:none !important; cursor:pointer; }
 .modal-top-close:active, .sx-close:active, #bgAllClose.text-close:active{ transform:none !important; box-shadow:none !important; opacity:.6; }
 #calendarModalBackdrop .modal-top-close{ color:#fff !important; background:none !important; }
+
+  /* Coming Up 📌+ and By Month temperature button: identical size, centered on the heading line */
+  #tab-today > h2.section-title{ display:flex; align-items:center; min-height:40px; }
+  #tab-today > h2.section-title .ur-add, #tab-today > h2.section-title .cold-snow{
+    position:absolute !important; right:0 !important; top:50% !important; transform:translateY(-50%) !important; margin:0 !important;
+    width:76px !important; min-width:76px !important; height:36px !important; padding:0 !important; box-sizing:border-box !important;
+    display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:3px !important;
+    border-radius:999px !important; font:700 15px/1 Inter,sans-serif !important; }
+  #tab-today > h2.section-title .ur-add:active, #tab-today > h2.section-title .cold-snow:active{ transform:translateY(-50%) scale(.94) !important; }
+  #tab-today > h2.section-title .away-plane{ right:84px !important; }
 </style>
 </head>
 <body>
@@ -4488,12 +4581,57 @@
   <main>
     <section class="tab-panel active" id="tab-today">
       <div id="awayBanner" class="away-banner" hidden></div>
-      <h2 class="section-title" style="margin-top:0; position:relative;">Coming Up<button type="button" class="away-plane away-off" id="awayPlane" aria-label="Away Mode" title="Away Mode"><span class="bln" aria-hidden="true"></span></button></h2>
-      <div class="sub">Sowing &amp; transplant dates in the weeks ahead <button type="button" class="ur-add" id="urAddBtn" aria-label="Add a reminder" title="Add a reminder">📌+</button></div>
+      <div id="coldAlert" class="cold-alert" hidden role="button" tabindex="0"></div>
+      <h2 class="section-title" style="margin-top:0; position:relative;">Coming Up<button type="button" class="away-plane away-off" id="awayPlane" aria-label="Away Mode" title="Away Mode"><span class="bln" aria-hidden="true"></span></button><button type="button" class="ur-add" id="urAddBtn" aria-label="Add a reminder" title="Add a reminder">📌+</button></h2>
       <div class="ledger" id="ledger"></div>
 
-      <h2 class="section-title" style="margin-top:22px;">By Month</h2>
-      <div class="sub">Every planned task, month by month</div>
+      <h2 class="section-title" style="margin-top:22px; position:relative;">By Month<button type="button" class="cold-snow" id="coldSnowBtn" aria-label="Cold Night Log" title="Cold Night Log" aria-expanded="false">❄️</button></h2>
+      <div id="coldBody" class="home-tab-body cold-panel" style="display:none;">
+        <div class="cold-panel-h">❄️ Cold Night Log<button type="button" id="coldCloseBtn" aria-label="Close Cold Night Log">✕</button></div>
+        <p class="backup-hint">Records the nights the garden gets cold, so year after year you can see which weeks need frost cloth. Lows come from a free weather service for Odessa, FL (needs internet) — or type your own thermometer reading.</p>
+        <div class="cold-thresh">
+          <span>Count a night as cold at or below</span>
+          <input type="number" id="coldThreshold" inputmode="numeric" step="1" min="0" max="70" aria-label="Cold threshold in °F">
+          <span>°F</span>
+        </div>
+        <div class="cold-sec">
+          <div class="cold-sec-t">❄️ Next 7 nights</div>
+          <div id="coldForecast"><div class="backup-status">Loading forecast…</div></div>
+        </div>
+        <div class="cold-sec" id="coldFormWrap">
+          <div class="cold-sec-t">✍️ Record a cold night</div>
+          <div class="cold-form">
+            <label>Date<input type="date" id="coldDate"></label>
+            <label>Lowest temp (°F)<input type="number" id="coldTemp" inputmode="decimal" step="0.1" placeholder="e.g. 34"></label>
+            <label class="cold-wide">What I did to protect the plants<input type="text" id="coldNote" placeholder="e.g. Covered tomatoes &amp; peppers with frost cloth" autocomplete="off"></label>
+          </div>
+          <div class="harvest-add-actions" style="margin-top:8px;">
+            <button id="coldFillBtn" type="button" class="h-cancel-btn cold-fill">🌡️ Get low from weather</button>
+            <button id="coldAddBtn" type="button" class="h-add-btn">Record</button>
+            <button id="coldCancelBtn" type="button" class="h-cancel-btn" style="display:none;">Cancel</button>
+          </div>
+          <div id="coldFormStatus" class="backup-status"></div>
+          <div class="cold-sec">
+            <div class="cold-sec-t">🔎 Find cold nights I missed</div>
+            <div class="harvest-add-row rain-dates">
+              <label class="rain-date-f">📅 From<input type="date" id="coldScanFrom" aria-label="Scan from date"></label>
+              <label class="rain-date-f">📅 To<input type="date" id="coldScanTo" aria-label="Scan to date"></label>
+            </div>
+            <div class="harvest-add-row" style="margin-top:8px;">
+              <button id="coldScanBtn" type="button" class="pdf-btn" style="flex:1;">Look up &amp; record every cold night in this range</button>
+            </div>
+            <div id="coldScanStatus" class="backup-status"></div>
+          </div>
+        </div>
+        <div class="cold-sec">
+          <div class="cold-sec-t">📅 When the cold comes — year by year</div>
+          <div id="coldSummary"></div>
+        </div>
+        <div class="cold-sec">
+          <div class="cold-sec-t">📒 Every cold night</div>
+          <div id="coldList"></div>
+        </div>
+        </div>
       <div id="monthDropdowns"></div>
       <div class="legend-card home-tabs-card" style="margin-top:22px;">
         <!-- Order: Plan · Every day · Seeds · Plant care · Look back -->
@@ -4777,12 +4915,8 @@
       <div class="bg-stopbar" id="bgStopbar"><span id="bgStopText"></span><button type="button" id="bgStopBtn">✋ Done</button></div>
       <div class="bg-scroll" id="bgScroll" style="--bgc:26px;"><div class="bg-stage" id="bgStage"><div class="bg-topband" id="bgTopband"></div><div class="bg-inner" id="bgInner"></div></div>
 </div>
-      <div class="shade-bar" id="shadeBar">
-        <button type="button" class="shade-tg" id="shadeTg" aria-pressed="false" title="Show the shade on the beds">🌳☀️</button>
-        <div class="shade-mid"><small id="shadeLbl">SHADE ON THE BEDS · OFF</small><input type="range" id="shadeSlider" min="6.5" max="19" step="0.25" value="12" disabled aria-label="Time of day"></div>
-        <b id="shadeT">—</b>
-      </div>
-      <div class="bg-zoomctl" id="bgZoomCtl"><button type="button" id="bgZoomOut" aria-label="Zoom out">−</button><span id="bgZoomVal">100%</span><button type="button" id="bgZoomIn" aria-label="Zoom in">+</button></div>
+      <div class="bg-under"><button type="button" class="shade-fab" id="shadeTg" aria-pressed="false" aria-label="Shade on the beds" title="Shade on the beds"><span class="sf-ic" aria-hidden="true"><i>🌳</i><b>☀️</b></span><span class="sf-t" id="shadeT">Shade</span></button>
+      <div class="bg-zoomctl" id="bgZoomCtl"><button type="button" id="bgZoomOut" aria-label="Zoom out">−</button><span id="bgZoomVal">100%</span><button type="button" id="bgZoomIn" aria-label="Zoom in">+</button></div></div>
       <!-- Garden Beds buttons: 3 per row, Save last. Their panels open full width below. -->
       <div class="bg-actions bg-grid6">
         <button type="button" class="bgsz-head" id="bgSumHead" aria-expanded="false"><span class="gb-ic">📋</span><span class="gb-tx">What's in Each Bed</span><span class="bgsz-now" id="bgSumNow"></span></button>
@@ -7536,6 +7670,386 @@ function fmtLogDate(iso){
   return `${MONTHS[parts[1]-1]} ${parts[2]}`;
 }
 
+/* ---------------- Cold Night Log (Home page) ----------------
+   A permanent, multi-year record of the nights the garden got cold, so the
+   pattern ("cold nights always land mid-Dec to mid-Feb") shows up year
+   after year. Not tied to an almanac season — one list for all years,
+   stored under "coldlog" as { id, date, low (°F), note, src: "weather" |
+   "manual", addedAt }. One entry per date. Each entry locks 48h after it's
+   added (same EDIT_LOCK_MS / global unlock as everything else).
+   The "cold" line is a setting (coldlog:threshold, default 40°F). The Home
+   page shows an alert banner only when one of the next 3 nights is
+   forecast at or below it. */
+const COLD_LAT = 28.1723, COLD_LON = -82.5507;
+const COLD_DEFAULT_THRESHOLD = 40;
+let coldThreshold = COLD_DEFAULT_THRESHOLD;
+let coldEditingId = null;
+let coldForecastCache = null; // [{date: night it starts, low}]
+let coldForecastAt = 0;
+const coldOpenWinters = new Set();
+
+async function getColdLog(){
+  try{
+    const r = await window.storage.get("coldlog", false);
+    return r ? (JSON.parse(r.value) || []) : [];
+  }catch(e){ return []; }
+}
+async function setColdLog(arr){
+  try{ await window.storage.set("coldlog", JSON.stringify(arr), false); }catch(e){}
+}
+async function loadColdThreshold(){
+  try{
+    const r = await window.storage.get("coldlog:threshold", false);
+    const n = r ? Number(r.value) : NaN;
+    if(Number.isFinite(n)) coldThreshold = n;
+  }catch(e){}
+  return coldThreshold;
+}
+function coldISO(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function coldAddDays(iso, n){ const d = new Date(`${iso}T00:00:00`); d.setDate(d.getDate() + n); return coldISO(d); }
+// Winter runs Jul 1 – Jun 30, so Dec 2026 and Jan 2027 share "2026–27".
+function coldWinterKey(iso){ const y = Number(iso.slice(0,4)), m = Number(iso.slice(5,7)); const s = m >= 7 ? y : y - 1; return `${s}-${String((s + 1) % 100).padStart(2,"0")}`; }
+function coldWinterLabel(k){ return `Winter ${k.slice(0,4)}–${k.slice(5)}`; }
+function coldLevel(low){
+  if(low <= 32) return { name:"Freeze", bg:"#E6DDFB", fg:"#4A2F9A" };
+  if(low <= 36) return { name:"Frost risk", bg:"#D3E6FA", fg:"#1F4E8E" };
+  return { name:"Cold", bg:"#E4F1F8", fg:"#2F6E8E" };
+}
+function coldFmtTemp(v){ const n = Number(v); return Number.isInteger(n) ? `${n}°` : `${n.toFixed(1)}°`; }
+
+// Daily lows (°F) for a date range, keyed by date. Same split as the Rain
+// Log: the ERA5 archive for days old enough to be archived (~6 days lag),
+// the forecast API for the most recent days and anything ahead.
+async function coldFetchLows(from, to){
+  const ARCHIVE = "https://archive-api.open-meteo.com/v1/archive";
+  const FORECAST = "https://api.open-meteo.com/v1/forecast";
+  async function one(base, start, end){
+    const url = `${base}?latitude=${COLD_LAT}&longitude=${COLD_LON}&start_date=${start}&end_date=${end}&daily=temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FNew_York`;
+    const controller = new AbortController();
+    const t = setTimeout(() => controller.abort(), 20000);
+    let res;
+    try{ res = await fetch(url, { signal: controller.signal }); } finally { clearTimeout(t); }
+    if(!res.ok){
+      let reason = "";
+      try{ reason = (await res.json()).reason || ""; }catch(e2){}
+      throw new Error(reason || `Server returned an error (${res.status}).`);
+    }
+    const data = await res.json();
+    const out = {};
+    const days = (data.daily && data.daily.time) || [];
+    const lows = (data.daily && data.daily.temperature_2m_min) || [];
+    days.forEach((d, i) => { if(lows[i] != null) out[d] = Math.round(lows[i] * 10) / 10; });
+    return out;
+  }
+  const cutoff = coldISO(new Date(Date.now() - 6 * 86400000));
+  if(to <= cutoff) return one(ARCHIVE, from, to);
+  if(from > cutoff) return one(FORECAST, from, to);
+  const [a, b] = await Promise.all([one(ARCHIVE, from, cutoff), one(FORECAST, coldAddDays(cutoff, 1), to)]);
+  return { ...a, ...b };
+}
+function coldErrText(e){
+  if(e && e.name === "AbortError") return "The weather service is taking too long to respond — try again in a bit.";
+  return `Couldn't reach the weather service: ${(e && e.message) || "check your connection and try again."}`;
+}
+
+async function coldLoadForecast(force){
+  if(coldForecastCache && !force) return coldForecastCache;
+  const today = fertTodayISO();
+  // A day's low is reached around dawn, so the low for the night that
+  // starts on day D is the next day's daily minimum.
+  const lows = await coldFetchLows(today, coldAddDays(today, 7));
+  coldForecastCache = [];
+  for(let i = 0; i < 7; i++){
+    const night = coldAddDays(today, i), morning = coldAddDays(today, i + 1);
+    if(lows[morning] != null) coldForecastCache.push({ date: night, low: lows[morning] });
+  }
+  coldForecastAt = Date.now();
+  return coldForecastCache;
+}
+
+// Home-page alert: only shows when one of the next 3 nights is at or
+// below the cold line. Tapping it opens the Cold Night Log.
+// Snowflake button next to "By Month": shows tonight's forecast low and
+// turns gray (mild), blue (at/below the cold line) or purple (freeze).
+async function renderColdSnow(){
+  const btn = document.getElementById("coldSnowBtn");
+  if(!btn) return;
+  let fc;
+  try{ fc = await coldLoadForecast(); }catch(e){ fc = null; }
+  const t = fc && fc[0];
+  btn.classList.remove("mild", "cold", "freeze");
+  if(!t){
+    btn.innerHTML = `<span class="csn-ic">❄️</span>`;
+    btn.title = "Cold Night Log";
+    btn.setAttribute("aria-label", "Cold Night Log");
+    return;
+  }
+  const lvl = t.low <= 32 ? "freeze" : t.low <= coldThreshold ? "cold" : "mild";
+  btn.classList.add(lvl);
+  btn.innerHTML = `<span class="csn-ic">❄️</span><span class="csn-t">${Math.round(t.low)}°</span>`;
+  const word = lvl === "freeze" ? "freeze" : lvl === "cold" ? "cold" : "mild";
+  btn.title = `Tonight's low ${Math.round(t.low)}°F (${word}) — open Cold Night Log`;
+  btn.setAttribute("aria-label", btn.title);
+}
+async function renderColdAlert(){
+  const el = document.getElementById("coldAlert");
+  if(!el) return;
+  let fc;
+  try{ fc = await coldLoadForecast(); }catch(e){ el.hidden = true; return; }
+  const soon = fc.slice(0, 3).filter(x => x.low <= coldThreshold);
+  if(!soon.length){ el.hidden = true; return; }
+  const coldest = soon.reduce((a, b) => (b.low < a.low ? b : a));
+  const day = iso => iso === fertTodayISO() ? "Tonight" : new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { weekday:"long" }) + " night";
+  const freeze = coldest.low <= 32;
+  el.classList.toggle("freeze", freeze);
+  el.innerHTML = `<span class="ca-ic">${freeze ? "🥶" : "❄️"}</span><span><b>${freeze ? "Freeze" : "Cold night"} ahead</b> — ${soon.map(x => `${day(x.date)}: low ${Math.round(x.low)}°F`).join(" · ")}.<br>Time to protect tender plants.</span><span class="ca-go">Open ›</span>`;
+  el.hidden = false;
+}
+function setColdPanelOpen(open){
+  const body = document.getElementById("coldBody");
+  const btn = document.getElementById("coldSnowBtn");
+  if(!body) return;
+  if(open){
+    // Close any Home-grid panel so only one log is open at a time.
+    if(typeof homeBtnDeactivateAll === "function") homeBtnDeactivateAll();
+    body.style.display = "block";
+    renderColdLog();
+  } else {
+    body.style.display = "none";
+  }
+  if(btn){ btn.classList.toggle("active", open); btn.setAttribute("aria-expanded", String(open)); }
+}
+function openColdLogPanel(){
+  const tabBtn = document.querySelector('.tabbtn[data-tab="today"]');
+  if(tabBtn && !tabBtn.classList.contains("active")) tabBtn.click();
+  setColdPanelOpen(true);
+  setTimeout(() => { const b = document.getElementById("coldSnowBtn"); if(b) b.closest("h2").scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
+}
+async function renderColdForecast(){
+  const el = document.getElementById("coldForecast");
+  if(!el) return;
+  try{
+    const fc = await coldLoadForecast();
+    const dow = iso => iso === fertTodayISO() ? "Tonight" : new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { weekday:"short" });
+    const anyCold = fc.some(x => x.low <= coldThreshold);
+    el.innerHTML = `<div class="cold-fc">${fc.map(x => {
+      const cls = x.low <= 32 ? " freeze" : x.low <= coldThreshold ? " cold" : "";
+      return `<div class="cold-fc-d${cls}">${dow(x.date)}<b>${Math.round(x.low)}°</b></div>`;
+    }).join("")}</div><div class="backup-status" style="margin-top:6px;">${anyCold ? "Shaded nights are at or below your cold line." : `No nights at or below ${coldThreshold}°F this week.`}</div>`;
+  }catch(e){
+    el.innerHTML = `<div class="backup-status">${fertEsc(coldErrText(e))}</div>`;
+  }
+}
+
+function renderColdSummary(entries){
+  const el = document.getElementById("coldSummary");
+  if(!el) return;
+  if(!entries.length){ el.innerHTML = `<div class="harvest-empty">Nothing recorded yet. Once a few winters are logged, this shows which months bring the cold.</div>`; return; }
+  const ORDER = [7,8,9,10,11,12,1,2,3,4,5,6];
+  const wins = {};
+  entries.forEach(e => {
+    const k = coldWinterKey(e.date);
+    const w = wins[k] || (wins[k] = { n:0, min:null, first:null, last:null, months:{} });
+    w.n++;
+    if(!w.min || e.low < w.min.low) w.min = e;
+    if(!w.first || e.date < w.first) w.first = e.date;
+    if(!w.last || e.date > w.last) w.last = e.date;
+    const m = Number(e.date.slice(5,7));
+    const c = w.months[m] || (w.months[m] = { n:0, min:Infinity });
+    c.n++; c.min = Math.min(c.min, e.low);
+  });
+  const keys = Object.keys(wins).sort().reverse();
+  const usedMonths = ORDER.filter(m => keys.some(k => wins[k].months[m]));
+  const short = iso => new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { month:"short", day:"numeric" });
+  const table = `<div class="cold-tbl-wrap"><table class="cold-tbl"><thead><tr><th>Winter</th>${usedMonths.map(m => `<th>${MONTHS[m-1]}</th>`).join("")}</tr></thead><tbody>${keys.map(k => `<tr><td>${k.slice(0,4)}–${k.slice(5)}</td>${usedMonths.map(m => {
+    const c = wins[k].months[m];
+    if(!c) return `<td style="color:#B5C2CE;">—</td>`;
+    const lv = coldLevel(c.min);
+    return `<td><span class="cold-cell" style="background:${lv.bg}; color:${lv.fg};"><b>${c.n}</b> night${c.n === 1 ? "" : "s"}<small>low ${coldFmtTemp(c.min)}</small></span></td>`;
+  }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const lines = keys.map(k => {
+    const w = wins[k];
+    return `<div class="cold-sum"><b>${coldWinterLabel(k)}:</b> ${w.n} cold night${w.n === 1 ? "" : "s"}, ${w.first === w.last ? `on ${short(w.first)}` : `from ${short(w.first)} to ${short(w.last)}`}. Coldest ${coldFmtTemp(w.min.low)}F on ${short(w.min.date)}.</div>`;
+  }).join("");
+  el.innerHTML = table + `<div style="margin-top:8px;">${lines}</div>`;
+}
+
+async function renderColdLog(){
+  await loadColdThreshold();
+  const th = document.getElementById("coldThreshold");
+  if(th && document.activeElement !== th) th.value = coldThreshold;
+  document.getElementById("coldFormWrap").style.display = READ_ONLY ? "none" : "";
+  const d = document.getElementById("coldDate");
+  if(d && !d.value) d.value = coldAddDays(fertTodayISO(), -1 + (new Date().getHours() >= 12 ? 1 : 0));
+  const sf = document.getElementById("coldScanFrom"), st = document.getElementById("coldScanTo");
+  if(sf && st && !sf.value && !st.value){
+    const t = fertTodayISO();
+    const y = Number(t.slice(0,4)), m = Number(t.slice(5,7));
+    sf.value = `${m >= 7 ? y : y - 1}-11-01`;
+    st.value = coldAddDays(t, -1);
+    if(st.value < sf.value) sf.value = `${y - 1}-11-01`;
+  }
+  renderColdForecast();
+  const entries = (await getColdLog()).filter(e => e && e.date && Number.isFinite(Number(e.low)))
+    .map(e => ({ ...e, low: Number(e.low) }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  renderColdSummary(entries);
+  const listEl = document.getElementById("coldList");
+  if(!entries.length){ listEl.innerHTML = `<div class="harvest-empty">No cold nights recorded yet.</div>`; return; }
+  const byWin = {};
+  entries.forEach(e => (byWin[coldWinterKey(e.date)] = byWin[coldWinterKey(e.date)] || []).push(e));
+  const winKeys = Object.keys(byWin).sort().reverse();
+  listEl.innerHTML = winKeys.map((k, wi) => `<details class="cold-win"${wi === 0 || coldOpenWinters.has(k) ? " open" : ""} data-win="${k}"><summary class="cold-win-t">${coldWinterLabel(k)} · ${byWin[k].length} night${byWin[k].length === 1 ? "" : "s"}</summary>${byWin[k].map(e => {
+    const lv = coldLevel(e.low);
+    const locked = READ_ONLY || isEntryLocked(e.addedAt);
+    const when = new Date(`${e.date}T00:00:00`).toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric", year:"numeric" });
+    return `<div class="cold-item${coldEditingId === e.id ? " editing" : ""}">
+      <div class="cold-temp" style="background:${lv.bg}; color:${lv.fg};">${coldFmtTemp(e.low)}F<small>${lv.name}</small></div>
+      <div class="cold-body">
+        <div class="cold-date">${fertEsc(when)}${locked && !READ_ONLY ? ' <span aria-label="Locked">🔒</span>' : ""}</div>
+        <div class="cold-src">${e.src === "weather" ? "📡 Low from the weather service" : "✍️ My reading"}</div>
+        ${e.note ? `<div class="cold-note">🛡️ ${fertEsc(e.note)}</div>` : ""}
+        ${locked ? "" : `<div class="cold-acts"><button type="button" data-cold-edit="${e.id}">Edit</button><button type="button" class="cold-del" data-cold-del="${e.id}">Delete</button></div>`}
+      </div>
+    </div>`;
+  }).join("")}</details>`).join("");
+  listEl.querySelectorAll("details.cold-win").forEach(d => d.addEventListener("toggle", () => { if(d.open) coldOpenWinters.add(d.dataset.win); else coldOpenWinters.delete(d.dataset.win); }));
+  listEl.querySelectorAll("[data-cold-edit]").forEach(b => b.addEventListener("click", async () => {
+    const e = (await getColdLog()).find(x => x.id === b.dataset.coldEdit);
+    if(!e || isEntryLocked(e.addedAt)) return;
+    coldEditingId = e.id;
+    document.getElementById("coldDate").value = e.date;
+    document.getElementById("coldTemp").value = e.low;
+    document.getElementById("coldNote").value = e.note || "";
+    document.getElementById("coldAddBtn").textContent = "Save changes";
+    document.getElementById("coldCancelBtn").style.display = "";
+    renderColdLog();
+    document.getElementById("coldFormWrap").scrollIntoView({ behavior:"smooth", block:"center" });
+  }));
+  listEl.querySelectorAll("[data-cold-del]").forEach(b => b.addEventListener("click", async () => {
+    if(!confirm("Delete this cold night?")) return;
+    const arr = (await getColdLog()).filter(x => x.id !== b.dataset.coldDel || isEntryLocked(x.addedAt));
+    await setColdLog(arr);
+    if(coldEditingId === b.dataset.coldDel) coldResetForm();
+    renderColdLog();
+  }));
+}
+function coldResetForm(){
+  coldEditingId = null;
+  document.getElementById("coldTemp").value = "";
+  document.getElementById("coldNote").value = "";
+  document.getElementById("coldAddBtn").textContent = "Record";
+  document.getElementById("coldCancelBtn").style.display = "none";
+}
+
+function wireColdLog(){
+  const snow = document.getElementById("coldSnowBtn");
+  if(snow) snow.addEventListener("click", () => setColdPanelOpen(document.getElementById("coldBody").style.display === "none"));
+  const closeB = document.getElementById("coldCloseBtn");
+  if(closeB) closeB.addEventListener("click", () => setColdPanelOpen(false));
+  // Opening a Home-grid panel closes this one (homeBtnDeactivateAll hides it); keep the snowflake in step.
+  document.querySelectorAll(".home-tab-btn").forEach(b => b.addEventListener("click", () => { if(snow){ snow.classList.remove("active"); snow.setAttribute("aria-expanded","false"); } }));
+  const alertEl = document.getElementById("coldAlert");
+  if(alertEl){
+    alertEl.addEventListener("click", openColdLogPanel);
+    alertEl.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openColdLogPanel(); } });
+  }
+  loadColdThreshold().then(() => { renderColdAlert(); renderColdSnow(); });
+  // Refresh the forecast when the app comes back to the screen after 3+ hours.
+  document.addEventListener("visibilitychange", async () => {
+    if(document.visibilityState !== "visible" || Date.now() - coldForecastAt < 3 * 3600000) return;
+    try{ await coldLoadForecast(true); }catch(e){}
+    renderColdAlert(); renderColdSnow();
+  });
+
+  const th = document.getElementById("coldThreshold");
+  th.addEventListener("change", async () => {
+    const n = Math.round(Number(th.value));
+    if(!Number.isFinite(n) || READ_ONLY){ th.value = coldThreshold; return; }
+    coldThreshold = Math.max(0, Math.min(70, n));
+    th.value = coldThreshold;
+    try{ await window.storage.set("coldlog:threshold", String(coldThreshold), false); }catch(e){}
+    renderColdForecast();
+    renderColdAlert();
+    renderColdSnow();
+  });
+
+  const status = document.getElementById("coldFormStatus");
+  document.getElementById("coldFillBtn").addEventListener("click", async () => {
+    const date = document.getElementById("coldDate").value;
+    if(!date){ status.textContent = "Pick a date first."; return; }
+    status.textContent = "Fetching…";
+    try{
+      const lows = await coldFetchLows(date, date);
+      if(lows[date] == null){ status.textContent = "The weather service has no low for that date yet."; return; }
+      document.getElementById("coldTemp").value = lows[date];
+      document.getElementById("coldTemp").dataset.src = "weather";
+      status.textContent = date >= fertTodayISO() ? "Filled in from the forecast — check it again in the morning." : "Filled in. Change it if your own thermometer read differently.";
+    }catch(e){ status.textContent = coldErrText(e); }
+  });
+  document.getElementById("coldTemp").addEventListener("input", e => { delete e.target.dataset.src; });
+
+  document.getElementById("coldAddBtn").addEventListener("click", async () => {
+    const date = document.getElementById("coldDate").value || fertTodayISO();
+    const tempEl = document.getElementById("coldTemp");
+    const low = Number(tempEl.value);
+    if(tempEl.value.trim() === "" || !Number.isFinite(low)){ tempEl.focus(); status.textContent = "Type the lowest temperature, or tap “Get low from weather”."; return; }
+    const note = document.getElementById("coldNote").value.trim();
+    const src = tempEl.dataset.src === "weather" ? "weather" : "manual";
+    let arr = await getColdLog();
+    const now = Date.now();
+    if(coldEditingId){
+      const old = arr.find(x => x.id === coldEditingId);
+      if(!old || isEntryLocked(old.addedAt)){ coldResetForm(); renderColdLog(); return; }
+      const clash = arr.find(x => x.date === date && x.id !== coldEditingId);
+      if(clash){ status.textContent = "That date is already recorded — edit that entry instead."; return; }
+      Object.assign(old, { date, low, note, src: tempEl.dataset.src ? src : old.src });
+    } else {
+      const same = arr.find(x => x.date === date);
+      if(same){
+        if(isEntryLocked(same.addedAt)){ status.textContent = "That date is already recorded and locked."; return; }
+        if(!confirm(`${fertFmtDate(date)} is already recorded (${coldFmtTemp(same.low)}F). Replace it?`)) return;
+        Object.assign(same, { low, note: note || same.note, src });
+      } else {
+        arr.push({ id:`c${now}${Math.random().toString(36).slice(2,6)}`, date, low, note, src, addedAt: now });
+      }
+    }
+    await setColdLog(arr);
+    status.textContent = low > coldThreshold ? `Saved. (${coldFmtTemp(low)}F is above your ${coldThreshold}°F cold line, but it's kept.)` : "Saved.";
+    coldResetForm();
+    delete tempEl.dataset.src;
+    renderColdLog();
+  });
+  document.getElementById("coldCancelBtn").addEventListener("click", () => { coldResetForm(); document.getElementById("coldFormStatus").textContent = ""; renderColdLog(); });
+
+  const scanBtn = document.getElementById("coldScanBtn");
+  const scanStatus = document.getElementById("coldScanStatus");
+  scanBtn.addEventListener("click", async () => {
+    const from = document.getElementById("coldScanFrom").value;
+    let to = document.getElementById("coldScanTo").value;
+    const yesterday = coldAddDays(fertTodayISO(), -1);
+    if(!from || !to){ scanStatus.textContent = "Pick a start and end date first."; return; }
+    if(to > yesterday) to = yesterday;
+    if(from > to){ scanStatus.textContent = "Start date must be before the end date (and not in the future)."; return; }
+    scanBtn.disabled = true;
+    scanStatus.textContent = "Looking up nightly lows…";
+    try{
+      const lows = await coldFetchLows(from, to);
+      const arr = await getColdLog();
+      const have = new Set(arr.map(x => x.date));
+      const now = Date.now();
+      const found = Object.keys(lows).sort().filter(d => lows[d] <= coldThreshold);
+      const fresh = found.filter(d => !have.has(d));
+      fresh.forEach((d, i) => arr.push({ id:`c${now}${i}${Math.random().toString(36).slice(2,5)}`, date:d, low:lows[d], note:"", src:"weather", addedAt: now }));
+      if(fresh.length) await setColdLog(arr);
+      scanStatus.textContent = !found.length ? `No nights at or below ${coldThreshold}°F in that range.`
+        : `Found ${found.length} cold night${found.length === 1 ? "" : "s"}; added ${fresh.length} new${found.length > fresh.length ? ` (${found.length - fresh.length} already recorded)` : ""}.`;
+      renderColdLog();
+    }catch(e){ scanStatus.textContent = coldErrText(e); }
+    scanBtn.disabled = false;
+  });
+}
+
 /* ---------------- rain (on-demand total, no persistent log) ---------------- */
 function wireRainFetch(){
   // Uses Open-Meteo's live Forecast API (not the ERA5 archive) for rainfall
@@ -8642,7 +9156,7 @@ async function renderHarvestChart(){
       <div class="hchart-month-crop-row">
         ${m.crops.length ? m.crops.map(c => `
           <span class="hchart-month-crop">
-            <span class="hchart-month-dot ${c.kind}"></span>${c.name}${c.count > 1 ? `<span class="hchart-month-count">${c.count}</span>` : ""}
+            <span class="hchart-month-dot ${c.kind}"></span>${c.name}${c.count > 1 ? `<span class="hchart-month-count">${Math.round(c.count * 100) / 100}</span>` : ""}
           </span>
         `).join("") : `<span class="hchart-month-crop hchart-month-none">—</span>`}${hchartAwayLine(m.year, m.month)}
       </div>
@@ -9040,6 +9554,7 @@ function tidyCard(card){
   // 2) seeded batches fold to one line
   const foldCards = list => {
     if(!list) return;
+    const openSet = list._tidyOpen || (list._tidyOpen = new Set());
     // While a variety list is open, the Seeded row uses the full width so the list is easy to read.
     const widen = () => { const f = list.closest(".actual-field"); if(f) f.classList.toggle("tidy-wide", !!list.querySelector(":scope > .sow-card:not(.tidy-folded) > .sow-card-varieties")); };
     const apply = () => { list.querySelectorAll(":scope > .sow-card").forEach(sc => {
@@ -9049,14 +9564,19 @@ function tidyCard(card){
       const n = vars.querySelectorAll(".variety-chip").length;
       if(n < 1 || sc.classList.contains("editing")) return;
       const vLabel = `${n} variet${n === 1 ? "y" : "ies"} ▾`;
-      sc.classList.add("tidy-folded");
+      // A list the person opened stays open after a variety is saved (e.g. scoring
+      // several varieties in a row) until they tap Close themselves.
+      const key = sc.dataset.i || "";
+      const isOpen = openSet.has(key);
+      sc.classList.toggle("tidy-folded", !isOpen);
       const b = document.createElement("button");
       b.type = "button"; b.className = "tidy-fold";
-      b.textContent = vLabel;
+      b.textContent = isOpen ? `Close ▴` : vLabel;
       b.addEventListener("click", e => {
         e.preventDefault(); e.stopPropagation();
         const folded = sc.classList.toggle("tidy-folded");
         b.textContent = folded ? vLabel : `Close ▴`;
+        if(folded) openSet.delete(key); else openSet.add(key);
         widen();
       });
       head.appendChild(b);
@@ -17481,7 +18001,7 @@ async function renderBedGrid(){
     const tab = document.querySelector("nav.tabbar");
     const zc = document.getElementById("bgZoomCtl");
     // leave room for the shade bar (and, while it's on, the sun's strip under the beds)
-    const sb = document.getElementById("shadeBar"), sbH = sb ? sb.offsetHeight + 16 : 0, sunH = (typeof SHADE_ON !== "undefined" && SHADE_ON) ? 46 : 0;
+    const sbH = 0, sunH = (typeof SHADE_ON !== "undefined" && SHADE_ON) ? 34 : 0;
     const h = Math.max(220, Math.round(vh - top - (box ? boxH + 12 : 0) - (tab ? tab.offsetHeight : 70) - 14 - (zc ? zc.offsetHeight + 6 : 0) - sbH - sunH));
     if(Math.abs(h - lastH) < 2) return;
     lastH = h;
@@ -19557,6 +20077,7 @@ async function checkTomorrowReminder(){
   renderSeasonUI();
   renderSavePdfList();
   wireRainFetch();
+  wireColdLog();
   await renderAll();
   appHasRendered = true;
   if(READ_ONLY) applyReadOnlyLocks();
@@ -20498,7 +21019,7 @@ let SHADE_ON = false, SHADE_T = 12, shadeBusy = false;
 function shadeDraw(){
   const beds = [...document.querySelectorAll("#bgInner .bg-bed")];
   if(SHADE_ON && !sunFresh()){ sunLoad().then(shadeDraw); return; } // another garden was opened
-  if(!SHADE_ON || !SUN_TREES){ beds.forEach(el => el.querySelector(".shade-ov")?.remove()); document.getElementById("shadeSunLayer")?.remove(); return; }
+  if(!SHADE_ON || !SUN_TREES){ beds.forEach(el => el.querySelector(".shade-ov")?.remove()); document.getElementById("shadeSunLayer")?.remove(); document.getElementById("shadeVBar")?.remove(); return; }
   shadeBusy = true;
   const GEO = sunCurGeom(), cans = sunCanopies(GEO), now = new Date(), D = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const len = (typeof BG_COLS === "number" && BG_COLS > 0) ? BG_COLS : 44;
@@ -20519,46 +21040,151 @@ function shadeDraw(){
   setTimeout(() => { shadeBusy = false; }, 0);
 }
 // The sun and its dashed line, placed around the beds in the sun's real direction.
-function shadeSun(D){
-  // Drawn on the white card around the beds (the visible part of it), so the sun sits in the margin.
+// The sun itself is the handle: drag it around the beds to change the time.
+function shadeSunXY(D, T){
   const box = document.getElementById("bgScroll"), beds = [...document.querySelectorAll("#bgInner .bg-bed")];
-  if(!box || !beds.length) return;
-  let layer = document.getElementById("shadeSunLayer");
-  if(!layer){ layer = document.createElement("div"); layer.id = "shadeSunLayer"; layer.setAttribute("aria-hidden", "true"); box.appendChild(layer);
-    box.addEventListener("scroll", () => { if(SHADE_ON) shadeSun(new Date()); }, { passive:true }); }
+  if(!box || !beds.length) return null;
   const sr = box.getBoundingClientRect(), W = box.clientWidth, H = box.clientHeight;
-  layer.style.left = box.scrollLeft + "px"; layer.style.top = box.scrollTop + "px";
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   beds.forEach(b => { const r = b.getBoundingClientRect(); x0 = Math.min(x0, r.left - sr.left); y0 = Math.min(y0, r.top - sr.top); x1 = Math.max(x1, r.right - sr.left); y1 = Math.max(y1, r.bottom - sr.top); });
-  const sp = sunPos(D, SHADE_T);
-  if(sp.alt <= 0){ layer.innerHTML = ""; return; }
+  // keep to the part of the beds that is in the window
+  x0 = Math.max(x0, 0); y0 = Math.max(y0, 0); x1 = Math.min(x1, W); y1 = Math.min(y1, H);
+  const sp = sunPos(D, T);
+  if(sp.alt <= 0) return { W, H, down:true };
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, b = (sp.az - sunCurGeom().th) * Math.PI / 180, dx = Math.sin(b), dy = -Math.cos(b);
-  const hx = (x1 - x0) / 2 + 24, hy = (y1 - y0) / 2 + 24;
+  const hx = (x1 - x0) / 2 + 22, hy = (y1 - y0) / 2 + 22;
   const t = Math.min(Math.abs(dx) > 1e-6 ? hx / Math.abs(dx) : Infinity, Math.abs(dy) > 1e-6 ? hy / Math.abs(dy) : Infinity);
-  const R = 15, sx = Math.max(R + 2, Math.min(W - R - 2, cx + dx * t)), sy = Math.max(R + 2, Math.min(H - R - 16, cy + dy * t)); // room for the time under it
-  const up = sp.alt > 8;
-  layer.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#E0A800" stroke-width="2.5" stroke-dasharray="6 5" opacity="${up ? 1 : .45}"/><circle cx="${sx}" cy="${sy}" r="${R}" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.5"/></svg><b style="left:${sx}px;top:${sy}px">${up ? "☀️" : "🌅"}</b><em style="left:${sx}px;top:${sy + R + 8}px">${sunFmtH(SHADE_T)}</em>`;
+  const R = 12, vb = document.getElementById("shadeVBar"), L = vb ? vb.offsetLeft + vb.offsetWidth + R + 2 : R + 2; // stay clear of the time slider
+  return { W, H, cx, cy, R, up: sp.alt > 8, sx: Math.max(L, Math.min(W - R - 2, cx + dx * t)), sy: Math.max(R + 2, Math.min(H - R - 2, cy + dy * t)) };
+}
+let SHADE_HINT = false;
+function shadeSun(D){
+  const box = document.getElementById("bgScroll");
+  if(!box) return;
+  let layer = document.getElementById("shadeSunLayer");
+  if(!layer){ layer = document.createElement("div"); layer.id = "shadeSunLayer"; layer.setAttribute("aria-hidden", "true"); box.appendChild(layer); }
+  shadeVBar();
+  const g = shadeSunXY(D, SHADE_T);
+  if(!g || g.down){ layer.innerHTML = ""; return; }
+  const { W, H, cx, cy, R, sx, sy, up } = g;
+  layer.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#E0A800" stroke-width="2.5" stroke-dasharray="6 5" opacity="${up ? 1 : .45}"/><circle cx="${sx}" cy="${sy}" r="${R}" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.5"/></svg><span class="shade-knob${SHADE_HINT ? " hint" : ""}" id="shadeKnob" style="left:${sx}px;top:${sy}px">${up ? "☀️" : "🌅"}</span>`;
+  const k = layer.querySelector(".shade-knob");
+  const stop = e => e.stopPropagation();
+  k.addEventListener("pointerdown", e => {
+    e.stopPropagation(); e.preventDefault(); SHADE_HINT = false;
+    k.classList.add("drag"); try{ k.setPointerCapture(e.pointerId); }catch(_){}
+    const sr = box.getBoundingClientRect(), now = new Date(), Dd = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    // every quarter hour the sun is up, and where it sits
+    const pts = []; for(let T = 6.5; T <= 19.001; T += .25){ const q = shadeSunXY(Dd, T); if(q && !q.down) pts.push([T, q.sx, q.sy]); }
+    const move = ev => {
+      ev.stopPropagation();
+      const x = ev.clientX - sr.left, y = ev.clientY - sr.top;
+      // nearest spot, staying close to the current time so it follows the path
+      let best = null, bd = Infinity;
+      pts.forEach(([T, px, py]) => { if(Math.abs(T - SHADE_T) > 1.5) return; const d = (px - x) ** 2 + (py - y) ** 2; if(d < bd){ bd = d; best = T; } });
+      if(best != null && best !== SHADE_T){ SHADE_T = best; shadeDrawLive(); }
+    };
+    const up2 = ev => { ev.stopPropagation(); k.removeEventListener("pointermove", move); k.removeEventListener("pointerup", up2); k.removeEventListener("pointercancel", up2); shadeDraw(); };
+    k.addEventListener("pointermove", move); k.addEventListener("pointerup", up2); k.addEventListener("pointercancel", up2);
+  });
+  ["touchstart", "touchmove", "click"].forEach(ev => k.addEventListener(ev, stop, { passive:true }));
+  shadeVBar();
+}
+// Up-and-down time slider beside the first bed: sunrise at the top, sunset at the bottom.
+let SV_RANGE = null;
+function shadeVRange(){
+  const n = new Date(), D = new Date(n.getFullYear(), n.getMonth(), n.getDate()), key = D.getTime();
+  if(SV_RANGE && SV_RANGE.key === key) return SV_RANGE;
+  let a = null, b = null;
+  for(let T = 5; T <= 21; T += .25){ if(sunPos(D, T).alt > 0){ if(a == null) a = T; b = T; } }
+  a = Math.ceil((a == null ? 7 : a) * 4) / 4; b = Math.floor((b == null ? 18 : b) * 4) / 4;
+  return SV_RANGE = { key, a, b };
+}
+function shadeVBar(){
+  const box = document.getElementById("bgScroll"), beds = [...document.querySelectorAll("#bgInner .bg-bed")];
+  let bar = document.getElementById("shadeVBar");
+  if(!SHADE_ON || !box || !beds.length){ bar?.remove(); return; }
+  const sr = box.getBoundingClientRect(), r = beds[0].getBoundingClientRect();
+  let y0 = Infinity, y1 = -Infinity; beds.forEach(b => { const q = b.getBoundingClientRect(); y0 = Math.min(y0, q.top - sr.top); y1 = Math.max(y1, q.bottom - sr.top); });
+  y0 = Math.max(4, y0); y1 = Math.min(box.clientHeight - 4, y1);
+  const gap = r.left - sr.left, x = Math.max(2, Math.min(gap - 42, (gap - 40) / 2));
+  const R = shadeVRange();
+  if(!bar){
+    bar = document.createElement("div"); bar.id = "shadeVBar"; bar.className = "shade-vbar";
+    bar.setAttribute("role", "slider"); bar.setAttribute("aria-label", "Time of day");
+    bar.innerHTML = `<i class="sv-track"></i><em class="sv-end a"></em><em class="sv-end b"></em><span class="sv-thumb"><span>☀️</span><b></b></span>`;
+    box.appendChild(bar);
+    const setY = e => {
+      const q = bar.getBoundingClientRect(), Rg = shadeVRange(), top = q.top + 20, h = Math.max(1, q.height - 40);
+      const f = Math.max(0, Math.min(1, (e.clientY - top) / h)), T = Math.round((Rg.a + f * (Rg.b - Rg.a)) * 4) / 4;
+      if(T !== SHADE_T){ SHADE_T = T; SHADE_HINT = false; shadeDrawLive(); }
+    };
+    bar.addEventListener("pointerdown", e => {
+      e.stopPropagation(); e.preventDefault(); bar.classList.add("drag"); try{ bar.setPointerCapture(e.pointerId); }catch(_){}
+      setY(e);
+      const mv = ev => { ev.stopPropagation(); setY(ev); };
+      const up = ev => { ev.stopPropagation(); bar.classList.remove("drag"); bar.removeEventListener("pointermove", mv); bar.removeEventListener("pointerup", up); bar.removeEventListener("pointercancel", up); shadeDraw(); };
+      bar.addEventListener("pointermove", mv); bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
+    });
+    ["touchstart", "touchmove", "click"].forEach(ev => bar.addEventListener(ev, e => e.stopPropagation(), { passive:true }));
+  }
+  bar.style.left = x + "px"; bar.style.top = (y0 - 20) + "px"; bar.style.height = (y1 - y0 + 40) + "px";
+  bar.querySelector(".sv-end.a").textContent = "";
+  bar.querySelector(".sv-end.b").textContent = "";
+  shadeVThumb();
+}
+function shadeVThumb(){
+  const bar = document.getElementById("shadeVBar"); if(!bar) return;
+  const R = shadeVRange(), f = Math.max(0, Math.min(1, (SHADE_T - R.a) / Math.max(.25, R.b - R.a)));
+  const th = bar.querySelector(".sv-thumb"), h = bar.clientHeight - 40;
+  th.style.top = (20 + f * h) + "px";
+  th.querySelector("b").textContent = sunFmtH(SHADE_T);
+  bar.setAttribute("aria-valuetext", sunFmtH(SHADE_T));
+}
+// while dragging: update the shade and the time, but keep the same sun element under the finger
+function shadeDrawLive(){
+  const k = document.getElementById("shadeKnob"), layer = document.getElementById("shadeSunLayer");
+  const now = new Date(), D = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const keep = k; shadeBusy = true;
+  const GEO = sunCurGeom(), cans = sunCanopies(GEO), len = (typeof BG_COLS === "number" && BG_COLS > 0) ? BG_COLS : 44;
+  document.querySelectorAll("#bgInner .bg-bed").forEach((el, i) => {
+    const bed = GEO.beds[i], ov = el.querySelector(".shade-ov"); if(!bed || !ov) return;
+    const seg = (bed.y1 - bed.y0) / len; let h = "";
+    for(let s = 0; s < len; s++){ const yN = bed.y1 - s * seg, f = sunLit(bed, D, SHADE_T, cans, yN - seg, yN);
+      h += `<i style="background:${f < 0 ? "rgba(20,24,50,.55)" : f > .7 ? "rgba(255,214,90,.16)" : f > .3 ? "rgba(60,70,110,.25)" : "rgba(40,50,95,.45)"}"></i>`; }
+    ov.innerHTML = h;
+  });
+  document.getElementById("shadeT").textContent = sunFmtH(SHADE_T);
+  shadeVThumb();
+  const g = shadeSunXY(D, SHADE_T);
+  if(g && !g.down && keep && layer){
+    keep.style.left = g.sx + "px"; keep.style.top = g.sy + "px"; keep.textContent = g.up ? "☀️" : "🌅";
+    const svg = layer.querySelector("svg"), ln = svg && svg.querySelector("line"), c = svg && svg.querySelector("circle");
+    if(ln){ ln.setAttribute("x2", g.sx); ln.setAttribute("y2", g.sy); ln.setAttribute("opacity", g.up ? 1 : .45); }
+    if(c){ c.setAttribute("cx", g.sx); c.setAttribute("cy", g.sy); }
+  }
+  setTimeout(() => { shadeBusy = false; }, 0);
 }
 function shadeRefresh(){ if(SHADE_ON) shadeDraw(); }
 (function(){
-  const tg = document.getElementById("shadeTg"), sl = document.getElementById("shadeSlider"), lbl = document.getElementById("shadeLbl");
-  if(!tg || !sl) return;
+  const tg = document.getElementById("shadeTg");
+  if(!tg) return;
+  tg.addEventListener("pointerdown", e => e.stopPropagation());
   tg.addEventListener("click", async () => {
     SHADE_ON = !SHADE_ON;
     tg.setAttribute("aria-pressed", SHADE_ON ? "true" : "false");
     const scr = document.getElementById("bgScroll");
     if(scr){ scr.classList.toggle("shade-on", SHADE_ON); try{ window.bgFitWindow && window.bgFitWindow(); }catch(e){}
     }
-    sl.disabled = !SHADE_ON;
-    lbl.textContent = SHADE_ON ? "SHADE ON THE BEDS · TODAY" : "SHADE ON THE BEDS · OFF";
     if(SHADE_ON){
       if(!sunFresh()) await sunLoad();
-      const n = new Date(); SHADE_T = Math.min(19, Math.max(6.5, Math.round((n.getHours() + n.getMinutes() / 60) * 4) / 4));
-      sl.value = SHADE_T;
-    } else document.getElementById("shadeT").textContent = "—";
+      const n = new Date(), D = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      SHADE_T = Math.min(19, Math.max(6.5, Math.round((n.getHours() + n.getMinutes() / 60) * 4) / 4));
+      if(sunPos(D, SHADE_T).alt <= 0) SHADE_T = 12; // after dark: start at noon
+      const Rg = shadeVRange(); SHADE_T = Math.max(Rg.a, Math.min(Rg.b, SHADE_T));
+    } else document.getElementById("shadeT").textContent = "Shade";
     shadeDraw();
   });
-  sl.addEventListener("input", () => { SHADE_T = Number(sl.value); shadeDraw(); });
   // the beds redraw when crops change — put the shade back on top
   const inner = document.getElementById("bgInner");
   if(inner) new MutationObserver(() => { if(SHADE_ON && !shadeBusy) requestAnimationFrame(() => { if(!shadeBusy) shadeDraw(); }); }).observe(inner, { childList:true, subtree:true });
@@ -21172,6 +21798,134 @@ function fennelSVG(name, pickedHex){
   else g += `<path d="M17 33Q16 37 18 39L22 39Q24 37 23 33Z" fill="#E8F0D2" stroke="#BFD2A0" stroke-width=".5"/>`;
   return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
 }
+function parsleySVG(name, pickedHex){
+  const n = String(name || "").toLowerCase();
+  const root = /hamburg|root/.test(n);
+  const curled = !root && /curl|moss|triple|forest green|extra|frisee|krausa|paramount/.test(n);
+  const leaf = pickedHex && pickedHex[0] ? pickedHex[0] : curled ? "#3F8A2E" : "#4E9A38";
+  const dk = curled ? "#2C6620" : "#33741F";
+  const baseY = root ? 26 : 36;
+  let g = "";
+  const tips = [[-30, 21], [-12, 25], [6, 26], [24, 22], [38, 16], [-42, 15]].map(([a, l]) => [a, root ? l * .78 : l]);
+  tips.forEach(([a, len]) => { const r = a * Math.PI / 180, x = 20 + Math.sin(r) * len, y = baseY - Math.cos(r) * len;
+    g += `<path d="M20 ${baseY}Q${20 + Math.sin(r) * len * .4} ${baseY - Math.cos(r) * len * .6} ${x.toFixed(1)} ${y.toFixed(1)}" stroke="#86BF5C" stroke-width="1.1" fill="none"/>`; });
+  if(curled){
+    // tight, ruffled moss-curled heads
+    tips.forEach(([a, len], k) => { const r = a * Math.PI / 180, x = 20 + Math.sin(r) * len, y = baseY - Math.cos(r) * len;
+      for(let i = 0; i < 9; i++){ const t = i / 9 * Math.PI * 2, rr = i % 2 ? 3.2 : 2.2;
+        g += `<circle cx="${(x + Math.cos(t) * rr).toFixed(1)}" cy="${(y + Math.sin(t) * rr * .85).toFixed(1)}" r="2" fill="${leaf}" stroke="${dk}" stroke-width=".45"/>`; }
+      g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#6DB04B" stroke="${dk}" stroke-width=".4"/>`;
+      g += `<circle cx="${(x - .8).toFixed(1)}" cy="${(y - .9).toFixed(1)}" r=".8" fill="#fff" opacity=".35"/>`;
+    });
+  } else {
+    // flat, deeply toothed leaflets in threes (Italian / flat-leaf)
+    const lf = `M0 0C-2 -1.5 -4.2 -3 -4.2 -5.2L-2.6 -5L-3.4 -7.6L-1.4 -6.6L0 -10L1.4 -6.6L3.4 -7.6L2.6 -5L4.2 -5.2C4.2 -3 2 -1.5 0 0Z`;
+    tips.forEach(([a, len]) => { const r = a * Math.PI / 180, x = 20 + Math.sin(r) * len, y = baseY - Math.cos(r) * len;
+      [-38, 0, 38].forEach(d => { g += `<path d="${lf}" transform="translate(${(x - Math.sin(r) * 2).toFixed(1)} ${(y + Math.cos(r) * 2).toFixed(1)}) rotate(${a + d}) scale(.78)" fill="${leaf}" stroke="${dk}" stroke-width=".5" stroke-linejoin="round"/>`; });
+      g += `<path d="M0 0L0 -8" transform="translate(${(x - Math.sin(r) * 2).toFixed(1)} ${(y + Math.cos(r) * 2).toFixed(1)}) rotate(${a}) scale(.78)" stroke="#9FD07A" stroke-width=".5"/>`;
+    });
+  }
+  if(root) g += `<path d="M16 26Q15 31 18 38Q20 40 22 38Q25 31 24 26Z" fill="#F1E7CF" stroke="#CDBB92" stroke-width=".6"/><path d="M17.5 30l2 .3M18.5 34l2 .2M21 32l2 -.2" stroke="#CDBB92" stroke-width=".5"/>`;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+/* Herbs: basil, dill, cilantro, nasturtium and roselle, drawn from the variety name. */
+function herbLeaf(x, y, rot, sc, fill, stroke, vein){
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${sc})"><path d="M0 0C-5 -2.5 -5.5 -10 0 -14C5.5 -10 5 -2.5 0 0Z" fill="${fill}" stroke="${stroke}" stroke-width=".6"/>${vein ? `<path d="M0 -1L0 -12.5" stroke="${vein}" stroke-width=".6"/>` : ""}</g>`;
+}
+function basilSVG(name, pickedHex){
+  const n = String(name || "").toLowerCase();
+  const purple = /purple|opal|amethyst|rubin|dark|osmin|purpurascens|red /.test(n);
+  const thai = !purple && /thai|siam|anise|licorice|cinnamon|holy|tulsi/.test(n);
+  const small = /globe|spicy|bush|greek|minette|pistou|dwarf|fino|piccolo/.test(n);
+  const citrus = /lemon|lime/.test(n);
+  const big = /lettuce|napoletano|mammoth|large/.test(n);
+  const leaf = pickedHex && pickedHex[0] ? pickedHex[0] : purple ? "#6B2C5E" : citrus ? "#8CBF4A" : "#3E9A35";
+  const dk = purple ? "#45173D" : "#2B6B22", vein = purple ? "#9A5A8C" : "#7CC45E", stem = (purple || thai) ? "#7B3A6E" : "#6FA84E";
+  let g = "";
+  if(small){ // tidy dome of tiny leaves
+    g += `<path d="M18 38L18 31M22 38L22 31" stroke="${stem}" stroke-width="1.3"/><path d="M5 32C4 18 13 9 20 9C27 9 36 18 35 32Z" fill="${dk}"/>`;
+    const rings = [[13, 15, 32], [9.5, 11, 32], [6, 7, 32], [2.5, 3, 32]];
+    rings.forEach(([ry, rx, y0], k) => { const cnt = 13 - k * 3;
+      for(let i = 0; i < cnt; i++){ const a = Math.PI * (i + .5) / cnt, x = 20 - Math.cos(a) * rx, y = y0 - 1 - Math.sin(a) * ry;
+        g += herbLeaf(x, y + 2.2, (x - 20) * 3, .34, leaf, dk, ""); } });
+    return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+  }
+  g += `<path d="M20 39L20 9" stroke="${stem}" stroke-width="1.5"/>`;
+  const sc = big ? .95 : citrus ? .62 : .8, w = citrus ? .7 : 1;
+  [[34, 1], [26, .9], [18, .75]].forEach(([y, k]) => {
+    g += `<g transform="translate(20 ${y}) scale(${w} 1) translate(-20 ${-y})">${herbLeaf(19, y, -62, sc * k, leaf, dk, vein)}${herbLeaf(21, y, 62, sc * k, leaf, dk, vein)}</g>`;
+  });
+  if(thai) g += `<path d="M20 11L20 2" stroke="${stem}" stroke-width="1.2"/>` + [3, 5.5, 8, 10.5].map((y, i) => `<circle cx="${18.6 + (i % 2) * 2.8}" cy="${y}" r="1.5" fill="#B37BC6" stroke="#7B3A6E" stroke-width=".3"/>`).join("");
+  else g += herbLeaf(19.5, 11, -18, sc * .55, leaf, dk, vein) + herbLeaf(20.5, 11, 18, sc * .55, leaf, dk, vein);
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+function dillSVG(name, pickedHex){
+  const n = String(name || "").toLowerCase();
+  const compact = /fernleaf|dukat|compatto|dwarf|teddy|tetra/.test(n);
+  const col = pickedHex && pickedHex[0] ? pickedHex[0] : "#5E9E45";
+  let g = "";
+  const baseY = 38, fr = compact ? [[-34, 16], [-14, 19], [6, 20], [26, 17]] : [[-36, 13], [-18, 15], [18, 15], [36, 13]];
+  fr.forEach(([a, len]) => {
+    g += `<g transform="rotate(${a} 20 ${baseY})"><line x1="20" y1="${baseY}" x2="20" y2="${baseY - len}" stroke="#8CBF6A" stroke-width="1"/>`;
+    for(let i = 0; i < 6; i++){ const y = baseY - len * (.3 + i * .12), w = 4 - i * .5;
+      g += `<path d="M20 ${y}l${-w} ${-w * 1.1}M20 ${y}l${w} ${-w * 1.1}M${20 - w * .5} ${y - w * .55}l${-w * .4} ${-w * .1}M${20 + w * .5} ${y - w * .55}l${w * .4} ${-w * .1}" stroke="${col}" stroke-width=".55" stroke-linecap="round"/>`; }
+    g += `</g>`;
+  });
+  if(!compact){ // tall stem with a yellow umbrella of flowers
+    g += `<path d="M20 38L20 14" stroke="#8CBF6A" stroke-width="1.3"/>`;
+    for(let i = 0; i < 9; i++){ const a = Math.PI * (.12 + .76 * i / 8), x = 20 - Math.cos(a) * 11, y = 13 - Math.sin(a) * 7;
+      g += `<path d="M20 14L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#A7C85A" stroke-width=".55"/>`;
+      for(let j = 0; j < 4; j++) g += `<circle cx="${(x + Math.cos(j * 1.57) * 1.3).toFixed(1)}" cy="${(y + Math.sin(j * 1.57) * 1.1).toFixed(1)}" r=".9" fill="#E9C82E"/>`; }
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+function cilantroSVG(name, pickedHex){
+  const col = pickedHex && pickedHex[0] ? pickedHex[0] : "#4FA23A";
+  let g = "";
+  const baseY = 38, stems = [[-40, 16], [-22, 22], [-5, 26], [12, 24], [30, 20], [46, 14]];
+  stems.forEach(([a, len], k) => { const r = a * Math.PI / 180, x = 20 + Math.sin(r) * len, y = baseY - Math.cos(r) * len;
+    g += `<path d="M20 ${baseY}Q${(20 + Math.sin(r) * len * .5).toFixed(1)} ${(baseY - Math.cos(r) * len * .55).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}" stroke="#86BF5C" stroke-width="1" fill="none"/>`;
+    // a broad, scalloped leaf in three lobes
+    [-50, 0, 50].forEach(d => { const rr = (a + d) * Math.PI / 180, lx = x + Math.sin(rr) * 3, ly = y - Math.cos(rr) * 3;
+      g += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}C${(lx - 3).toFixed(1)} ${(ly + 1).toFixed(1)} ${(lx - 3.4).toFixed(1)} ${(ly - 3).toFixed(1)} ${(lx - 1).toFixed(1)} ${(ly - 3.4).toFixed(1)}L${lx.toFixed(1)} ${(ly - 2.4).toFixed(1)}L${(lx + 1).toFixed(1)} ${(ly - 3.4).toFixed(1)}C${(lx + 3.4).toFixed(1)} ${(ly - 3).toFixed(1)} ${(lx + 3).toFixed(1)} ${(ly + 1).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}Z" fill="${col}" stroke="#2F7424" stroke-width=".45" stroke-linejoin="round"/>`; });
+  });
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+function nasturtiumSVG(name, pickedHex){
+  const n = String(name || "").toLowerCase();
+  const variegated = /alaska|variegat|milkmaid/.test(n);
+  const fl = pickedHex && pickedHex.length ? pickedHex
+    : /empress|india|crimson|scarlet|red|cherry/.test(n) ? ["#B3172B"] : /black|velvet|mahogany/.test(n) ? ["#5A1420"]
+    : /peach|melba|salmon/.test(n) ? ["#F6C66A"] : /vanilla|cream|milkmaid|white/.test(n) ? ["#F3E6B5"]
+    : /yellow|gold|moonlight|lemon/.test(n) ? ["#F2C21B"] : /jewel|mix|tip top|gleam|whirly/.test(n) ? ["#E8661C", "#F2C21B", "#B3172B"] : ["#EE7A1A"];
+  let g = "";
+  const leaf = (x, y, r) => { let v = `<circle cx="${x}" cy="${y}" r="${r}" fill="#6FB34F" stroke="#3D7A2B" stroke-width=".6"/>`;
+    for(let i = 0; i < 8; i++){ const a = i * Math.PI / 4; v += `<path d="M${x} ${y}L${(x + Math.cos(a) * r * .9).toFixed(1)} ${(y + Math.sin(a) * r * .9).toFixed(1)}" stroke="#B9E09A" stroke-width=".5"/>`; }
+    if(variegated) v += `<path d="M${x - r * .6} ${y - r * .2}q${r * .5} ${-r * .5} ${r} ${-r * .1}M${x - r * .2} ${y + r * .5}q${r * .4} ${-r * .4} ${r * .8} 0" stroke="#F4F2DE" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    return v + `<circle cx="${x}" cy="${y}" r=".9" fill="#B9E09A"/>`; };
+  g += leaf(11, 28, 8) + leaf(29, 30, 7) + leaf(22, 17, 6);
+  const flower = (x, y, c, s) => { let v = "";
+    for(let i = 0; i < 5; i++){ const a = -Math.PI / 2 + i * 2 * Math.PI / 5; v += `<ellipse cx="${(x + Math.cos(a) * 3.4 * s).toFixed(1)}" cy="${(y + Math.sin(a) * 3.4 * s).toFixed(1)}" rx="${(3 * s).toFixed(1)}" ry="${(2.4 * s).toFixed(1)}" transform="rotate(${(a * 180 / Math.PI + 90).toFixed(0)} ${(x + Math.cos(a) * 3.4 * s).toFixed(1)} ${(y + Math.sin(a) * 3.4 * s).toFixed(1)})" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width=".4"/>`; }
+    return v + `<circle cx="${x}" cy="${y}" r="${(1.6 * s).toFixed(1)}" fill="#F7D24A" stroke="#C0392B" stroke-width=".5"/>`; };
+  g += flower(13, 12, fl[0], 1);
+  if(fl[1]) g += flower(30, 16, fl[1], .8);
+  if(fl[2]) g += flower(24, 33, fl[2], .7);
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+function roselleSVG(name, pickedHex){
+  const n = String(name || "").toLowerCase();
+  const col = pickedHex && pickedHex[0] ? pickedHex[0] : /white|green|lime|yellow/.test(n) ? "#9CC75A" : /dark|black|vimto|maroon/.test(n) ? "#6E0F24" : "#B3172B";
+  let g = `<path d="M20 39L20 6" stroke="#7A3A3A" stroke-width="1.4"/>`;
+  // deeply lobed leaves low on the stem
+  const lobe = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0L-7.5 -6.5Q-8 -8 -6.6 -7.6L-1.4 -4.6L-2.6 -11.5Q-2.2 -13 -1 -11.8L0 -5.6L1 -11.8Q2.2 -13 2.6 -11.5L1.4 -4.6L6.6 -7.6Q8 -8 7.5 -6.5Z" fill="#5E9E45" stroke="#356F27" stroke-width=".5" stroke-linejoin="round"/></g>`;
+  g += lobe(19, 35, -60) + lobe(21, 30, 62);
+  // fleshy pointed calyxes (the part you harvest)
+  const calyx = (x, y, s) => { let v = `<path d="M${x} ${y + 6 * s}C${x - 5 * s} ${y + 3 * s} ${x - 4.5 * s} ${y - 3 * s} ${x} ${y - 7 * s}C${x + 4.5 * s} ${y - 3 * s} ${x + 5 * s} ${y + 3 * s} ${x} ${y + 6 * s}Z" fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width=".5"/>`;
+    v += `<path d="M${x} ${y + 5 * s}L${x} ${y - 6 * s}M${x - 2.4 * s} ${y + 3 * s}Q${x - 3 * s} ${y - 2 * s} ${x - 1 * s} ${y - 5.5 * s}M${x + 2.4 * s} ${y + 3 * s}Q${x + 3 * s} ${y - 2 * s} ${x + 1 * s} ${y - 5.5 * s}" stroke="rgba(0,0,0,.22)" stroke-width=".5" fill="none"/>`;
+    return v + `<path d="M${x - 1.6 * s} ${y + 6 * s}l-1.5 1.5M${x + 1.6 * s} ${y + 6 * s}l1.5 1.5M${x} ${y + 6.2 * s}l0 1.8" stroke="#6FA84E" stroke-width=".7"/>`; };
+  g += calyx(12, 20, 1) + calyx(28, 17, 1) + calyx(20, 10, .8);
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
 function peaSVG(name, pickedHex){
   const n = String(name || "").toLowerCase(), id = "fp" + (FP_UID++);
   const snow = /snow|oregon|mammoth|dwarf grey|avalanche|sugar pod|chinese/.test(n) && !/snap/.test(n);
@@ -21207,7 +21961,7 @@ function peaSVG(name, pickedHex){
 const MORE_TILE_CROPS = {
   bushbeans:"bean", longbeans:"bean", wingedbeans:"bean", puertoricanblackbeans:"bean",
   beets:"root", carrots:"root", radishes:"root", turnips:"root",
-  broccoli:"broc", cauliflower:"broc", fennel:"fennel", snappeas:"pea", peas:"pea", snowpeas:"pea"
+  broccoli:"broc", cauliflower:"broc", fennel:"fennel", parsley:"parsley", basil:"basil", dill:"dill", cilantro:"cilantro", nasturtium:"nasturtium", roselle:"roselle", snappeas:"pea", peas:"pea", snowpeas:"pea"
 };
 function moreChipTiles(){
   Object.keys(MORE_TILE_CROPS).forEach(slug => {
@@ -21229,7 +21983,7 @@ function moreChipTiles(){
         const pic = document.createElement("span"); pic.className = "tv-pic";
         const kind = MORE_TILE_CROPS[slug];
         pic.innerHTML = kind === "root" ? rootSVG(name, slug, picked) : kind === "broc" ? brocSVG(slug === "cauliflower" ? "cauliflower " + name : name, picked)
-          : kind === "fennel" ? fennelSVG(name, picked) : kind === "pea" ? peaSVG(name, picked) : beanSVG(clean || name, slug, picked);
+          : kind === "fennel" ? fennelSVG(name, picked) : kind === "parsley" ? parsleySVG(name, picked) : kind === "basil" ? basilSVG(name, picked) : kind === "dill" ? dillSVG(name, picked) : kind === "cilantro" ? cilantroSVG(name, picked) : kind === "nasturtium" ? nasturtiumSVG(name, picked) : kind === "roselle" ? roselleSVG(name, picked) : kind === "pea" ? peaSVG(name, picked) : beanSVG(clean || name, slug, picked);
         const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
         const tags = document.createElement("span"); tags.className = "tv-meta";
         tags.innerHTML = `${dtm ? `<i class="tv-dtm">${fertEsc(dtm)} days</i>` : ""}${flags.map(f => `<i class="tv-f1">${f}</i>`).join("")}`;
