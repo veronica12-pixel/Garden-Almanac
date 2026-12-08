@@ -1168,12 +1168,31 @@
   }
   .hchart-month-none{ color:var(--ink-soft); background:none; padding:2px 0; }
   .hchart-month-dot{ flex:none; width:6px; height:6px; border-radius:50%; }
+  /* tomato variety tiles inside the sowing dates */
+  .sow-card-varieties.tv-chips{ display:grid !important; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:7px; font-size:0 !important; padding:8px !important; }
+  .sow-card-varieties.tv-chips > :not(.variety-chip){ display:none !important; }
+  .sow-card.tidy-folded > .sow-card-varieties.tv-chips{ display:none !important; }
+  /* a tile being edited spreads across the whole row so the edit form fits */
+  .tv-chips .variety-chip:has(.variety-edit-group), .tv-chips .variety-chip.tv-editing{ grid-column:1 / -1; display:block !important; text-align:left; padding:10px !important; cursor:default; }
+  .tv-chips .variety-chip::before, .tv-chips .variety-chip::after{ content:none !important; display:none !important; }
+  .sow-card-varieties.tv-chips .variety-chip{ position:relative; display:flex !important; flex-direction:column; align-items:center; gap:3px; margin:0 !important; min-width:0; padding:7px 3px 7px !important; background:#fff !important; border-radius:13px !important; box-shadow:0 0 0 1px #E6D8F0, 0 2px 4px rgba(90,60,120,.08); font-size:12px !important; text-align:center; white-space:normal !important; cursor:pointer; }
+  .tv-chips .tv-pic svg{ width:46px; height:46px; display:block; }
+  .tv-chips .tv-name{ font:700 12px/1.15 'Inter',sans-serif; color:#3A2C28; overflow-wrap:anywhere; min-height:28px; display:flex; align-items:center; justify-content:center; }
+  .tv-chips .tv-meta{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:3px; }
+  .tv-chips .tv-meta i{ font-style:normal; font:600 10px 'Inter',sans-serif; border-radius:6px; padding:1px 5px; }
+  .tv-chips .variety-color-swatch{ margin:0 !important; }
+  .tv-chips .tv-google{ margin-top:2px; font:600 10.5px 'Inter',sans-serif !important; color:#3A62B8 !important; text-decoration:none; border:1px solid #D5DEF0; border-radius:999px; padding:2px 8px; background:#F7F9FE; }
   .tv-grid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
   .tv-tile{ position:relative; background:#fff; border-radius:14px; box-shadow:0 0 0 1px #F0E0DB, 0 2px 4px rgba(120,60,40,.08); padding:8px 4px 7px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:3px; cursor:pointer; min-width:0; font-family:'Inter',sans-serif; }
   .tv-tile.open{ box-shadow:0 0 0 2px #C0392B, 0 3px 8px rgba(120,60,40,.18); }
   .tv-tile svg{ width:52px; height:52px; display:block; }
   .tv-score{ position:absolute; top:4px; right:4px; }
   .tv-score .variety-score{ font-size:9.5px; padding:1px 4px; }
+  .tv-chips .variety-chip > .tv-star{ position:absolute; top:1px; right:1px; width:33px; height:33px; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25)); }
+  .tv-star svg{ width:100%; height:100%; display:block; }
+  .tv-star b{ position:absolute; left:0; right:0; top:52%; transform:translateY(-50%); text-align:center; font:800 10px 'Inter',sans-serif; color:#fff; letter-spacing:-.4px; }
+  .tv-chips .variety-chip > .tv-score{ position:absolute; top:4px; right:4px; }
+  .tv-chips .variety-chip > .tv-score .variety-score{ font:700 10.5px 'Inter',sans-serif; padding:2px 6px; border-radius:999px; color:#fff; margin:0; }
   .tv-name{ font-size:12px; font-weight:700; color:#3A2C28; line-height:1.15; min-height:28px; display:flex; align-items:center; justify-content:center; overflow-wrap:anywhere; }
   .tv-meta{ display:flex; flex-wrap:wrap; justify-content:center; gap:3px; }
   .tv-meta i{ font-style:normal; font-size:10.5px; font-weight:600; border-radius:6px; padding:1px 5px; }
@@ -1183,6 +1202,44 @@
   .tv-sheet{ grid-column:1 / -1; margin:0 !important; padding:8px 11px 10px !important; }
   .tv-sheet .ft-prof-t{ display:flex; align-items:center; gap:6px; font-weight:700; margin-bottom:4px; }
   .tv-close{ margin-left:auto; border:none; background:#F1ECEA; color:#6b5a55; width:26px; height:26px; border-radius:999px; font-size:13px; cursor:pointer; }
+  .actual-field{ position:relative; }
+  .actual-field > .af-close{ display:none; }
+  .actual-field.af-open > .af-close{ display:flex; position:absolute; top:-2px; right:0; width:30px; height:30px; align-items:center; justify-content:center; border:none; border-radius:999px; background:#F1ECEA; color:#5a4a45; font-size:14px; cursor:pointer; z-index:3; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .bug-name-label{ position:relative; }
+  .bug-suggest{ position:absolute; left:0; right:0; top:100%; margin-top:4px; z-index:30; background:#fff; border:1px solid #E5D6D0; border-radius:12px; box-shadow:0 10px 24px rgba(40,30,50,.18); overflow:hidden; max-height:300px; overflow-y:auto; text-transform:none; letter-spacing:normal; }
+  .bug-suggest[hidden]{ display:none; }
+  .bs-opt{ display:flex; align-items:center; gap:8px; width:100%; text-align:left; border:none; background:#fff; padding:10px 12px; font:500 15px 'Inter',sans-serif; color:#3A2C28; cursor:pointer; border-bottom:1px solid #F3ECE8; }
+  .bs-opt:last-child{ border-bottom:none; }
+  .bs-opt:active, .bs-opt:hover{ background:#F4FAEE; }
+  .bs-ic{ flex:none; font-size:14px; }
+  .bs-nm{ flex:1; min-width:0; }
+  .bs-opt small{ flex:none; font-size:11px; color:#7a6a65; }
+  /* Add a New Garden → What's around it? */
+  .wa-box{ margin:14px 0 8px; padding:12px; border:1px solid #E3CFB2; border-radius:14px; background:#FFFCF6; font-family:'Inter',sans-serif; text-align:left; }
+  .wa-h{ font-weight:700; font-size:15px; color:#3A2C28; }
+  .wa-h small{ display:block; font-weight:400; font-size:12px; color:#7a6a65; margin-top:2px; }
+  .wa-row{ display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #EFE3D2; border-radius:12px; padding:8px 10px; margin-top:8px; font-size:13.5px; }
+  .wa-row.editing{ border-color:#8A5A2B; box-shadow:0 0 0 1px #8A5A2B; }
+  .wa-row .ic{ font-size:22px; flex:none; }
+  .wa-row .tx{ flex:1; min-width:0; }
+  .wa-row small{ display:block; color:#7a6a65; font-size:11.5px; }
+  .wa-row button{ flex:none; border:none; background:#F6F2EF; color:#8A5A2B; border-radius:999px; padding:5px 9px; font:600 12px 'Inter',sans-serif; cursor:pointer; }
+  .wa-add{ margin-top:10px; padding:10px; border:1.5px dashed #C9A57E; border-radius:12px; background:#fff; }
+  .wa-kinds{ display:flex; flex-wrap:wrap; gap:6px; }
+  .wa-kinds button{ padding:6px 10px; border-radius:999px; border:1px solid #E5D6D0; background:#F6F2EF; font:500 13px 'Inter',sans-serif; color:#3A2C28; cursor:pointer; }
+  .wa-kinds button.on{ background:#8A5A2B; color:#fff; border-color:#5A3A1C; }
+  .wa-lbl{ font-size:11.5px; font-weight:700; color:#7A5236; text-transform:uppercase; letter-spacing:.04em; margin:10px 0 4px; }
+  .wa-compass{ transform:scale(.8); transform-origin:top center; margin:0 auto -40px; }
+  .wa-dirtxt{ text-align:center; font-size:12.5px; font-weight:600; color:#5a4a45; margin:2px 0 8px; }
+  .wa-nums{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+  .wa-nums label[hidden]{ display:none !important; }
+  .wa-nums label{ display:flex; flex-direction:column; gap:3px; font-size:11px; font-weight:700; color:#7A5236; }
+  .wa-nums input{ width:100% !important; max-width:100% !important; box-sizing:border-box; margin:0 !important; border:1px solid #E5D6D0; border-radius:10px; padding:9px 10px; background:#FFFBF9; font:16px 'Inter',sans-serif; color:#3A2C28; min-width:0; }
+  .wa-hint{ font-size:12px; color:#A13636; min-height:0; margin-top:6px; }
+  .wa-btnrow{ display:flex; gap:8px; margin-top:8px; }
+  .wa-btn{ flex:1; padding:11px; border-radius:12px; border:none; background:linear-gradient(180deg,#E8F5EC,#CDEBD7); color:#2F6B45; font:700 14px 'Inter',sans-serif; box-shadow:0 2px 0 #9ccfae; cursor:pointer; }
+  .wa-cancel{ flex:none; padding:11px 14px; border-radius:12px; border:none; background:#F1ECEA; color:#5a4a45; font:600 14px 'Inter',sans-serif; cursor:pointer; }
+  .wa-sun{ margin-top:12px; background:linear-gradient(180deg,#FFFBE6,#FDF1C2); border:1px solid #EBD27A; border-radius:12px; padding:10px; font-size:13px; line-height:1.45; color:#4a3a10; }
   .bio-sym{ font-style:normal; font-size:.95em; line-height:1; }
   .bio-sym-lg{ font-size:20px; }
   .bio-pop{ position:absolute; z-index:60; pointer-events:none; background:#fff; border-radius:16px; padding:10px 14px; box-shadow:0 10px 28px rgba(20,20,60,.35); font-family:Inter,sans-serif; min-width:170px; transform:translateX(-50%); text-align:left; }
@@ -3376,6 +3433,13 @@
   .bg-gardens[hidden]{ display:none !important; }
   .bg-gchip{ flex:none; padding:6px 12px !important; min-height:34px; border-radius:999px !important; font-family:'Inter',sans-serif; font-size:13px; font-weight:600; color:#222 !important;
     background:linear-gradient(180deg,#FFFFFF 0%,#F2ECF7 100%) !important; border:1px solid #D9CCE6 !important; box-shadow:0 1px 2px rgba(90,70,110,.06), 0 3px 8px rgba(90,70,110,.08) !important; white-space:nowrap; cursor:pointer; }
+  .bg-del-row{ margin:26px 0 8px; padding-top:14px; border-top:1px dashed #E3CFB2; text-align:center; font-family:'Inter',sans-serif; }
+  .bg-del-row[hidden]{ display:none; }
+  /* same size and shape as the six Garden Beds buttons, alone in the middle, in red */
+  #tab-beds .bg-del-grid{ margin:0 0 6px !important; }
+  #tab-beds .bg-del-grid > .bg-act-del .gb-tx{ font:700 11.5px/1.1 'Inter',sans-serif !important; }
+  #tab-beds .bg-del-grid > .bg-act-del{ grid-column:2; background:linear-gradient(180deg,#FFF1F1 0%,#F9D3D3 52%,#F2B8B8 100%) !important; border:1px solid #D98C8C !important; color:#8A2C2C !important; box-shadow:0 4px 0 #E3A7A7, 0 6px 10px rgba(140,40,40,.15) !important; }
+  .bg-del-row small{ display:block; margin-top:6px; font-size:11.5px; color:#8a7a75; }
   .bg-gchip.on{ background:linear-gradient(180deg,#E9FCEF 0%,#BAF3CD 48%,#94E6AF 100%) !important; border:1px solid #448C60 !important; box-shadow:inset 0 0 0 1.5px #448C60, 0 2px 6px rgba(0,0,0,.1) !important; }
   #tab-beds .bgng-head{ background:linear-gradient(180deg,#FCE9F2 0%,#F3BAD3 48%,#E694B7 100%) !important; border:1px solid #CA7299 !important; }
   .bgng{ margin-top:6px !important; }
@@ -4758,11 +4822,31 @@
           <div class="bgsz-row"><div class="bgsz-lbl">Width<small>squares across</small></div><div class="bgsz-sp"><button type="button" data-ng="w" data-d="-1" aria-label="Narrower">−</button><span id="bgNgW"></span><button type="button" data-ng="w" data-d="1" aria-label="Wider">+</button></div></div>
           <div class="bgsz-row"><div class="bgsz-lbl">Length<small>end to end</small></div><div class="bgsz-sp"><button type="button" data-ng="l" data-d="-1" aria-label="Shorter">−</button><span id="bgNgL"></span><button type="button" data-ng="l" data-d="1" aria-label="Longer">+</button></div></div>
           <div class="bgsz-dirlbl">Direction <small>tap which way the long side of the beds runs</small></div><div class="nb-compass bg-dirpick" id="bgNgDir"><div class="nb-rose"></div><div class="nb-bed"></div><button type="button" class="nb-dir" data-dir="N" style="left:88.0px;top:-2.0px" aria-label="N">N</button><button type="button" class="nb-dir" data-dir="NE" style="left:151.6px;top:24.4px" aria-label="NE">NE</button><button type="button" class="nb-dir" data-dir="E" style="left:178.0px;top:88.0px" aria-label="E">E</button><button type="button" class="nb-dir" data-dir="SE" style="left:151.6px;top:151.6px" aria-label="SE">SE</button><button type="button" class="nb-dir" data-dir="S" style="left:88.0px;top:178.0px" aria-label="S">S</button><button type="button" class="nb-dir" data-dir="SW" style="left:24.4px;top:151.6px" aria-label="SW">SW</button><button type="button" class="nb-dir" data-dir="W" style="left:-2.0px;top:88.0px" aria-label="W">W</button><button type="button" class="nb-dir" data-dir="NW" style="left:24.4px;top:24.4px" aria-label="NW">NW</button></div><div class="nb-dirtxt" id="bgNgDirTxt">No direction picked yet</div>
+          <div class="wa-box" id="waBox">
+            <div class="wa-h">🌳 What's around it? <small>Anything that could shade these beds. Skip it if they're in open sun.</small></div>
+            <div id="waList"></div>
+            <div class="wa-add">
+              <div class="wa-lbl" id="waAddLbl">Add something</div>
+              <div class="wa-kinds" id="waKinds"><button type="button" data-k="tree" class="on">🌳 Tree</button><button type="button" data-k="palm">🌴 Palm</button><button type="button" data-k="house">🏠 House</button><button type="button" data-k="fence">🧱 Fence / wall</button><button type="button" data-k="hedge">🌿 Hedge</button></div>
+              <div class="wa-lbl">Which way from the beds?</div>
+              <div id="waDirSlot"></div>
+              <div class="wa-dirtxt" id="waDirTxt">Tap a direction</div>
+              <div class="wa-nums">
+                <label>Height (ft)<input type="number" inputmode="decimal" id="waH" placeholder="e.g. 40"></label>
+                <label>Distance from beds (ft)<input type="number" inputmode="decimal" id="waD" placeholder="e.g. 30"></label>
+                <label id="waLenWrap" hidden>Length (ft)<input type="number" inputmode="decimal" id="waL" placeholder="e.g. 50"></label>
+              </div>
+              <div class="wa-hint" id="waHint"></div>
+              <div class="wa-btnrow"><button type="button" class="wa-cancel" id="waCancelEdit" hidden>Cancel</button><button type="button" class="wa-btn" id="waAdd">+ Add</button></div>
+            </div>
+            <div class="wa-sun" id="waSun"></div>
+          </div>
           <div class="bgsz-pvlbl">Preview <b id="bgNgSum"></b></div>
           <div class="bgsz-pv" id="bgNgPv"></div>
           <div class="bgsz-btns"><button type="button" class="bgsz-reset" id="bgNgCancel"><span class="gb-ic">✖️</span><span class="gb-tx">Cancel</span></button><button type="button" class="bgsz-apply" id="bgNgCreate"><span class="gb-ic">✅</span><span class="gb-tx">Create garden</span></button></div>
         </div>
       </div>
+      <div class="bg-del-row" id="bgDelRow" hidden><div class="bg-grid6 bg-del-grid"><button type="button" class="bg-act bg-act-del" id="bgDelGarden"><span class="gb-ic">🗑️</span><span class="gb-tx">Delete Garden</span></button></div><small>It always asks first, and you can undo it right after.</small></div>
       <div class="bg-all" id="bgAll" hidden>
         <div class="bg-all-top"><b>All beds</b><span class="bg-all-season" id="bgAllSeason"></span><span class="bg-all-tip" id="bgAllTip">🤏 Pinch to zoom · double-tap to reset</span><span style="flex:1"></span><button type="button" id="bgAllClose" class="text-close" aria-label="Close">CLOSE</button></div>
         <div class="bg-all-body" id="bgAllBody"><div class="bg-all-inner" id="bgAllInner"></div></div>
@@ -5272,10 +5356,11 @@
 
 <div class="modal-backdrop" id="bugSheet">
   <div class="modal">
+    <div class="modal-top-close-wrap"><button type="button" class="modal-top-close" id="bugTopClose" aria-label="Close">CLOSE</button></div>
     <h3 id="bugSheetTitle">Bug Alert</h3>
     <div class="bug-form">
       <label>Date found<input type="date" id="bugDate"></label>
-      <label>Bug<input type="text" id="bugName" list="bugNameList" placeholder="e.g. Tomato hornworm" autocomplete="off"></label>
+      <label class="bug-name-label">Bug<input type="text" id="bugName" placeholder="e.g. Tomato hornworm" autocomplete="off" autocapitalize="words"><div id="bugSuggest" class="bug-suggest" role="listbox" hidden></div></label>
       <datalist id="bugNameList"></datalist>
       <div class="bug-usual" id="bugUsual" hidden>🐛 Usual pests — tap one to log it</div>
       <div class="bug-quick" id="bugQuick"></div>
@@ -5944,18 +6029,54 @@ const TOMATO_PIC_INFO = [
   ["everglades",      { s:"round",  z:.42, c:["#F7D23A"] }],
   ["orangepeach",     { s:"round",  z:.84, c:["#F5A54A","#F7C9A0"], fuzz:true }],
   ["gardengem",       { s:"plum",   z:.86, c:["#D8392C"] }],
-  ["principeborghese",{ s:"plum",   z:.7,  c:["#D2362B"] }]
+  ["principeborghese",{ s:"plum",   z:.7,  c:["#D2362B"] }],
+  ["accordion",       { s:"slicer", z:.95, c:["#F08A24"] }],
+  ["greenzebra",      { s:"round",  z:.76, c:["#9CC54A","#E8D44A"] }],
+  ["celebrity",       { s:"round",  z:.86, c:["#D33A2C"] }],
+  ["cherokeepurple",  { s:"slicer", z:.95, c:["#6E2E3A"] }],
+  ["sungold",         { s:"round",  z:.64, c:["#F39A1E"] }]
 ];
 let TOMATO_PIC_UID = 0;
+// The color checkboxes in the variety form → the color used in the drawing.
+const TOMATO_PIC_HEX = { red:"#D33A2C", orange:"#F08A24", yellow:"#F6C21C", black:"#3E1F2B", brown:"#6B3B22", green:"#7DBA4E",
+  pink:"#E8879C", purple:"#5A2A5E", white:"#EFE6CF", bicolor:"#F08A24", striped:"#D0302A" };
+/* New varieties get a drawing automatically: when a name isn't in the lists,
+   its shape is guessed from words in it (cherry, Roma, romaine, jalapeño,
+   Japanese…) and its color from the colors you pick, or from a color word in
+   the name (yellow, gold, purple, white…). */
+function varColorWord(name){
+  const n = String(name || "").toLowerCase();
+  const W = [["black","#3E1F2B"],["chocolate","#6B3B22"],["brown","#6B3B22"],["purple","#5A2A5E"],["violet","#5A2A5E"],["pink","#E8879C"],["rose","#E8879C"],
+    ["white","#EFE6CF"],["ivory","#EFE6CF"],["gold","#F6C21C"],["yellow","#F6C21C"],["lemon","#F6D43A"],["orange","#F08A24"],["tangerine","#F08A24"],["green","#7DBA4E"],["red","#D33A2C"],["scarlet","#D33A2C"]];
+  const hit = W.find(([w]) => new RegExp("\\b" + w).test(n));
+  return hit ? hit[1] : null;
+}
+function tomatoGuess(name){
+  const n = String(name || "").toLowerCase(), col = varColorWord(n);
+  let o = { s:"round", z:.8, c:["#D33A2C"] };
+  if(/currant|micro|tiny/.test(n)) o = { s:"round", z:.42, c:["#D33A2C"] };
+  else if(/grape|roma|paste|plum|san marzano|marzano|amish|juliet|saladette/.test(n)) o = { s:"plum", z:/grape/.test(n) ? .62 : .85, c:["#D33A2C"] };
+  else if(/cherry|cocktail|sweet ?100|million|bite/.test(n)) o = { s:"round", z:.64, c:["#D33A2C"] };
+  else if(/pear/.test(n)) o = { s:"pear", z:.74, c:["#D33A2C"] };
+  else if(/heart|oxheart|cuore/.test(n)) o = { s:"heart", z:.9, c:["#D33A2C"] };
+  else if(/torch|flame|bumble|blush/.test(n)) o = { s:"torch", z:.82, c:["#D0302A","#F2B630"] };
+  else if(/beef|steak|brandywine|cherokee|mortgage|giant|ponderosa|costoluto|ruffled|pleated|accordion/.test(n)) o = { s:"slicer", z:1, c:["#D33A2C"] };
+  if(col) o.c = [col].concat(/zebra|stripe|tiger/.test(n) ? ["#E8D44A"] : []);
+  else if(/zebra|stripe|tiger/.test(n)) o.c = ["#D33A2C","#F2B630"];
+  return o;
+}
 function tomatoPicInfo(name){
   const k = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const hit = TOMATO_PIC_INFO.find(([key]) => k.includes(key));
-  if(!hit) return null;
+  if(!hit) return tomatoGuess(name);
   if(k.includes("yellow") && hit[0] !== "everglades" && hit[0] !== "yellowpear") return { ...hit[1], c:["#F6C21C"] };
   return hit[1];
 }
+// Colors: the ones you picked for the variety (fallbackHex) win; otherwise the
+// built-in ones; otherwise red. Shape and size still come from the built-in info.
 function tomatoPicSVG(name, green, fallbackHex){
-  const v = tomatoPicInfo(name) || { s:"round", z:.72, c:(fallbackHex && fallbackHex.length ? fallbackHex : ["#D33A2C"]) };
+  const base = tomatoPicInfo(name) || { s:"round", z:.72, c:["#D33A2C"] };
+  const v = (fallbackHex && fallbackHex.length) ? { ...base, c: fallbackHex.slice(0, 2), fuzz: base.fuzz && fallbackHex.length < 2 } : base;
   const id = "tpg" + (TOMATO_PIC_UID++), z = v.z;
   const rgb = h => { h = String(h).replace("#", ""); if(h.length === 3) h = h.split("").map(c => c + c).join(""); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
   const lighten = h => "rgb(" + rgb(h).map(x => Math.round(x + (255 - x) * .35)).join(",") + ")";
@@ -5970,6 +6091,11 @@ function tomatoPicSVG(name, green, fallbackHex){
   if(v.s === "torch")  body = `<path d="M20 8c7 0 11 5 11 12 0 8-6 15-11 18C15 35 9 28 9 20 9 13 13 8 20 8z" fill="url(#${id})"/><path d="M14 13c-1 7 1 15 5 21M20 9c0 9 0 18 0 27M26 13c1 7-1 15-5 21" stroke="${two}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="${green ? .6 : .9}"/>`;
   if(v.s === "pear")   body = `<path d="M20 9c4 0 5 4 5 7 0 3 7 6 7 13 0 6-5 9-12 9s-12-3-12-9c0-7 7-10 7-13 0-3 1-7 5-7z" fill="url(#${id})"/>`;
   if(v.s === "heart")  body = `<path d="M20 37C13 32 7 25 7 18c0-5 3-8 7-8 3 0 5 1 6 3 1-2 3-3 6-3 4 0 7 3 7 8 0 7-6 14-13 19z" fill="url(#${id})"/>` + (green ? "" : `<path d="M9 15c3-3 8-3 11 0 3-3 8-3 11 0-3 2-8 3-11 1-3 2-8 1-11-1z" fill="#4C6B2A" opacity=".75"/>`);
+  // A second color (that isn't the torch stripes or peach fuzz) shows as soft stripes.
+  if(!green && v.c[1] && v.c[1] !== v.c[0] && !v.fuzz && v.s !== "torch" && v.s !== "heart"){
+    const sx = v.s === "plum" ? 6 : v.s === "pear" ? 5 : 8;
+    body += `<path d="M${20 - sx} 12c-2 6-2 15 1 22M20 10v26M${20 + sx} 12c2 6 2 15-1 22" stroke="${v.c[1]}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>`;
+  }
   const top = { slicer:11, pear:9, heart:13, torch:8, plum:8 }[v.s] || 9;
   const calyx = `<g transform="translate(20 ${top})"><path d="M0 0l-6 -1 4 2-5 3 6-1-1 5 2-4 3 4-1-5 6 1-5-3 4-2-6 1z" fill="#3F7A2B"/><path d="M0 0v-4" stroke="#3F7A2B" stroke-width="1.6" stroke-linecap="round"/></g>`;
   const shine = `<ellipse cx="15" cy="17" rx="3.2" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 15 17)"/>`;
@@ -6983,6 +7109,8 @@ async function fillCropVarieties(card, slug){
     box.querySelectorAll(".ft-globe").forEach(x => x.addEventListener("click", e => e.stopPropagation()));
     return;
   }
+  // Tomatoes: the varieties show as picture tiles inside each sowing date instead.
+  if(slug === "tomatoes"){ if(dd) dd.hidden = true; box.innerHTML = ""; return; }
   if(dd){ dd.hidden = false; dd.querySelector(".sub-tile-name").textContent = `Your ${CROP_VARIETY_INFO[slug] && CROP_VARIETY_INFO[slug].label || cropNm} varieties`; }
   const cnt = card.querySelector(".pv-count"); if(cnt) cnt.textContent = names.length;
   const info = CROP_VARIETY_INFO[slug] || {}, part = info.part || ["🌱", "Harvest"];
@@ -8928,7 +9056,7 @@ function tidyCard(card){
       b.addEventListener("click", e => {
         e.preventDefault(); e.stopPropagation();
         const folded = sc.classList.toggle("tidy-folded");
-        b.textContent = folded ? vLabel : `Hide ▴`;
+        b.textContent = folded ? vLabel : `Close ▴`;
         widen();
       });
       head.appendChild(b);
@@ -10871,6 +10999,7 @@ async function renderGrid(sectionKey, containerId){
           wrap.appendChild(btnRow);
           hostEl.textContent = "";
           hostEl.appendChild(wrap);
+          if(hostEl.closest && hostEl.closest(".tv-chips")){ hostEl.classList.add("tv-editing"); setTimeout(() => hostEl.scrollIntoView({ behavior:"smooth", block:"nearest" }), 30); }
           nameInput.focus();
           nameInput.select();
           let done = false;
@@ -15648,6 +15777,74 @@ const COMMON_PESTS = ["Tomato hornworm", "Tobacco hornworm", "Aphids", "Whitefli
   "Spider mites", "Thrips", "Leafminers", "Mealybugs", "Scale", "Pepper weevil", "Colorado potato beetle",
   "Sweet potato weevil", "Mole crickets", "Grasshoppers", "Lubber grasshoppers", "Fire ants", "Slugs", "Snails",
   "Cutworms", "Root-knot nematodes", "Caterpillars", "Japanese beetles", "Earwigs", "Pill bugs"];
+/* Bug Alert: as you type a bug's name, suggest matches — your own past bug
+   alerts first (this crop's, then other crops', any season), then common
+   pests. Typing "ar" offers e.g. Armyworm Yellow Stripe, Armyworms, Fall
+   armyworm, Beet armyworm. Tap one to fill it in. */
+async function bugSuggestIndex(slug){
+  const seen = new Map(); // lowercased name -> { name, n, here, crops:Set, last }
+  try{
+    const { keys } = await window.storage.list("bugs:", false);
+    for(const k of keys || []){
+      const parts = String(k).split(":"), cropSlug = parts[2];
+      let arr = [];
+      try{ const r = await window.storage.get(k, false); arr = r ? (JSON.parse(r.value) || []) : []; }catch(e){}
+      arr.forEach(b => {
+        const nm = String(b && (b.bug || b.name) || "").trim(); if(!nm) return;
+        const key = nm.toLowerCase();
+        const o = seen.get(key) || { name: nm, n: 0, here: false, crops: new Set(), last: "" };
+        o.n++; if(cropSlug === slug) o.here = true; o.crops.add(cropSlug);
+        if(String(b.date || "") > o.last){ o.last = String(b.date || ""); o.name = nm; }
+        seen.set(key, o);
+      });
+    }
+  }catch(e){}
+  return seen;
+}
+function bugSuggestSetup(nameEl, p){
+  const box = document.getElementById("bugSuggest");
+  if(!box) return;
+  nameEl._sugSlug = p.slug;
+  nameEl._sugIdx = bugSuggestIndex(p.slug);
+  box.hidden = true;
+  if(nameEl._sugInit) return;
+  nameEl._sugInit = true;
+  const cropName = slug => { for(const sk of Object.keys(DATA_now())){ const c = (DATA_now()[sk] || []).find(x => x.slug === slug); if(c) return c.name; } return slug; };
+  const draw = async () => {
+    const q = nameEl.value.trim().toLowerCase();
+    if(!q){ box.hidden = true; return; }
+    const idx = await nameEl._sugIdx;
+    const hit = n => { const t = n.toLowerCase(); return t.startsWith(q) || t.split(/[\s\-\/]+/).some(w => w.startsWith(q)); };
+    const past = [...idx.values()].filter(o => hit(o.name))
+      .sort((a, b) => (b.here - a.here) || (b.last > a.last ? 1 : b.last < a.last ? -1 : 0) || (b.n - a.n));
+    const pastKeys = new Set(past.map(o => o.name.toLowerCase()));
+    const common = COMMON_PESTS.concat(QUICK_BUGS).filter((n, i, a) => a.indexOf(n) === i && hit(n) && !pastKeys.has(n.toLowerCase()));
+    const rows = past.slice(0, 6).map(o => {
+      const where = o.here ? `${o.n}× on ${bugEsc(cropName(nameEl._sugSlug))}` : `${o.n}× · ${[...o.crops].slice(0, 2).map(cropName).map(bugEsc).join(", ")}`;
+      return `<button type="button" class="bs-opt" data-v="${bugEsc(o.name)}"><span class="bs-ic">🕘</span><span class="bs-nm">${bugEsc(o.name)}</span><small>${where}</small></button>`;
+    }).concat(common.slice(0, Math.max(2, 8 - Math.min(6, past.length))).map(n =>
+      `<button type="button" class="bs-opt" data-v="${bugEsc(n)}"><span class="bs-ic">🐛</span><span class="bs-nm">${bugEsc(n)}</span></button>`));
+    if(!rows.length || (rows.length === 1 && box.querySelector && nameEl.value.trim().toLowerCase() === (past[0] ? past[0].name : common[0] || "").toLowerCase())){ box.hidden = true; return; }
+    box.innerHTML = rows.join("");
+    box.hidden = false;
+  };
+  nameEl.addEventListener("input", () => { if(nameEl._sugPicking) return; draw(); });
+  nameEl.addEventListener("focus", draw);
+  nameEl.addEventListener("blur", () => setTimeout(() => { box.hidden = true; }, 180));
+  nameEl.addEventListener("keydown", e => { if(e.key === "Escape") box.hidden = true; });
+  // pointerdown so the pick lands before the box closes on blur
+  box.addEventListener("pointerdown", e => {
+    const b = e.target.closest(".bs-opt"); if(!b) return;
+    e.preventDefault();
+    nameEl._sugPicking = true;
+    nameEl.value = b.dataset.v;
+    nameEl.dispatchEvent(new Event("input", { bubbles:true }));
+    nameEl._sugPicking = false;
+    box.hidden = true;
+  });
+  // the label wraps the box, so a tap on it shouldn't refocus/re-open oddly
+  box.addEventListener("click", e => e.preventDefault());
+}
 async function getBugsFor(season, slug){
   try{
     const r = await window.storage.get(`bugs:${season}:${slug}`, false);
@@ -15687,6 +15884,7 @@ async function openBugSheet(p, onChange, editId, icon){
   const quick = document.getElementById("bugQuick");
   document.getElementById("bugSheetTitle").innerHTML = `${icon || HORNWORM_SVG}<span>Bug Alert — ${bugEsc(p.name)}</span>`;
   document.getElementById("bugNameList").innerHTML = COMMON_PESTS.map(n => `<option value="${bugEsc(n)}">`).join("");
+  bugSuggestSetup(nameEl, p);
   let bugs = await getBugs(p.slug);
   let editing = null;
   const syncQuick = () => quick.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.textContent.toLowerCase() === nameEl.value.trim().toLowerCase()));
@@ -15753,6 +15951,7 @@ async function openBugSheet(p, onChange, editId, icon){
   const sheet = document.getElementById("bugSheet");
   const close = () => sheet.classList.remove("show");
   document.getElementById("bugCancelBtn").addEventListener("click", close);
+  document.getElementById("bugTopClose").addEventListener("click", close);
   sheet.addEventListener("click", e => { if(e.target === sheet) close(); });
 })();
 // Fold away the entry boxes for any step that already has an entry logged.
@@ -15818,6 +16017,18 @@ async function openBugSheet(p, onChange, editId, icon){
       // A new entry was just saved (or one removed) — fold the boxes away again.
       if(field.dataset.afCount !== undefined && count > Number(field.dataset.afCount)) field.dataset.afOpen = "";
       field.dataset.afCount = String(count);
+    }
+    // Also fold away when a save adds to an entry that's already there (e.g. one
+    // more variety on the same sow date): the entries' text changes, not their count.
+    const sig = chips.textContent.replace(/\s+/g, " ").trim();
+    if(field.dataset.afSig !== undefined && sig !== field.dataset.afSig && field.dataset.afOpen === "1" && count > 0) field.dataset.afOpen = "";
+    field.dataset.afSig = sig;
+    // A ✕ in the open entry boxes' top-right corner closes them.
+    if(!field._afClose){
+      const x = document.createElement("button");
+      x.type = "button"; x.className = "af-close"; x.setAttribute("aria-label", "Close"); x.title = "Close"; x.textContent = "✕";
+      x.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); field.dataset.afOpen = ""; field.classList.remove("af-open"); apply(field); });
+      field.appendChild(x); field._afClose = x;
     }
     let open = field.dataset.afOpen === "1";
     // Germination has no "add another" button: its boxes simply come back
@@ -16674,6 +16885,21 @@ function bgRenderGardenChips(){
   el.hidden = bgGardens.length < 2;
   el.innerHTML = bgGardens.map(g => `<button type="button" class="bg-gchip${g.id === BG_GARDEN ? " on" : ""}" data-gid="${fertEsc(g.id)}">${g.id === "" ? "🏡" : "🌱"} ${fertEsc(g.name)}</button>`).join("");
   el.querySelectorAll("[data-gid]").forEach(b => b.addEventListener("click", () => { if(b.dataset.gid !== BG_GARDEN) bgOpenGarden(b.dataset.gid); }));
+  // "Delete this garden" at the very bottom of the page — only for an added garden that's open.
+  const dr = document.getElementById("bgDelRow"), db = document.getElementById("bgDelGarden");
+  if(dr && db){ const g = bgGardens.find(x => x.id === BG_GARDEN); dr.hidden = !BG_GARDEN || !g || READ_ONLY; if(g) db.querySelector(".gb-tx").textContent = `Delete ${g.name}`; }
+}
+// Delete an added garden: asks first, keeps the 48-hour lock, and offers Undo.
+function bgAskDeleteGarden(id){
+  const idx = bgGardens.findIndex(g => g.id === id), g = bgGardens[idx];
+  if(!id || !g) return;
+  if(!GLOBAL_UNLOCK && (!g.at || isEntryLocked(g.at))){ showUndoToast(`To delete ${g.name}, unlock editing (🔒 in Save a copy) first.`, null, "OK"); return; }
+  requestGenericDelete(`Delete the garden "${g.name}"? You can undo it right after.`, async () => {
+    const i = bgGardens.findIndex(x => x.id === id); if(i < 0) return;
+    bgGardens.splice(i, 1);
+    await bgStoreGardens(); await bgOpenGarden("");
+    showUndoToast(`Deleted ${g.name}`, async () => { bgGardens.splice(i, 0, g); await bgStoreGardens(); await bgOpenGarden(id); }, "Undo");
+  });
 }
 // Bed count and size are a setting (Garden Beds → "Bed size and count"),
 // stored once for the whole garden under `bedgridSize`.
@@ -19604,14 +19830,8 @@ async function checkTomorrowReminder(){
   };
   nameIn.addEventListener("change", saveName);
   nameIn.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); nameIn.blur(); } });
-  del.addEventListener("click", () => {
-    if(!BG_GARDEN) return;
-    const id = BG_GARDEN, idx = bgGardens.findIndex(g => g.id === id), g = bgGardens[idx];
-    if(!GLOBAL_UNLOCK && (!g.at || isEntryLocked(g.at))){ showUndoToast(`To delete ${g.name}, unlock editing (🔒 in Save a copy) first.`, null, "OK"); return; }
-    bgGardens.splice(idx, 1);
-    bgStoreGardens().then(() => bgOpenGarden(""));
-    showUndoToast(`Deleted ${g.name}`, async () => { bgGardens.splice(idx, 0, g); await bgStoreGardens(); await bgOpenGarden(id); }, "Undo");
-  });
+  del.addEventListener("click", () => { if(BG_GARDEN) bgAskDeleteGarden(BG_GARDEN); });
+  $("bgDelGarden").addEventListener("click", () => { if(BG_GARDEN) bgAskDeleteGarden(BG_GARDEN); });
   // ---- Add a New Garden ----
   const box = $("bgNew"); let N = { b:4, w:4, l:12 };
   function draw(){
@@ -19632,12 +19852,15 @@ async function checkTomorrowReminder(){
   box.querySelectorAll("[data-ng]").forEach(btn => btn.addEventListener("click", () => {
     const k = btn.dataset.ng, [lo, hi] = BG_LIMITS[k];
     N[k] = Math.max(lo, Math.min(hi, N[k] + Number(btn.dataset.d))); draw();
+    if(window.waRefresh) window.waRefresh();
   }));
+  window.bgNgDims = () => ({ b: N.b, w: N.w, l: N.l });
   $("bgNgCreate").addEventListener("click", async () => {
     const name = $("bgNgName").value.trim() || `Garden ${bgGardens.length + 1}`;
     const id = "g" + Date.now().toString(36);
     bgGardens.push({ id, name, at: Date.now(), dir: window.bgNewDir || "" }); window.bgNewDir = ""; await bgStoreGardens();
     try{ await window.storage.set(`bedgridSize@${id}`, JSON.stringify({ b:N.b, w:N.w, l:N.l }), false); }catch(e){}
+    if(window.waSaveFor) await window.waSaveFor(id); // what's around it → this garden's Sun Exposure
     open(false);
     await bgOpenGarden(id);
     showUndoToast(`${name} created`, null, "OK");
@@ -19718,8 +19941,8 @@ async function checkTomorrowReminder(){
   }));
   // Add a New Garden: remember the pick until "Create garden".
   let ngDir = "";
-  $("bgNgDir").querySelectorAll(".nb-dir").forEach(b => b.addEventListener("click", () => { ngDir = ngDir === b.dataset.dir ? "" : b.dataset.dir; show("bgNgDir", ngDir); }));
-  $("bgNewHead").addEventListener("click", () => { ngDir = ""; show("bgNgDir", ""); });
+  $("bgNgDir").querySelectorAll(".nb-dir").forEach(b => b.addEventListener("click", () => { ngDir = ngDir === b.dataset.dir ? "" : b.dataset.dir; show("bgNgDir", ngDir); window.bgNgDirNow = ngDir; if(window.waRefresh) window.waRefresh(); }));
+  $("bgNewHead").addEventListener("click", () => { ngDir = ""; show("bgNgDir", ""); window.bgNgDirNow = ""; if(window.waReset) window.waReset(); });
   $("bgNgCreate").addEventListener("click", () => { window.bgNewDir = ngDir; }, true);
   show("bgNgDir", ""); window.bgSizeSync();
 })();
@@ -20051,21 +20274,43 @@ function urOpen(id){
    live oaks' low branches). Sun under 8° counts as too low. */
 const SUN_LAT = 28.19, SUN_LON = -82.59;
 const SUN_DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
-// Bed layout (feet): 4 beds, ~4 ft wide on ~8 ft centers, ~45 ft long; x east, y north.
-const SUN_BEDS = [1, 2, 3, 4].map(i => ({ i, x: -(4 - i) * 8, y0: 0, y1: 45 }));
-const SUN_BOX = { x0: -26, x1: 2, y0: 0, y1: 45 }, SUN_CX = -12, SUN_CY = 22.5;
+const SUN_ANG = { N:0, NNE:22.5, NE:45, ENE:67.5, E:90, ESE:112.5, SE:135, SSE:157.5, S:180, SSW:202.5, SW:225, WSW:247.5, W:270, WNW:292.5, NW:315, NNW:337.5 };
+/* A garden's layout (feet). Beds sit side by side in their own frame: the long
+   side runs along local "up", which points the way the garden's Direction says
+   (N if none); bed 1 is on the left. World: x east, y north.
+   Main Garden: 4 beds ~4 ft wide on ~8 ft centers, ~45 ft long, running N–S.
+   Added gardens: their own beds, width and length from My Bed Setup, ~3 ft paths. */
+function sunGeom(spec){
+  const n = Math.max(1, Math.round(Number(spec.n) || 1)), w = Number(spec.w) || 4, l = Number(spec.l) || 12;
+  const gap = spec.gap != null ? spec.gap : 3, dir = SUN_ANG[spec.dir] != null ? spec.dir : "N", th = SUN_ANG[dir];
+  const span = n * w + (n - 1) * gap;
+  const G = { n, w, l, gap, dir, th, hx: span / 2, hy: l / 2, beds: [] };
+  G.beds = [...Array(n)].map((_, k) => ({ i: k + 1, lx: -span / 2 + w / 2 + k * (w + gap), y0: -l / 2, y1: l / 2, G }));
+  return G;
+}
+function sunWorld(G, lx, ly){ const t = G.th * Math.PI / 180; return [lx * Math.cos(t) + ly * Math.sin(t), -lx * Math.sin(t) + ly * Math.cos(t)]; }
+function sunCurGeom(){
+  if(typeof BG_GARDEN === "undefined" || !BG_GARDEN) return sunGeom({ n: (typeof BG_BEDS === "number" && BG_BEDS) || 4, w: 4, gap: 4, l: 45, dir: "N" });
+  const g = (bgGardens || []).find(x => x.id === BG_GARDEN) || {};
+  return sunGeom({ n: BG_BEDS, w: BG_ROWS, l: BG_COLS, gap: 3, dir: g.dir || "N" });
+}
 const SUN_DEFAULT_TREES = () => [
   { id:"t1", name:"Big live oak (southeast)", dir:"SE",  dist:40, height:75, width:62 },
   { id:"t2", name:"Live oaks (east / northeast)", dir:"ENE", dist:45, height:75, width:60 },
   { id:"t3", name:"Tree line toward the pasture (east)", dir:"E", dist:70, height:45, width:30, row:140 },
   { id:"t4", name:"Queen palm (south end)", dir:"S", dist:6, height:30, width:14 }
 ];
-let SUN_TREES = null, sunTime = null, sunDate = null, sunEditing = null;
+// Each garden has its own list: Main Garden under `sunShadeTrees`, added gardens under `sunShadeTrees@<id>`.
+let SUN_TREES = null, SUN_TREES_FOR = null, sunTime = null, sunDate = null, sunEditing = null;
+const sunTreesKey = id => id ? `sunShadeTrees@${id}` : "sunShadeTrees";
 async function sunLoad(){
-  try{ const r = await window.storage.get("sunShadeTrees", false); SUN_TREES = r ? JSON.parse(r.value) : null; }catch(e){ SUN_TREES = null; }
-  if(!Array.isArray(SUN_TREES)) SUN_TREES = SUN_DEFAULT_TREES();
+  const id = (typeof BG_GARDEN !== "undefined" && BG_GARDEN) || "";
+  try{ const r = await window.storage.get(sunTreesKey(id), false); SUN_TREES = r ? JSON.parse(r.value) : null; }catch(e){ SUN_TREES = null; }
+  if(!Array.isArray(SUN_TREES)) SUN_TREES = id ? [] : SUN_DEFAULT_TREES();
+  SUN_TREES_FOR = id;
 }
-async function sunStore(){ try{ await window.storage.set("sunShadeTrees", JSON.stringify(SUN_TREES), false); }catch(e){} try{ shadeRefresh(); }catch(e){} }
+const sunFresh = () => SUN_TREES && SUN_TREES_FOR === ((typeof BG_GARDEN !== "undefined" && BG_GARDEN) || "");
+async function sunStore(){ try{ await window.storage.set(sunTreesKey(SUN_TREES_FOR || ""), JSON.stringify(SUN_TREES), false); }catch(e){} try{ shadeRefresh(); }catch(e){} }
 function sunPos(date, hour){
   const start = new Date(date.getFullYear(), 0, 0), n = Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 864e5);
   const tz = -date.getTimezoneOffset() / 60; // device time zone (EST/EDT in Odessa)
@@ -20079,16 +20324,18 @@ function sunPos(date, hour){
   return { alt: 90 - zen * 180 / Math.PI, az };
 }
 // Tree → canopy ellipsoid. "dist" is from the nearest bed edge, in that direction.
-function sunCanopies(){
-  return (SUN_TREES || []).map(t => {
-    const b = SUN_DIRS.indexOf(t.dir) * 22.5 * Math.PI / 180, dx = Math.sin(b), dy = Math.cos(b);
-    const tx = dx > 1e-6 ? (SUN_BOX.x1 - SUN_CX) / dx : dx < -1e-6 ? (SUN_BOX.x0 - SUN_CX) / dx : Infinity;
-    const ty = dy > 1e-6 ? (SUN_BOX.y1 - SUN_CY) / dy : dy < -1e-6 ? (SUN_BOX.y0 - SUN_CY) / dy : Infinity;
+function sunCanopies(G, trees){
+  G = G || sunCurGeom();
+  return (trees || SUN_TREES || []).map(t => {
+    const bw = SUN_ANG[t.dir] || 0, bl = (bw - G.th) * Math.PI / 180, lx = Math.sin(bl), ly = Math.cos(bl);
+    const tx = Math.abs(lx) > 1e-6 ? G.hx / Math.abs(lx) : Infinity, ty = Math.abs(ly) > 1e-6 ? G.hy / Math.abs(ly) : Infinity;
     const r = Math.min(tx, ty) + (Number(t.dist) || 0), h = Number(t.height) || 0, w = Number(t.width) || 10;
-    // A row of trees (tree line, hedge, building) is stretched sideways to its length.
+    const [x, y] = sunWorld(G, lx * r, ly * r);
+    // A row of trees (tree line, hedge, building, fence) is stretched sideways to its length.
     const along = Math.max(w, Number(t.row) || 0);
-    const palm = /palm/i.test(t.name || ""); // palms: leaves only at the top
-    return { t, x: SUN_CX + dx * r, y: SUN_CY + dy * r, zc: palm ? h * 0.85 : h * 0.55, rh: w / 2, rp: along / 2, rv: Math.max(4, h * (palm ? 0.15 : 0.5)), sb: dx, cb: dy };
+    const palm = t.kind === "palm" || /palm/i.test(t.name || ""); // palms: leaves only at the top
+    const b = bw * Math.PI / 180;
+    return { t, x, y, zc: palm ? h * 0.85 : h * 0.55, rh: w / 2, rp: along / 2, rv: Math.max(palm ? 4 : 1, h * (palm ? 0.15 : 0.5)), sb: Math.sin(b), cb: Math.cos(b) };
   });
 }
 function sunBlocked(px, py, alt, az, cans){
@@ -20106,8 +20353,8 @@ function sunBlocked(px, py, alt, az, cans){
 }
 function sunLit(bed, date, hour, cans, y0, y1){
   const { alt, az } = sunPos(date, hour); if(alt <= 8) return -1;
-  const a = y0 == null ? bed.y0 : y0, b = y1 == null ? bed.y1 : y1, N = 10; let lit = 0;
-  for(let k = 0; k < N; k++) if(!sunBlocked(bed.x, a + (b - a) * (k + .5) / N, alt, az, cans)) lit++;
+  const a = y0 == null ? bed.y0 : y0, b = y1 == null ? bed.y1 : y1, N = 10, G = bed.G || sunCurGeom(); let lit = 0;
+  for(let k = 0; k < N; k++){ const [px, py] = sunWorld(G, bed.lx, a + (b - a) * (k + .5) / N); if(!sunBlocked(px, py, alt, az, cans)) lit++; }
   return lit / N;
 }
 function sunHoursFor(bed, date, cans){ let s = 0; for(let h = 5; h < 20; h += .25){ const f = sunLit(bed, date, h, cans); if(f > 0) s += f * .25; } return s; }
@@ -20116,8 +20363,9 @@ const sunISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "
 function sunColor(v){ const t = Math.max(0, Math.min(1, (v - 5) / 7)), a = [124, 138, 168], c = [246, 201, 69]; return `rgb(${a.map((x, i) => Math.round(x + (c[i] - x) * t)).join(",")})`; }
 function sunMapSVG(D, cans){
   // Beds fill the picture; trees and the sun sit around the edge in their real direction.
-  const W = 360, H = 410, BX0 = 92, BX1 = 268, BY0 = 84, BY1 = 330, N = 18;
-  const bw = 33, gap = (BX1 - BX0 - 4 * bw) / 3, segH = (BY1 - BY0) / N;
+  const W = 360, H = 410, BX0 = 92, BX1 = 268, BY0 = 84, BY1 = 330, N = 18, G = sunCurGeom(), nB = G.beds.length;
+  const bw = Math.min(33, (BX1 - BX0) / (nB * 1.45)), gap = nB > 1 ? (BX1 - BX0 - nB * bw) / (nB - 1) : 0, segH = (BY1 - BY0) / N;
+  const x0 = nB > 1 ? BX0 : (BX0 + BX1 - bw) / 2;
   const sp = sunPos(D, sunTime), up = sp.alt > 8;
   const cx = (BX0 + BX1) / 2, cy = (BY0 + BY1) / 2;
   // point on the frame around the beds for a compass bearing
@@ -20128,8 +20376,8 @@ function sunMapSVG(D, cans){
     return [cx + dx * t, cy + dy * t];
   };
   let m = `<rect x="${BX0 - 14}" y="${BY0 - 30}" width="${BX1 - BX0 + 28}" height="${BY1 - BY0 + 44}" rx="14" fill="#EEF4E4"/>`;
-  SUN_BEDS.forEach((b, k) => {
-    const x = BX0 + k * (bw + gap);
+  G.beds.forEach((b, k) => {
+    const x = x0 + k * (bw + gap);
     m += `<rect x="${x - 3}" y="${BY0 - 3}" width="${bw + 6}" height="${BY1 - BY0 + 6}" rx="6" fill="#B08A64"/>`;
     for(let s = 0; s < N; s++){
       // segment s counts from the north end (top)
@@ -20142,27 +20390,28 @@ function sunMapSVG(D, cans){
   });
   // trees as small markers on the frame
   cans.forEach(c => {
-    const deg = SUN_DIRS.indexOf(c.t.dir) * 22.5, [tx, ty] = edge(deg, 34);
-    const ic = /palm/i.test(c.t.name || "") ? "🌴" : "🌳";
+    const deg = (SUN_ANG[c.t.dir] || 0) - G.th, [tx, ty] = edge(deg, 34);
+    const ic = { palm:"🌴", house:"🏠", fence:"🧱", hedge:"🌿" }[c.t.kind] || (/palm/i.test(c.t.name || "") ? "🌴" : "🌳");
     const short = String(c.t.name || "").replace(/\s*\(.*\)\s*/, "").replace(/toward the pasture/i, "").trim().slice(0, 16);
     m += `<text x="${tx}" y="${ty + 6}" font-size="20" text-anchor="middle">${ic}</text><text x="${tx}" y="${ty + 20}" font-size="8.5" font-weight="600" text-anchor="middle" fill="#2F5E2B">${short}</text>`;
   });
   // sun on the frame, with a dashed line to the beds
   if(sp.alt > 0){
-    let [sx, sy] = edge(sp.az, 62); sx = Math.max(18, Math.min(W - 18, sx)); sy = Math.max(18, Math.min(H - 18, sy));
+    let [sx, sy] = edge(sp.az - G.th, 62); sx = Math.max(18, Math.min(W - 18, sx)); sy = Math.max(18, Math.min(H - 18, sy));
     m += `<line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#E0A800" stroke-width="2" stroke-dasharray="5 4" opacity="${up ? 1 : .4}"/><circle cx="${sx}" cy="${sy}" r="15" fill="#FFF3C4" stroke="#E0A800"/><text x="${sx}" y="${sy + 7}" font-size="20" text-anchor="middle">${up ? "☀️" : "🌅"}</text>`;
   }
-  m += `<text x="10" y="18" font-size="12" font-weight="700" fill="#5a6a4a">N ↑</text>`;
-  m += `<text x="14" y="${cy}" font-size="10" fill="#4C7A9A" transform="rotate(-90 14 ${cy})" text-anchor="middle">lake · west</text>`;
+  m += `<text x="10" y="18" font-size="12" font-weight="700" fill="#5a6a4a">${G.dir} ↑</text>`;
+  if(!BG_GARDEN) m += `<text x="14" y="${cy}" font-size="10" fill="#4C7A9A" transform="rotate(-90 14 ${cy})" text-anchor="middle">lake · west</text>`;
   return m;
 }
 function sunRender(){
   const el = document.getElementById("bgSun"); if(!el || !SUN_TREES) return;
+  const GEO = sunCurGeom();
   const cans = sunCanopies();
   const day = sunDate || new Date(); const D = new Date(day.getFullYear(), day.getMonth(), day.getDate());
   let sr = null, ss = null; for(let h = 5; h < 20; h += 1 / 60){ const a = sunPos(D, h).alt; if(a > -0.83){ if(sr === null) sr = h; ss = h; } }
   const T0 = 6.5, T1 = 19, step = .25;
-  const rows = [...SUN_BEDS].reverse().map(b => {
+  const rows = [...GEO.beds].reverse().map(b => {
     let segs = "", clear = null, hrs = 0;
     for(let h = T0; h < T1; h += step){
       const f = sunLit(b, D, h, cans);
@@ -20178,9 +20427,9 @@ function sunRender(){
   const map = sunMapSVG(D, cans);
   // year grid
   const MN = ["J","F","M","A","M","J","J","A","S","O","N","D"], Y = D.getFullYear();
-  const grid = [...SUN_BEDS].reverse().map(b => ({ b, v: MN.map((_, m) => sunHoursFor(b, new Date(Y, m, 21), cans)) }));
+  const grid = [...GEO.beds].reverse().map(b => ({ b, v: MN.map((_, m) => sunHoursFor(b, new Date(Y, m, 21), cans)) }));
   // watering
-  const nowH = SUN_BEDS.map(b => sunHoursFor(b, D, cans)), juneH = SUN_BEDS.map(b => sunHoursFor(b, new Date(Y, 5, 21), cans));
+  const nowH = GEO.beds.map(b => sunHoursFor(b, D, cans)), juneH = GEO.beds.map(b => sunHoursFor(b, new Date(Y, 5, 21), cans));
   const avg = a => a.reduce((x, y) => x + y, 0) / a.length, ratio = avg(nowH) / avg(juneH);
   const lo = Math.round(Math.min(...nowH)), hi = Math.round(Math.max(...nowH)), jun = Math.round(avg(juneH));
   const mName = MONTHS_FULL[D.getMonth()];
@@ -20209,7 +20458,7 @@ function sunRender(){
       <div class="sun-lg"><span><i style="background:#F6C945"></i>Sun</span><span><i style="background:#C9B77A"></i>Partly</span><span><i style="background:#7C8AA8"></i>Shade</span><span><i style="background:#2E3550"></i>Sun too low / night</span></div>
       <div class="sun-sub" style="margin-top:6px">${clears.length ? `Shaded by the trees until about ${sunFmtH(Math.min(...clears))}${Math.max(...clears) - Math.min(...clears) >= .25 ? `–${sunFmtH(Math.max(...clears))}` : ""}, then sun.` : "In sun from early morning."}</div></div>
     <div class="sun-card"><div class="sun-h3">Where the shade is · <span id="sunTimeLbl">${sunFmtH(Math.round(sunTime * 4) / 4)}</span></div>
-      <div class="sun-sub">Slide the time to watch the shadows move (north is up)</div>
+      <div class="sun-sub">Slide the time to watch the shadows move (${GEO.dir === "N" ? "north" : GEO.dir} is up)</div>
       <svg viewBox="0 0 360 410" width="100%" style="display:block"><rect width="360" height="410" fill="#F6F9F0" rx="12"/><g id="sunMapG">${map}</g></svg><div class="sun-lg" style="justify-content:center"><span><i style="background:#F6C945"></i>Sun</span><span><i style="background:#C9B77A"></i>Partly</span><span><i style="background:#7C8AA8"></i>Shade</span><span>🌳 trees shown by direction, not to scale</span></div>
       <input type="range" id="sunSlider" min="6.5" max="19" step="0.25" value="${sunTime}" style="width:100%"></div>
     <div class="sun-card"><div class="sun-h3">Sun hours through the year</div><div class="sun-sub">Hours of direct sun per day, mid-month, ${Y}</div>
@@ -20220,7 +20469,7 @@ function sunRender(){
     <div class="sun-card"><div class="sun-h3">🌳 What casts the shade</div><div class="sun-sub">Estimated from your drone photo. Edit if something's off.</div>
       ${SUN_TREES.map(treeRow).join("")}
       ${READ_ONLY ? "" : `<button type="button" class="sun-add" id="sunAddTree">+ Add a tree or building</button>`}
-      <div class="sun-sub" style="margin-top:8px">Beds are taken as ~45 ft long, running north–south, Bed 4 on the east side. Estimates, not measurements.</div></div>`;
+      <div class="sun-sub" style="margin-top:8px">${BG_GARDEN ? `${GEO.n} bed${GEO.n === 1 ? "" : "s"}, ${GEO.w} ft × ${GEO.l} ft, running ${GEO.dir}–${SUN_DIRS[(SUN_DIRS.indexOf(GEO.dir) + 8) % 16]}${(bgGardens.find(x => x.id === BG_GARDEN) || {}).dir ? "" : " (no direction set — taken as north–south)"}, ~3 ft paths.` : "Beds are taken as ~45 ft long, running north–south, Bed 4 on the east side."} Estimates, not measurements.</div></div>`;
   const $s = id => el.querySelector("#" + id);
   $s("sunDate").addEventListener("change", e => { if(e.target.value){ const [y, m, d] = e.target.value.split("-").map(Number); sunDate = new Date(y, m - 1, d); sunTime = null; sunRender(); } });
   $s("sunSlider").addEventListener("input", e => { sunTime = Number(e.target.value); $s("sunMapG").innerHTML = sunMapSVG(D, cans); $s("sunTimeLbl").textContent = sunFmtH(sunTime); });
@@ -20248,17 +20497,19 @@ function sunRender(){
 let SHADE_ON = false, SHADE_T = 12, shadeBusy = false;
 function shadeDraw(){
   const beds = [...document.querySelectorAll("#bgInner .bg-bed")];
+  if(SHADE_ON && !sunFresh()){ sunLoad().then(shadeDraw); return; } // another garden was opened
   if(!SHADE_ON || !SUN_TREES){ beds.forEach(el => el.querySelector(".shade-ov")?.remove()); document.getElementById("shadeSunLayer")?.remove(); return; }
   shadeBusy = true;
-  const cans = sunCanopies(), now = new Date(), D = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const GEO = sunCurGeom(), cans = sunCanopies(GEO), now = new Date(), D = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const len = (typeof BG_COLS === "number" && BG_COLS > 0) ? BG_COLS : 44;
   beds.forEach((el, k) => {
-    const bed = SUN_BEDS[k]; if(!bed){ el.querySelector(".shade-ov")?.remove(); return; }
+    const bed = GEO.beds[k]; if(!bed){ el.querySelector(".shade-ov")?.remove(); return; }
     let ov = el.querySelector(".shade-ov");
     if(!ov){ ov = document.createElement("div"); ov.className = "shade-ov"; ov.setAttribute("aria-hidden", "true"); el.appendChild(ov); }
     let h = "";
-    for(let s = 0; s < len; s++){ // top of the bed = north end
-      const yN = len - s, yS = len - s - 1, f = sunLit({ ...bed, y0:0, y1:len }, D, SHADE_T, cans, yS, yN);
+    const seg = (bed.y1 - bed.y0) / len;
+    for(let s = 0; s < len; s++){ // top of the bed = the garden's direction end (north for Main Garden)
+      const yN = bed.y1 - s * seg, yS = yN - seg, f = sunLit(bed, D, SHADE_T, cans, yS, yN);
       h += `<i style="background:${f < 0 ? "rgba(20,24,50,.55)" : f > .7 ? "rgba(255,214,90,.16)" : f > .3 ? "rgba(60,70,110,.25)" : "rgba(40,50,95,.45)"}"></i>`;
     }
     ov.innerHTML = h;
@@ -20281,7 +20532,7 @@ function shadeSun(D){
   beds.forEach(b => { const r = b.getBoundingClientRect(); x0 = Math.min(x0, r.left - sr.left); y0 = Math.min(y0, r.top - sr.top); x1 = Math.max(x1, r.right - sr.left); y1 = Math.max(y1, r.bottom - sr.top); });
   const sp = sunPos(D, SHADE_T);
   if(sp.alt <= 0){ layer.innerHTML = ""; return; }
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, b = sp.az * Math.PI / 180, dx = Math.sin(b), dy = -Math.cos(b);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, b = (sp.az - sunCurGeom().th) * Math.PI / 180, dx = Math.sin(b), dy = -Math.cos(b);
   const hx = (x1 - x0) / 2 + 24, hy = (y1 - y0) / 2 + 24;
   const t = Math.min(Math.abs(dx) > 1e-6 ? hx / Math.abs(dx) : Infinity, Math.abs(dy) > 1e-6 ? hy / Math.abs(dy) : Infinity);
   const R = 15, sx = Math.max(R + 2, Math.min(W - R - 2, cx + dx * t)), sy = Math.max(R + 2, Math.min(H - R - 16, cy + dy * t)); // room for the time under it
@@ -20301,7 +20552,7 @@ function shadeRefresh(){ if(SHADE_ON) shadeDraw(); }
     sl.disabled = !SHADE_ON;
     lbl.textContent = SHADE_ON ? "SHADE ON THE BEDS · TODAY" : "SHADE ON THE BEDS · OFF";
     if(SHADE_ON){
-      if(!SUN_TREES) await sunLoad();
+      if(!sunFresh()) await sunLoad();
       const n = new Date(); SHADE_T = Math.min(19, Math.max(6.5, Math.round((n.getHours() + n.getMinutes() / 60) * 4) / 4));
       sl.value = SHADE_T;
     } else document.getElementById("shadeT").textContent = "—";
@@ -20311,6 +20562,815 @@ function shadeRefresh(){ if(SHADE_ON) shadeDraw(); }
   // the beds redraw when crops change — put the shade back on top
   const inner = document.getElementById("bgInner");
   if(inner) new MutationObserver(() => { if(SHADE_ON && !shadeBusy) requestAnimationFrame(() => { if(!shadeBusy) shadeDraw(); }); }).observe(inner, { childList:true, subtree:true });
+})();
+/* Leafy green drawings, matched to photos of each variety.
+   A leaf (or a small bunch, for rosette types) with its real outline, edge,
+   color, rib, blistering and stem: a swollen stalk (Da Ping Pu, Shuidong),
+   small lobes down the stem (Gai Choi, Thousandhead), long pale stems
+   (Komatsuna, Tatsoi), wide white ribs (chard, napa). */
+const LEAF_INFO = [
+  ["feaster",         { W:12, len:23, c:.5,  pT:.55, pB:.8,  edge:"frill", amp:.06, freq:6,  col:"#6DB043", rib:"#DCEFC6", ribW:2,   stem:"#B9DD9C", stemW:2.6, stemLen:7, savoy:.6 }],
+  ["floridabroadleaf",{ W:13, len:23, c:.55, pT:.5,  pB:.8,  edge:"frill", amp:.05, freq:6,  col:"#63AE3F", rib:"#E0F0CC", ribW:2.2, stem:"#BFE0A2", stemW:2.8, stemLen:7, savoy:.8 }],
+  ["komatsuna",       { fan:3, spread:16, W:5.2, len:17, c:.55, pT:.6, pB:.9, edge:"smooth", col:"#2E6A2A", rib:"#8FC06A", ribW:1, stem:"#9CCB6E", stemW:1.8, stemLen:16, gloss:1 }],
+  ["whiterussian",    { W:12, len:26, c:.45, pT:.9,  pB:.9,  edge:"lobe", amp:.45, freq:5, col:"#7A9C86", rib:"#F1ECF4", ribW:1.6, stem:"#E8E0EE", stemW:2.4, stemLen:6, veins:"#F1ECF4" }],
+  ["celery",          { compound:1, col:"#3E7F35", stem:"#A7CF7E" }],
+  ["napa",            { W:11, len:27, c:.55, pT:.5,  pB:.9,  edge:"frill", amp:.05, freq:7, col:"#D2E49A", rib:"#FBFBF0", ribW:7, stem:"#FBFBF0", stemW:7, stemLen:4, savoy:1.4, savCol:"#A9C46A" }],
+  ["tatsoi",          { fan:5, spread:48, W:6.5, len:10, c:.62, pT:.45, pB:1.4, edge:"smooth", col:"#1F4F1F", rib:"#A8D48A", ribW:.9, stem:"#B9DD9C", stemW:1.9, stemLen:12, gloss:1 }],
+  ["chijimisai",      { fan:4, spread:30, W:6.5, len:13, c:.6,  pT:.45, pB:1.2, edge:"frill", amp:.03, freq:5, col:"#234F21", rib:"#8FC06A", ribW:.9, stem:"#9DCB78", stemW:2, stemLen:14, savoy:1.8, savCol:"#4F8A44" }],
+  ["serifon",         { W:9,  len:26, c:.55, pT:.6,  pB:.9,  edge:"jag", amp:.14, freq:14, col:"#79B84A", rib:"#E3F2D0", ribW:2.4, stem:"#D3EBBB", stemW:2.6, stemLen:6 }],
+  ["suehlihung",      { W:9,  len:26, c:.55, pT:.6,  pB:.9,  edge:"jag", amp:.14, freq:14, col:"#79B84A", rib:"#E3F2D0", ribW:2.4, stem:"#D3EBBB", stemW:2.6, stemLen:6 }],
+  ["dapingpu",        { W:12, len:17, c:.55, pT:.5,  pB:.9,  edge:"frill", amp:.08, freq:6, col:"#A6D06D", rib:"#EEF7E0", ribW:3, bulb:{ w:7.5, h:14, col:"#D7EBB8" }, savoy:.6, savCol:"#86B85A" }],
+  ["smallgaichoi",    { W:10, len:18, c:.55, pT:.55, pB:.9,  edge:"frill", amp:.03, freq:5, col:"#5FA447", rib:"#DDEFCB", ribW:2, stem:"#CFE6B5", stemW:3, stemLen:11, ears:1 }],
+  ["shuidong",        { W:10, len:17, c:.55, pT:.6,  pB:.9,  edge:"frill", amp:.05, freq:6, col:"#3F8A35", rib:"#E6F0D8", ribW:3, bulb:{ w:5.5, h:15, col:"#DDEEC6" } }],
+  ["tokyobekana",     { fan:3, spread:15, W:7, len:22, c:.55, pT:.5, pB:.9, edge:"frill", amp:.16, freq:9, col:"#B9DE5C", rib:"#F3F9E4", ribW:2.4, stem:"#F3F9E4", stemW:3, stemLen:10 }],
+  ["treecollard",     { W:14, len:21, c:.55, pT:.45, pB:.7,  edge:"frill", amp:.03, freq:4, col:"#4F7F5E", rib:"#C9DBC8", ribW:2, stem:"#B7CDB6", stemW:3, stemLen:11, veins:"#B5CCB4" }],
+  ["thousandhead",    { W:11, len:25, c:.5,  pT:.6,  pB:.8,  edge:"frill", amp:.04, freq:5, col:"#2F6A33", rib:"#EEF3E2", ribW:2.4, stem:"#DDE9CF", stemW:2.6, stemLen:8, veins:"#BFD9B2", ears:1 }],
+  ["fordhook",        { fan:2, spread:13, W:8.5, len:21, c:.5, pT:.6, pB:.8, edge:"frill", amp:.03, freq:5, col:"#2A5B25", rib:"#F6F4E8", ribW:2.6, stem:"#F6F4E8", stemW:3.6, stemLen:10, savoy:1.8, savCol:"#4E8B3A" }],
+  ["largewhiterib",   { fan:2, spread:13, W:8, len:20, c:.5, pT:.6, pB:.8, edge:"frill", amp:.02, freq:5, col:"#3F7D35", rib:"#FBF9EF", ribW:3.6, stem:"#FBF9EF", stemW:4.8, stemLen:11, savoy:1, savCol:"#5E9A4E" }],
+  ["chard",           { fan:2, spread:13, W:8.5, len:20, c:.5, pT:.6, pB:.8, edge:"frill", amp:.03, freq:5, col:"#3E7A35", rib:"#E04B4B", ribW:3.5, stem:"#E04B4B", stemW:4.5, stemLen:12, savoy:1, savCol:"#5E9A4E" }],
+  ["blend",           { blend:1 }],
+  ["lettuce",         { blend:1 }]
+];
+function leafGuess(name, slug){
+  const n = String(name || "").toLowerCase(), col = varColorWord(n);
+  const red = /\bred\b|rouge|lollo rossa|merlot|burgundy|ruby|purple/.test(n);
+  let o;
+  if(/romaine|\bcos\b|little gem/.test(n)) o = { fan:3, spread:10, W:6, len:24, c:.55, pT:.55, pB:.9, edge:"frill", amp:.02, freq:5, col:"#5FA447", rib:"#E6F4D2", ribW:2.2, stem:"#E6F4D2", stemW:2.6, stemLen:6 };
+  else if(/butter|bibb|boston|buttercrunch/.test(n)) o = { fan:4, spread:40, W:8, len:12, c:.55, pT:.45, pB:1, edge:"frill", amp:.03, freq:4, col:"#8CCB5A", rib:"#E9F5DA", ribW:1.4, stem:"#E9F5DA", stemW:2, stemLen:8 };
+  else if(/oak/.test(n)) o = { W:9, len:24, c:.55, pT:.7, pB:.9, edge:"lobe", amp:.5, freq:5, col:"#6DB043", rib:"#E3F2D0", ribW:1.8, stem:"#D3EBBB", stemW:2.2, stemLen:6 };
+  else if(/lacinato|dinosaur|tuscan|nero|cavolo/.test(n)) o = { W:5.5, len:28, c:.5, pT:.8, pB:.9, edge:"frill", amp:.04, freq:10, col:"#2C4F36", rib:"#B9CDB8", ribW:1.6, stem:"#9DB59B", stemW:2.2, stemLen:6, savoy:2, savCol:"#4E7458" };
+  else if(/curly|scotch|winterbor|vates|redbor/.test(n)) o = { W:11, len:24, c:.5, pT:.6, pB:.85, edge:"jag", amp:.2, freq:16, col:"#3E7A39", rib:"#B9D7A5", ribW:1.8, stem:"#A9CB94", stemW:2.4, stemLen:7 };
+  else if(/russian/.test(n)) o = { W:12, len:26, c:.45, pT:.9, pB:.9, edge:"lobe", amp:.45, freq:5, col:"#6E8C78", rib:"#C9A0D8", ribW:1.6, stem:"#A35BB8", stemW:2.4, stemLen:6, veins:"#C9A0D8" };
+  else if(/collard/.test(n)) o = { W:14, len:21, c:.55, pT:.45, pB:.7, edge:"frill", amp:.03, freq:4, col:"#4F7F5E", rib:"#C9DBC8", ribW:2, stem:"#B7CDB6", stemW:3, stemLen:9, veins:"#B5CCB4" };
+  else if(/chard|silverbeet/.test(n)) o = { fan:2, spread:13, W:8.5, len:20, c:.5, pT:.6, pB:.8, edge:"frill", amp:.03, freq:5, col:"#3E7A35", rib:/rainbow|bright|neon|five/.test(n) ? "#F2B630" : /yellow|gold/.test(n) ? "#F2C230" : /white|fordhook|lucullus/.test(n) ? "#FBF9EF" : "#E04B4B", stem:/rainbow|bright|neon|five/.test(n) ? "#E04B4B" : /yellow|gold/.test(n) ? "#F2C230" : /white|fordhook|lucullus/.test(n) ? "#FBF9EF" : "#E04B4B", ribW:3.5, stemW:4.5, stemLen:12, savoy:1, savCol:"#5E9A4E" };
+  else if(/bok|pak|choy|choi/.test(n)) o = { fan:3, spread:14, W:7, len:13, c:.55, pT:.5, pB:1, edge:"smooth", col:"#3E8A35", rib:"#F4F8EC", ribW:3, stem:"#F4F8EC", stemW:5.5, stemLen:14, gloss:1 };
+  else if(/mizuna|kyona/.test(n)) o = { W:7, len:28, c:.5, pT:.9, pB:.9, edge:"lobe", amp:.7, freq:8, col:"#5FA447", rib:"#E6F4D2", ribW:1.2, stem:"#E6F4D2", stemW:1.6, stemLen:6 };
+  else if(/arugula|rocket|roquette/.test(n)) o = { W:6, len:26, c:.65, pT:.6, pB:.9, edge:"lobe", amp:.55, freq:4, col:"#3E7F35", rib:"#B9DD9C", ribW:1.2, stem:"#B9DD9C", stemW:1.6, stemLen:6 };
+  else if(/spinach/.test(n)) o = { fan:3, spread:22, W:6.5, len:14, c:.5, pT:.7, pB:.9, edge:"smooth", col:"#2E6A2A", rib:"#8FC06A", ribW:1, stem:"#9CCB6E", stemW:1.8, stemLen:12, gloss:1 };
+  else if(/cabbage|napa|savoy/.test(n)) o = { W:12, len:22, c:.55, pT:.5, pB:.9, edge:"frill", amp:.04, freq:6, col:/napa/.test(n) ? "#D2E49A" : "#8DBE6A", rib:"#F4F8EC", ribW:4, stem:"#F4F8EC", stemW:4, stemLen:5, savoy:/savoy|napa/.test(n) ? 1.4 : .4, savCol:"#86B85A" };
+  else if(/mustard|giant|frill/.test(n)) o = { W:12, len:23, c:.5, pT:.55, pB:.8, edge:"frill", amp:.08, freq:7, col:"#6DB043", rib:"#DCEFC6", ribW:2, stem:"#B9DD9C", stemW:2.6, stemLen:7 };
+  else if(slug === "lettuce" || /lettuce|leaf|salad|mesclun|loose/.test(n)) o = { fan:3, spread:18, W:8.5, len:20, c:.55, pT:.5, pB:.9, edge:"frill", amp:.15, freq:9, col:"#7CC04A", rib:"#E6F4D2", ribW:2, stem:"#E6F4D2", stemW:2.4, stemLen:7 };
+  else o = { W:10, len:21, c:.5, pT:.6, pB:.85, edge:"frill", amp:.03, freq:5, col:"#4E8B3A", rib:"#CFE3B0", ribW:1.4, stem:"#A9D08A", stemW:2.2, stemLen:7 };
+  if(red) o = { ...o, col:"#8E2E3E", rib:o.rib === "#E6F4D2" ? "#E9C9C9" : o.rib };
+  else if(col && !/green/.test(n)) o = { ...o, col };
+  return o;
+}
+function leafInfo(name, slug){
+  const k = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const hit = LEAF_INFO.find(([key]) => k.includes(key));
+  return hit ? hit[1] : null;
+}
+let LEAF_UID = 0;
+const leafShade = (h, f) => { h = h.replace("#", ""); return "rgb(" + [0,2,4].map(i => Math.round(parseInt(h.substr(i,2),16) * f)).join(",") + ")"; };
+const leafLight = (h, f) => { h = h.replace("#", ""); return "rgb(" + [0,2,4].map(i => { const v = parseInt(h.substr(i,2),16); return Math.round(v + (255 - v) * f); }).join(",") + ")"; };
+function leafPath(o, cx, baseY){
+  const N = 72, L = [], R = [], c = o.c != null ? o.c : .45, pT = o.pT != null ? o.pT : .75, pB = o.pB != null ? o.pB : .9;
+  for(let i = 0; i <= N; i++){
+    const t = i / N, y = baseY - t * o.len;
+    let hw = t >= c ? o.W * Math.pow(Math.max(0, 1 - Math.pow((t - c) / (1 - c), 2)), pT)
+                    : o.W * Math.pow(Math.max(0, 1 - Math.pow((c - t) / c, 2)), pB);
+    let m = 1;
+    if(o.edge === "tooth") m += o.amp * 1.6 * ((t * o.freq) % 1);
+    if(o.edge === "frill") m += o.amp * 1.6 * Math.sin(2 * Math.PI * o.freq * t);
+    if(o.edge === "jag")   m += o.amp * (Math.sin(2 * Math.PI * o.freq * t) + .7 * (((t * o.freq * 2) % 1) - .5));
+    if(o.edge === "lobe")  m = 1 - o.amp + o.amp * Math.abs(Math.sin(Math.PI * o.freq * t)) * 1.25;
+    hw *= m;
+    L.push([cx - hw, y]); R.push([cx + hw * (o.edge === "frill" || o.edge === "jag" ? (1 + .3 * (m - 1)) : 1), y]);
+  }
+  return "M" + L.concat(R.reverse()).map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L") + "Z";
+}
+// one leaf on its stem; the stem's foot is at (cx, foot), the blade starts stemLen above it
+function oneLeaf(o, cx, foot, gid, rot, cid){
+  const stemLen = o.bulb ? o.bulb.h : (o.stemLen || 5), baseY = foot - stemLen, path = leafPath(o, cx, baseY);
+  let g = `<g transform="rotate(${rot || 0} ${cx} ${foot})">`;
+  if(o.bulb){
+    g += `<path d="M${cx - o.bulb.w * .55} ${foot}C${cx - o.bulb.w * 1.25} ${foot - stemLen * .55} ${cx - o.bulb.w * .7} ${baseY + 1} ${cx} ${baseY - 1}C${cx + o.bulb.w * .7} ${baseY + 1} ${cx + o.bulb.w * 1.25} ${foot - stemLen * .55} ${cx + o.bulb.w * .55} ${foot}Z" fill="${o.bulb.col}" stroke="${leafShade(o.bulb.col.replace('#',''), .78)}" stroke-width=".6"/>`;
+    g += `<path d="M${cx} ${foot - 1}L${cx} ${baseY}" stroke="#fff" stroke-width="1" opacity=".55"/>`;
+  } else g += `<line x1="${cx}" y1="${foot}" x2="${cx}" y2="${baseY + 1}" stroke="${o.stem}" stroke-width="${o.stemW || 2}" stroke-linecap="round"/>`;
+  if(o.ears){ const ey = foot - stemLen * .45, ew = Math.max(2.2, o.W * .28); g += `<ellipse cx="${cx - ew * .9}" cy="${ey}" rx="${ew}" ry="${ew * .55}" transform="rotate(-35 ${cx - ew * .9} ${ey})" fill="url(#${gid})"/><ellipse cx="${cx + ew * .9}" cy="${ey - 1.5}" rx="${ew}" ry="${ew * .55}" transform="rotate(35 ${cx + ew * .9} ${ey - 1.5})" fill="url(#${gid})"/>`; }
+  g += `<clipPath id="${cid}"><path d="${path}"/></clipPath>`;
+  g += `<path d="${path}" fill="url(#${gid})" stroke="${leafShade(o.col, .72)}" stroke-width=".5"/>`;
+  g += `<g clip-path="url(#${cid})">`;
+  if(o.savoy){ const n = Math.round(4 + o.len / 3); for(let i = 0; i < n; i++){ const y = baseY - o.len * (.1 + i * .82 / n), w = o.W * .9; for(const sgn of [-1, 1]){ for(let j = 0; j < 3; j++){ const x = 20 + sgn * (1.6 + j * w / 3.4); g += `<path d="M${(x - 1.4).toFixed(1)} ${y.toFixed(1)}q1.4 -1.6 2.8 0" stroke="${o.savCol || leafShade(o.col, .7)}" stroke-width=".7" fill="none" opacity="${Math.min(.9, .38 * o.savoy)}"/>`; } } } }
+  if(o.veins){ for(let i = 1; i < 6; i++){ const y = baseY - o.len * i / 6.3; g += `<path d="M${cx} ${y}l${-o.W * .75} ${-o.len * .12}M${cx} ${y}l${o.W * .75} ${-o.len * .12}" stroke="${o.veins}" stroke-width=".7" fill="none" opacity=".85"/>`; } }
+  if(o.gloss) g += `<ellipse cx="${cx - o.W * .35}" cy="${baseY - o.len * .6}" rx="${o.W * .2}" ry="${o.len * .14}" fill="#fff" opacity=".22"/>`;
+  g += `</g><path d="M${cx} ${baseY + 1}L${cx} ${baseY - o.len * .86}" stroke="${o.rib}" stroke-width="${o.ribW || 1.2}" stroke-linecap="round" opacity=".95"/>`;
+  return g + "</g>";
+}
+function leafPicSVG(name, pickedHex, slug){
+  let o = leafInfo(name) || leafGuess(name, slug);
+  if(pickedHex && pickedHex.length && !o.blend && !o.compound) o = { ...o, col: pickedHex[0], ...(pickedHex[1] ? { rib: pickedHex[1], stem: pickedHex[1] } : {}) };
+  const id = "lg" + (LEAF_UID++);
+  const grad = (gid, col) => `<radialGradient id="${gid}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${leafLight(col, .3)}"/><stop offset="1" stop-color="${leafShade(col, .84)}"/></radialGradient>`;
+  if(o.blend){ // loose-leaf lettuce mix: a green and a red frilly leaf
+    const g1 = { W:9, len:20, c:.55, pT:.5, pB:.9, edge:"frill", amp:.15, freq:9, col:"#7CC04A", rib:"#E6F4D2", ribW:1.8, stem:"#E6F4D2", stemW:2.2, stemLen:6 };
+    const g2 = { ...g1, col:"#8E2E3E", rib:"#E9C9C9", stem:"#E9C9C9" };
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${grad(id + "a", g1.col)}${grad(id + "b", g2.col)}</defs>${oneLeaf(g2, 22, 38.5, id + "b", 18, id + "cb")}${oneLeaf(g1, 18, 38.5, id + "a", -16, id + "ca")}</svg>`;
+  }
+  if(o.compound){ // cutting celery: a stalk with toothed, three-part leaflets
+    const lf = { W:4.2, len:9, c:.45, pT:.8, pB:.9, edge:"lobe", amp:.35, freq:3, col:o.col, rib:"#7FB35A", ribW:.6, stem:o.stem, stemW:1.2, stemLen:2 };
+    let g = `<line x1="20" y1="38.5" x2="20" y2="12" stroke="${o.stem}" stroke-width="2.4" stroke-linecap="round"/><path d="M20 26L11 20M20 26L29 20M20 18L13 11M20 18L27 11" stroke="${o.stem}" stroke-width="1.3"/>`;
+    [[11,23,-50],[29,23,50],[13,14,-35],[27,14,35],[20,15,0]].forEach(([x,y,r], i) => { g += oneLeaf(lf, x, y, id, r, id + "c" + i); });
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${grad(id, o.col)}</defs>${g}</svg>`;
+  }
+  let g = "";
+  if(o.fan){ // a small bunch, the way rosette types grow
+    const n = o.fan, sc = .86, f = { ...o, W: o.W * sc, len: o.len * sc, stemLen: o.stemLen * sc };
+    const order = [...Array(n).keys()].map(i => n === 1 ? 0 : -o.spread + 2 * o.spread * i / (n - 1)).sort((a, b) => Math.abs(b) - Math.abs(a));
+    order.forEach((a, i) => { g += oneLeaf(f, 20, 38.5, id, a, id + "c" + i); });
+  } else g = oneLeaf(o, 20, 38.5, id, 0, id + "c");
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${grad(id, o.col)}</defs>${g}</svg>`;
+}
+
+/* Leafy Greens and Lettuce: the varieties inside each sowing date show as
+   picture tiles — the leaf drawn from photos of that variety, name, days,
+   the plant size you entered, and a 🔍 Google seed search. Tapping a tile
+   still opens ✏️ Edit / ⭐ Score. Colors you pick for a variety win. */
+const LEAF_PICK_HEX = { green:"#4E8B3A", red:"#8E2E3E", purple:"#5A2A5E", burgundy:"#6E1F2E", yellow:"#D9C23A", white:"#EFEDE0", "light green":"#B5DB58", "dark green":"#234F21" };
+function leafChipTiles(){
+  document.querySelectorAll("#sow-chips-leafygreens .sow-card:not(.editing) .sow-card-varieties, #sow-chips-lettuce .sow-card:not(.editing) .sow-card-varieties").forEach(box => {
+    box.classList.add("tv-chips");
+    box.querySelectorAll(".variety-chip:not([data-tv])").forEach(ch => {
+      ch.dataset.tv = "1";
+      let name = "";
+      [...ch.childNodes].forEach(n => { if(n.nodeType === 3 && n.textContent.trim()){ name += n.textContent; n.remove(); } });
+      name = name.trim();
+      const badge = ch.querySelector(".variety-meta-badge");
+      const swatches = badge ? [...badge.querySelectorAll(".variety-color-swatch")] : [];
+      const bits = badge ? [...badge.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").replace(/[()]/g, "").split(",").map(x => x.trim()).filter(Boolean) : [];
+      const dtm = (bits.find(x => /^\d+(\s*[–-]\s*\d+)?\s*d$/i.test(x)) || "").replace(/\s*d$/i, "");
+      const size = bits.find(x => /"[HW]/.test(x)) || "";
+      const flags = bits.filter(x => /^(F1|OP|H)$/.test(x));
+      const clean = name.replace(/[❤️]/g, "").replace(/\(.*?\)/g, "").trim();
+      const picked = swatches.map(sw => LEAF_PICK_HEX[String(sw.title || "").toLowerCase()]).filter(Boolean);
+      const pic = document.createElement("span"); pic.className = "tv-pic"; pic.innerHTML = leafPicSVG(clean || name, picked, box.closest("#sow-chips-lettuce") ? "lettuce" : "leafygreens");
+      const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
+      const tags = document.createElement("span"); tags.className = "tv-meta";
+      tags.innerHTML = `${dtm ? `<i class="tv-dtm">${fertEsc(dtm)} days</i>` : ""}${size ? `<i class="tv-f1">${fertEsc(size.replace(" x ", " × "))}</i>` : ""}${flags.map(f => `<i class="tv-f1">${f}</i>`).join("")}`;
+      if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
+      swatches.forEach(sw => tags.appendChild(sw));
+      const link = ch.querySelector(".variety-search-link");
+      ch.prepend(pic, nm, tags);
+      if(link){ link.classList.add("tv-google"); link.textContent = "🔍 Google"; ch.appendChild(link); }
+    });
+  });
+}
+(function(){
+  let q = false;
+  new MutationObserver(() => { if(q) return; q = true; requestAnimationFrame(() => { q = false; leafChipTiles(); }); })
+    .observe(document.body, { childList:true, subtree:true });
+})();
+
+/* Pepper and eggplant drawings, matched to photos of each variety: the fruit's
+   outline (bell, heart, long frying, wedge, slim chili; round, oval, teardrop,
+   ribbed), its surface (wrinkles, ribs, white streaks), the green calyx and stem.
+   Colors you pick for a variety win (first color = the fruit). */
+const PE_SHAPES = [
+  // peppers
+  ["thaihot",         { kind:"pepper", W:2.6, len:21, prof:"chili", bend:3,  col:"#D62E25", tilt:-8 }],
+  ["thai",            { kind:"pepper", W:2.6, len:21, prof:"chili", bend:3,  col:"#D62E25", tilt:-8 }],
+  ["nardello",        { kind:"pepper", W:3.4, len:29, prof:"long",  bend:7,  col:"#C9261F", wrinkle:.6, tilt:-6 }],
+  ["aconcagua",       { kind:"pepper", W:6,   len:30, prof:"long",  bend:4,  col:"#D33328", tilt:-4 }],
+  ["melrose",         { kind:"pepper", W:5.4, len:22, prof:"long",  bend:3,  col:"#C42B23", wrinkle:.55, tilt:-5 }],
+  ["ajvarski",        { kind:"pepper", W:7.5, len:24, prof:"wedge", bend:2.5,col:"#B5221D", tilt:-3 }],
+  ["lesya",           { kind:"pepper", W:10,  len:19, prof:"heart", bend:0,  col:"#D02A22" }],
+  ["californiawonder",{ kind:"pepper", W:11,  len:17, prof:"bell",  bend:0,  col:"#F2B417" }],
+  ["carolinawonder",  { kind:"pepper", W:11,  len:17, prof:"bell",  bend:0,  col:"#D1291F" }],
+  ["bell",            { kind:"pepper", W:11,  len:17, prof:"bell",  bend:0,  col:"#D1291F" }],
+  ["jalapeno",        { kind:"pepper", W:4.5, len:16, prof:"long",  bend:1,  col:"#2F6B2A", tilt:-4 }],
+  ["habanero",        { kind:"pepper", W:7,   len:11, prof:"heart", bend:1,  col:"#F07A16" }],
+  ["shishito",        { kind:"pepper", W:3,   len:18, prof:"long",  bend:2,  col:"#5C9A3A", wrinkle:1.2, tilt:-5 }],
+  // eggplants
+  ["blackbeauty",     { kind:"egg", W:10.5, len:24, c:.6, neck:.6, col:"#2A1438" }],
+  ["floridamarket",   { kind:"egg", W:7.5, len:28, c:.66, neck:.5,  col:"#2E1740", bend:2 }],
+  ["thaipurpleribbed",{ kind:"egg", W:13.5,len:17, c:.45, neck:.75, col:"#8A3F98", ribs:5, top:"#E8D8EE" }],
+  ["rosabianca",      { kind:"egg", W:11,  len:21, c:.62, neck:.5, col:"#B07CC6", streak:"#F6EEF8" }],
+  ["rosa",            { kind:"egg", W:11,  len:21, c:.62, neck:.5, col:"#B07CC6", streak:"#F6EEF8" }],
+  ["saitama",         { kind:"egg", W:11,  len:20, c:.6, neck:.55, col:"#8DBE55" }],
+  ["daimaru",         { kind:"egg", W:11,  len:20, c:.6, neck:.55, col:"#8DBE55" }],
+  ["white",           { kind:"egg", W:6.2, len:28, c:.68, neck:.6, col:"#F1EEE4", bend:2 }],
+  ["japanese",        { kind:"egg", W:4.5, len:30, k:.8,  col:"#3A1E4E", bend:4 }],
+  ["graffiti",        { kind:"egg", W:10,  len:23, k:.66, col:"#7A3A8E", streak:"#F3E9F5" }],
+  ["listada",         { kind:"egg", W:10,  len:23, k:.66, col:"#7A3A8E", streak:"#F3E9F5" }]
+];
+const PE_PICK_HEX = { red:"#D1291F", orange:"#EE7F1C", yellow:"#F2B417", green:"#4F8A35", purple:"#5A2A7E",
+  "dark purple":"#2A1438", "light purple":"#9466B8", white:"#F1EEE4", pink:"#E07B9E", lavender:"#C2A6E0" };
+function peInfo(name, slug){
+  const k = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const hit = PE_SHAPES.find(([key, v]) => k.includes(key) && (!slug || (slug === "eggplants") === (v.kind === "egg")));
+  if(hit){ const o = { ...hit[1] }, cw = varColorWord(name); // e.g. "Purple Beauty Bell", "Lesya Orange"
+    if(cw && o.kind === "pepper") o.col = cw === "#F6C21C" ? "#F2B417" : cw === "#5A2A5E" ? "#5A2A7E" : cw;
+    return o; }
+  const n = String(name || "").toLowerCase(), col = varColorWord(n);
+  let o;
+  if(slug === "eggplants"){
+    if(/japanese|chinese|ichiban|ping tung|long|slim|asian|hansel|gretel|millionaire|orient/.test(n)) o = { kind:"egg", W:4.5, len:30, c:.7, neck:.6, col:"#3A1E4E", bend:4 };
+    else if(/round|kermit|thai|pea|lao|apple|ball/.test(n)) o = { kind:"egg", W:10, len:15, c:.5, neck:.7, col:/thai|kermit|lao|pea|apple/.test(n) ? "#8DBE55" : "#4A2A60" };
+    else if(/graffiti|listada|fairy|stripe|zebra|calliope|nubia|bianca/.test(n)) o = { kind:"egg", W:10, len:23, c:.62, neck:.5, col:"#7A3A8E", streak:"#F3E9F5" };
+    else if(/white|casper|snow|cloud|ghost/.test(n)) o = { kind:"egg", W:7, len:26, c:.66, neck:.6, col:"#F1EEE4", bend:2 };
+    else if(/fingerling|baby|mini|little|patio/.test(n)) o = { kind:"egg", W:5.5, len:18, c:.62, neck:.55, col:"#3A1E4E", bend:1.5 };
+    else o = { kind:"egg", W:10, len:24, c:.6, neck:.6, col:"#2E1740" };
+    if(col) o.col = col === "#D33A2C" ? "#8E2E5E" : col === "#5A2A5E" ? "#3A1E4E" : col;
+  } else {
+    if(/bell|wonder|blocky|sweet chocolate|purple beauty|king of the north|ace|lunchbox/.test(n) && !/lunchbox/.test(n)) o = { kind:"pepper", W:11, len:17, prof:"bell", bend:0, col:"#D1291F" };
+    else if(/lunchbox|snack|mini sweet|cherry|pimento|pimiento|tomato pepper/.test(n)) o = { kind:"pepper", W:7, len:11, prof:"heart", bend:0, col:"#D1291F" };
+    else if(/habanero|scotch|bonnet|ghost|reaper|7 pot|seven pot|datil|fatalii|chinense/.test(n)) o = { kind:"pepper", W:6.5, len:11, prof:"heart", bend:1, col:"#F07A16", wrinkle:.6 };
+    else if(/jalape|fresno|chipotle/.test(n)) o = { kind:"pepper", W:4.6, len:16, prof:"long", bend:1, col:/fresno/.test(n) ? "#D1291F" : "#2F6B2A", tilt:-4 };
+    else if(/poblano|ancho|mulato/.test(n)) o = { kind:"pepper", W:7, len:20, prof:"heart", bend:1.5, col:"#234E21", tilt:-3 };
+    else if(/shishito|padron|pimientos|friggitello|wrinkl/.test(n)) o = { kind:"pepper", W:3.2, len:18, prof:"long", bend:2, col:"#5C9A3A", wrinkle:.9, tilt:-5 };
+    else if(/thai|bird|cayenne|tabasco|serrano|chile de arbol|arbol|pequin|chiltepin|hot|chili|chilli|super chili|santaka/.test(n)) o = { kind:"pepper", W:/cayenne/.test(n) ? 3.2 : 2.6, len:/cayenne/.test(n) ? 26 : 20, prof:"chili", bend:/cayenne/.test(n) ? 5 : 3, col:"#D62E25", tilt:-8 };
+    else if(/banana|hungarian|wax|cubanelle|italian|frying|corno|marconi|anaheim|hatch|carmen|nardello|giant|bull/.test(n)) o = { kind:"pepper", W:/banana|wax|hungarian|cubanelle/.test(n) ? 4.6 : 5.5, len:24, prof:"long", bend:3, col:/banana|wax|hungarian/.test(n) ? "#F2D24A" : /cubanelle|anaheim|hatch/.test(n) ? "#7DB34A" : "#D1291F", tilt:-5 };
+    else if(/ajvar|kapia|paprika|roaster|horn/.test(n)) o = { kind:"pepper", W:7.5, len:24, prof:"wedge", bend:2.5, col:"#B5221D", tilt:-3 };
+    else o = { kind:"pepper", W:5.5, len:20, prof:"long", bend:2, col:"#D1291F", tilt:-4 };
+    if(col) o.col = col === "#F6C21C" ? "#F2B417" : col === "#5A2A5E" ? "#5A2A7E" : col;
+  }
+  return o;
+}
+let PE_UID = 0;
+const peShade = (h, f) => { h = String(h).replace("#", ""); return "rgb(" + [0,2,4].map(i => Math.round(parseInt(h.substr(i,2),16) * f)).join(",") + ")"; };
+const peLight = (h, f) => { h = String(h).replace("#", ""); return "rgb(" + [0,2,4].map(i => { const v = parseInt(h.substr(i,2),16); return Math.round(v + (255 - v) * f); }).join(",") + ")"; };
+// half-width along the fruit (t: 0 = stem end, 1 = tip)
+function peWidth(o, t){
+  if(o.kind === "egg"){ // round bottom, narrower neck under the calyx
+    const c = o.c != null ? o.c : .58, u = t >= c ? (t - c) / (1 - c) : (c - t) / c;
+    const body = Math.sqrt(Math.max(0, 1 - u * u)), neck = t < c ? (o.neck != null ? o.neck : .55) + (1 - (o.neck != null ? o.neck : .55)) * Math.pow(t / c, .7) : 1;
+    return o.W * Math.pow(body, t >= c ? .85 : .9) * neck * (t < .04 ? .6 + 10 * t : 1); }
+  switch(o.prof){
+    case "chili": return o.W * Math.pow(1 - t, .85) * Math.min(1, .55 + t * 6);
+    case "long":  return o.W * Math.pow(Math.max(0, 1 - Math.pow(t, 2.2)), .75) * Math.min(1, .62 + t * 4);
+    case "wedge": return o.W * Math.pow(Math.max(0, 1 - Math.pow(t, 1.5)), .8) * Math.min(1, .7 + t * 3);
+    case "heart": return o.W * Math.pow(Math.max(0, 1 - Math.pow(t, 1.35)), .7) * Math.pow(Math.sin(Math.PI / 2 * Math.min(1, .25 + t * 3.2)), .6);
+    case "bell":  return o.W * Math.pow(Math.max(0, 1 - Math.pow(t, 6)), .35) * Math.min(1, .8 + t * 2);
+  }
+  return o.W;
+}
+function peSVG(name, slug, pickedHex){
+  const o = peInfo(name, slug);
+  if(pickedHex && pickedHex.length) o.col = pickedHex[0];
+  const id = "pe" + (PE_UID++), N = 60, top = o.kind === "egg" ? 8 : 9.5, cx = 20;
+  const ax = t => cx + (o.bend || 0) * t * t;               // the fruit's center line
+  const L = [], R = [];
+  for(let i = 0; i <= N; i++){
+    const t = i / N, y = top + t * o.len;
+    let w = peWidth(o, t);
+    if(o.wrinkle) w *= 1 + .07 * o.wrinkle * Math.sin(t * 23);
+    L.push([ax(t) - w, y]); R.push([ax(t) + w, y]);
+  }
+  let outline;
+  if(o.prof === "bell"){ // blocky with three lobes at the bottom
+    const yb = top + o.len, w = o.W;
+    outline = `M${cx - w * .8} ${top + 1}C${cx - w * 1.05} ${top + 3} ${cx - w * 1.05} ${yb - 6} ${cx - w * .95} ${yb - 2.5}Q${cx - w * .8} ${yb + .8} ${cx - w * .34} ${yb - .6}Q${cx} ${yb + 1.4} ${cx + w * .34} ${yb - .6}Q${cx + w * .8} ${yb + .8} ${cx + w * .95} ${yb - 2.5}C${cx + w * 1.05} ${yb - 6} ${cx + w * 1.05} ${top + 3} ${cx + w * .8} ${top + 1}Q${cx} ${top - 1.6} ${cx - w * .8} ${top + 1}Z`;
+  } else outline = "M" + L.concat(R.reverse()).map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L") + "Z";
+  let g = `<defs><radialGradient id="${id}" cx="34%" cy="32%" r="78%"><stop offset="0" stop-color="${peLight(o.col, o.col === "#F1EEE4" ? .2 : .32)}"/><stop offset=".6" stop-color="${o.col}"/><stop offset="1" stop-color="${peShade(o.col, o.col === "#F1EEE4" ? .82 : .7)}"/></radialGradient><clipPath id="${id}c"><path d="${outline}"/></clipPath></defs>`;
+  g += `<g transform="rotate(${o.tilt || 0} 20 20)">`;
+  g += `<path d="${outline}" fill="url(#${id})" stroke="${peShade(o.col, .62)}" stroke-width=".5"/>`;
+  g += `<g clip-path="url(#${id}c)">`;
+  if(o.prof === "bell") g += `<path d="M${cx - o.W * .34} ${top + 3}C${cx - o.W * .45} ${top + 8} ${cx - o.W * .45} ${top + o.len - 5} ${cx - o.W * .34} ${top + o.len}M${cx + o.W * .34} ${top + 3}C${cx + o.W * .45} ${top + 8} ${cx + o.W * .45} ${top + o.len - 5} ${cx + o.W * .34} ${top + o.len}" stroke="${peShade(o.col, .72)}" stroke-width="1.1" fill="none" opacity=".7"/>`;
+  if(o.prof === "heart") g += `<path d="M${cx} ${top + 2}L${cx} ${top + o.len * .7}" stroke="${peShade(o.col, .75)}" stroke-width=".9" opacity=".55"/>`;
+  if(o.wrinkle) for(let i = 1; i < 5; i++){ const t = i / 5.5; g += `<path d="M${(ax(t) - peWidth(o, t) * .6).toFixed(1)} ${(top + t * o.len).toFixed(1)}q${(peWidth(o, t) * .6).toFixed(1)} 1.6 ${(peWidth(o, t) * 1.2).toFixed(1)} 0" stroke="${peShade(o.col, .72)}" stroke-width=".7" fill="none" opacity=".6"/>`; }
+  if(o.ribs) for(let i = 1; i < o.ribs; i++){ const f = -1 + 2 * i / o.ribs; g += `<path d="M${cx + f * o.W * .25} ${top + 1}Q${cx + f * o.W * 1.15} ${top + o.len * .5} ${cx + f * o.W * .3} ${top + o.len}" stroke="${peShade(o.col, .7)}" stroke-width="1.1" fill="none" opacity=".75"/>`; }
+  if(o.top) g += `<ellipse cx="${cx}" cy="${top + 2}" rx="${o.W * .75}" ry="${o.len * .28}" fill="${o.top}" opacity=".6"/>`;
+  if(o.streak) for(let i = 0; i < 5; i++){ const f = -1 + i / 2; g += `<path d="M${cx + f * 2} ${top + 1}Q${cx + f * o.W * .7} ${top + o.len * .35} ${cx + f * o.W * .5} ${top + o.len * .7}" stroke="${o.streak}" stroke-width="${1.6 - Math.abs(f) * .4}" fill="none" opacity=".7"/>`; }
+  g += `<ellipse cx="${ax(.3) - (o.prof === "bell" ? o.W * .45 : peWidth(o, .3) * .45)}" cy="${top + o.len * .3}" rx="${Math.max(.8, (o.prof === "bell" ? o.W : peWidth(o, .3)) * .16)}" ry="${o.len * .14}" fill="#fff" opacity=".35"/>`;
+  g += `</g>`;
+  // calyx and stem
+  if(o.kind === "egg"){
+    const cw = Math.max(4.5, o.W * .62);
+    g += `<path d="M${cx - cw} ${top + 2.5}Q${cx - cw * .6} ${top - 1.5} ${cx} ${top - 1.2}Q${cx + cw * .6} ${top - 1.5} ${cx + cw} ${top + 2.5}L${cx + cw * .55} ${top + 1.6}L${cx + cw * .35} ${top + 5.5}L${cx + cw * .1} ${top + 2}L${cx - cw * .15} ${top + 6}L${cx - cw * .38} ${top + 2}L${cx - cw * .6} ${top + 5}L${cx - cw * .72} ${top + 1.8}Z" fill="#4E7A2E" stroke="#3A5E21" stroke-width=".4"/>`;
+    g += `<path d="M${cx} ${top - 1}Q${cx + .5} ${top - 4.5} ${cx + 2.5} ${top - 6}" stroke="#5E8A3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  } else {
+    const cw = o.prof === "bell" ? o.W * .45 : Math.max(2.2, peWidth(o, .04) * .9);
+    g += `<path d="M${cx - cw} ${top + .8}Q${cx} ${top - 2.2} ${cx + cw} ${top + .8}Q${cx} ${top + 2} ${cx - cw} ${top + .8}Z" fill="#4F8A35"/>`;
+    g += `<path d="M${cx} ${top - .3}Q${cx + .2} ${top - 4} ${cx + 2.8} ${top - 6.5}" stroke="#4F8A35" stroke-width="${o.prof === "bell" ? 2.4 : 1.8}" fill="none" stroke-linecap="round"/>`;
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</g></svg>`;
+}
+
+/* Peppers and Eggplants: the varieties inside each sowing date show as picture
+   tiles, the same way as tomatoes and leafy greens. */
+function peChipTiles(){
+  [["peppers", "#sow-chips-peppers"], ["eggplants", "#sow-chips-eggplants"]].forEach(([slug, sel]) => {
+    document.querySelectorAll(`${sel} .sow-card:not(.editing) .sow-card-varieties`).forEach(box => {
+      box.classList.add("tv-chips");
+      box.querySelectorAll(".variety-chip:not([data-tv])").forEach(ch => {
+        ch.dataset.tv = "1";
+        let name = "";
+        [...ch.childNodes].forEach(n => { if(n.nodeType === 3 && n.textContent.trim()){ name += n.textContent; n.remove(); } });
+        name = name.trim();
+        const badge = ch.querySelector(".variety-meta-badge");
+        const swatches = badge ? [...badge.querySelectorAll(".variety-color-swatch")] : [];
+        const bits = badge ? [...badge.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").replace(/[()]/g, "").split(",").map(x => x.trim()).filter(Boolean) : [];
+        const dtm = (bits.find(x => /^\d+(\s*[–-]\s*\d+)?\s*d$/i.test(x)) || "").replace(/\s*d$/i, "");
+        const flags = bits.filter(x => /^(F1|OP|H)$/.test(x));
+        const clean = name.replace(/[❤️]/g, "").replace(/\(.*?\)/g, "").trim();
+        const picked = swatches.map(sw => PE_PICK_HEX[String(sw.title || "").toLowerCase()]).filter(Boolean);
+        const pic = document.createElement("span"); pic.className = "tv-pic"; pic.innerHTML = peSVG(clean || name, slug, picked);
+        const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
+        const tags = document.createElement("span"); tags.className = "tv-meta";
+        tags.innerHTML = `${dtm ? `<i class="tv-dtm">${fertEsc(dtm)} days</i>` : ""}${flags.map(f => `<i class="tv-f1">${f}</i>`).join("")}`;
+        if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
+        swatches.forEach(sw => tags.appendChild(sw));
+        const link = ch.querySelector(".variety-search-link");
+        ch.prepend(pic, nm, tags);
+        if(link){ link.classList.add("tv-google"); link.textContent = "🔍 Google"; ch.appendChild(link); }
+      });
+    });
+  });
+}
+(function(){
+  let q = false;
+  new MutationObserver(() => { if(q) return; q = true; requestAnimationFrame(() => { q = false; peChipTiles(); }); })
+    .observe(document.body, { childList:true, subtree:true });
+})();
+
+/* Bean drawings: a small bunch of pods in each variety's real look —
+   slim green filet beans, deep purple beans, pale yellow wax beans, very long
+   red noodle beans, purple-streaked rattlesnake beans, four-winged beans. */
+const BEAN_INFO = [
+  ["frenchgarden", { len:28, w:1.4, col:"#4C8F35", bend:2, n:3 }],
+  ["purplequeen",  { len:24, w:2.1, col:"#4A2361", bend:4, n:3 }],
+  ["royalburgundy",{ len:26, w:2,   col:"#55265E", bend:5, n:3 }],
+  ["goldrush",     { len:28, w:2.1, col:"#EED95B", bend:2, n:3 }],
+  ["wax",          { len:26, w:2.1, col:"#EED95B", bend:3, n:3 }],
+  ["rattlesnake",  { len:30, w:1.9, col:"#6FA548", bend:5, n:3, streak:"#5B2A62" }],
+  ["rednoodle",    { len:34, w:1.3, col:"#8E2440", bend:9, n:3 }],
+  ["noodle",       { len:34, w:1.3, col:"#8E2440", bend:9, n:3 }],
+  ["yardlong",     { len:34, w:1.3, col:"#5E9A3E", bend:9, n:3 }],
+  ["winged",       { len:24, w:2.6, col:"#7DBA4E", bend:1, n:2, wings:1 }],
+  ["blackbean",    { dry:1, col:"#1E1A22" }],
+  ["puertoricanblack",{ dry:1, col:"#1E1A22" }],
+  ["kidney",       { dry:1, col:"#7A1F2A" }],
+  ["pinto",        { dry:1, col:"#C9A37A", speck:"#7A4A2A" }]
+];
+function beanInfo(name, slug){
+  const k = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const hit = BEAN_INFO.find(([key]) => k.includes(key));
+  if(hit) return { ...hit[1] };
+  const n = String(name || "").toLowerCase(), col = typeof varColorWord === "function" ? varColorWord(n) : null;
+  let o = slug === "longbeans" ? { len:34, w:1.3, col:"#5E9A3E", bend:9, n:3 }
+        : slug === "wingedbeans" ? { len:24, w:2.6, col:"#7DBA4E", bend:1, n:2, wings:1 }
+        : slug === "puertoricanblackbeans" ? { dry:1, col:"#1E1A22" }
+        : { len:26, w:1.9, col:"#4C8F35", bend:3, n:3 };
+  if(/purple|burgundy|royal|amethyst|violet/.test(n)) o.col = "#4A2361";
+  else if(/wax|gold|yellow|butter/.test(n)) o.col = "#EED95B";
+  else if(/red|noodle/.test(n) && !o.dry) o.col = "#8E2440";
+  else if(/streak|rattle|dragon|tongue|speckl/.test(n)) o.streak = "#5B2A62";
+  else if(col && !/green/.test(n)) o.col = col;
+  return o;
+}
+let BEAN_UID = 0;
+const bnShade = (h, f) => { h = String(h).replace("#", ""); return "rgb(" + [0,2,4].map(i => Math.round(parseInt(h.substr(i,2),16) * f)).join(",") + ")"; };
+const bnLight = (h, f) => { h = String(h).replace("#", ""); return "rgb(" + [0,2,4].map(i => { const v = parseInt(h.substr(i,2),16); return Math.round(v + (255 - v) * f); }).join(",") + ")"; };
+function beanPod(o, x0, y0, ang, gid){
+  // pod along a gentle curve; bumps where the seeds sit
+  const N = 40, L = [], R = [], seeds = 6;
+  const pt = t => [x0 + o.bend * t * t, y0 + t * o.len];
+  for(let i = 0; i <= N; i++){
+    const t = i / N, [x, y] = pt(t);
+    let w = o.w * Math.min(1, t * 9) * (t > .85 ? Math.max(.15, (1 - t) / .15) : 1);
+    w *= 1 + .14 * Math.max(0, Math.sin(Math.PI * seeds * t));
+    L.push([x - w, y]); R.push([x + w, y]);
+  }
+  const d = "M" + L.concat(R.reverse()).map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L") + "Z";
+  let g = `<g transform="rotate(${ang} ${x0} ${y0})"><path d="${d}" fill="url(#${gid})" stroke="${bnShade(o.col, .65)}" stroke-width=".45"/>`;
+  if(o.streak) for(let i = 1; i < 7; i++){ const [x, y] = pt(i / 7.5); g += `<path d="M${(x - o.w * .9).toFixed(1)} ${(y - 1).toFixed(1)}l${(o.w * 1.6).toFixed(1)} 2.2" stroke="${o.streak}" stroke-width=".8" opacity=".85"/>`; }
+  if(o.wings){ for(const s of [-1, 1]){ const pts = []; for(let i = 0; i <= 12; i++){ const t = .08 + i * .07, [x, y] = pt(t); pts.push(`${(x + s * (o.w + 1.3 + .6 * Math.sin(i * 1.6))).toFixed(1)} ${y.toFixed(1)}`); } g += `<path d="M${pts.join("L")}" stroke="${bnShade(o.col, .75)}" stroke-width="1.1" fill="none"/>`; } }
+  const [tx, ty] = pt(1);
+  g += `<path d="M${tx} ${ty - 1}q.5 2 -.6 3.2" stroke="${bnShade(o.col, .6)}" stroke-width=".7" fill="none"/>`;
+  const [hx, hy] = pt(.25);
+  g += `<path d="M${(hx - o.w * .4).toFixed(1)} ${hy}l0 ${o.len * .45}" stroke="#fff" stroke-width=".7" opacity=".35"/>`;
+  g += `<path d="M${x0} ${y0 + .5}q-.4 -2.4 .8 -3.6" stroke="#5E8A3A" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`;
+  return g;
+}
+function beanSVG(name, slug, pickedHex){
+  const o = beanInfo(name, slug);
+  if(pickedHex && pickedHex.length) o.col = pickedHex[0];
+  const id = "bn" + (BEAN_UID++);
+  const grad = `<defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${bnLight(o.col, .3)}"/><stop offset=".55" stop-color="${o.col}"/><stop offset="1" stop-color="${bnShade(o.col, .72)}"/></linearGradient></defs>`;
+  if(o.dry){ // dry beans: a small pile of seeds
+    let g = "";
+    [[14,26,-20],[22,27,15],[18,21,40],[26,21,-10],[11,19,60],[20,31,80],[28,29,-35]].forEach(([x, y, r]) => {
+      g += `<ellipse cx="${x}" cy="${y}" rx="4.2" ry="2.8" transform="rotate(${r} ${x} ${y})" fill="url(#${id})" stroke="${bnShade(o.col, .6)}" stroke-width=".4"/><ellipse cx="${x - 1.2}" cy="${y - .9}" rx="1.2" ry=".6" transform="rotate(${r} ${x} ${y})" fill="#fff" opacity=".4"/>`;
+      if(o.speck) g += `<circle cx="${x + 1}" cy="${y}" r=".7" fill="${o.speck}"/><circle cx="${x - 1.5}" cy="${y + .6}" r=".5" fill="${o.speck}"/>`;
+    });
+    return `<svg viewBox="0 0 40 40" aria-hidden="true">${grad.replace('x1="0" x2="1"', 'x1="0" x2="1" y1="0" y2="1"')}${g}</svg>`;
+  }
+  const top = Math.max(3.5, (40 - o.len) / 2 - 1);
+  const angles = o.n === 2 ? [10, -10] : [16, 0, -16], xs = o.n === 2 ? [17, 23] : [15, 20, 25];
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${grad}${angles.map((a, i) => beanPod(o, xs[i], top, a, id)).join("")}</svg>`;
+}
+/* Root crop drawings: beets, carrots, radishes, turnips — the root's shape
+   (round, cylinder, long taper, oblong), its color, two-tone tops (purple-top
+   turnip, French Breakfast radish), Chioggia's rings in a cut slice, and the
+   leaves. Colors you pick win. */
+const ROOT_PICK_HEX = { red:"#8E1F4A", golden:"#E8A93B", chioggia:"#D9577E", white:"#F1EEE4", orange:"#E8781E", purple:"#5A2A7E", yellow:"#E8C93A", pink:"#E26A8E", "purple top":"#8E3FA6" };
+function rootInfo(name, slug){
+  const n = String(name || "").toLowerCase();
+  let o;
+  if(slug === "carrots"){
+    o = { shape:"taper", W:5, len:26, col:"#E8781E" };
+    if(/nantes|scarlet|bolero|napoli/.test(n)) o = { shape:"cyl", W:4.6, len:24, col:"#E8781E" };
+    if(/chantenay|danvers|oxheart|royal/.test(n)) o = { shape:"taper", W:6.5, len:19, col:"#E8781E" };
+    if(/paris|market|round|thumbelina|atlas/.test(n)) o = { shape:"round", W:8, len:13, col:"#E8781E" };
+    if(/imperator|long/.test(n)) o = { shape:"taper", W:4.3, len:29, col:"#E8781E" };
+    if(/purple|dragon|cosmic|black/.test(n)) o.col = "#5A2A7E";
+    if(/dragon|cosmic/.test(n)) o.core = "#F08A24";
+    if(/white|lunar|satin/.test(n)) o.col = "#F1EEE4";
+    if(/yellow|solar|gold/.test(n)) o.col = "#E8C93A";
+    if(/red|atomic/.test(n)) o.col = "#C0392B";
+  } else if(slug === "radishes"){
+    o = { shape:"round", W:7.5, len:12, col:"#D62E45" };
+    if(/breakfast|french|flamboyant|d.avignon/.test(n)) o = { shape:"oblong", W:4.6, len:17, col:"#D62E45", tip:"#F6F1EA" };
+    if(/daikon|minowase|miyashige|long|icicle|white/.test(n)) o = { shape:"cyl", W:4.6, len:27, col:"#F1EEE4" };
+    if(/watermelon|beauty heart|red meat/.test(n)) o = { shape:"round", W:8.5, len:12, col:"#E8F0D8", cut:"#E04A7A" };
+    if(/easter|egg|mix/.test(n)) o.multi = 1;
+    if(/purple|plum|amethyst/.test(n)) o.col = "#6B3FA0";
+    if(/pink|champion/.test(n) && !o.cut) o.col = "#E26A8E";
+    if(/white|hailstone|icicle/.test(n) && !/daikon/.test(n)) o.col = "#F1EEE4";
+    if(/black|spanish/.test(n)) o.col = "#2A2326";
+  } else if(slug === "turnips"){
+    o = { shape:"round", W:9, len:13, col:"#F1EEE4", top:"#8E3FA6", flat:1 };
+    if(/hakurei|tokyo|snowball/.test(n) || (/white/.test(n) && !/purple/.test(n))) o.top = null;
+    if(/golden|gold|yellow|ball/.test(n)){ o.col = "#E8C93A"; o.top = null; }
+    if(/scarlet|red|hinona/.test(n)){ o.col = "#C0392B"; o.top = null; }
+    if(/hinona/.test(n)){ o.shape = "cyl"; o.W = 4.5; o.len = 22; o.col = "#F1EEE4"; o.top = "#B8335A"; }
+  } else { // beets
+    o = { shape:"round", W:8.5, len:14, col:"#7A1638", taper:1 };
+    if(/cylindra|formanova|cylinder|forono|taunus/.test(n)) o = { shape:"cyl", W:4.8, len:24, col:"#6E1433" };
+    if(/chioggia|bassano|candy|stripe|guardsmark/.test(n)){ o.col = "#D9577E"; o.cut = "#D9577E"; o.rings = 1; }
+    if(/gold|yellow|touchstone|burpee.s golden/.test(n)){ o.col = "#E39A2B"; if(!/cylindra/.test(n)) o.cut = "#F4B33A"; }
+    if(/white|albina|blankoma/.test(n)) o.col = "#F1EEE4";
+    if(/bull.s blood|bulls blood/.test(n)) o.leaf = "#7A1638";
+  }
+  return o;
+}
+let ROOT_UID = 0;
+const rtShade = (h, f) => { h = String(h).replace("#", ""); return "rgb(" + [0,2,4].map(i => Math.round(parseInt(h.substr(i,2),16) * f)).join(",") + ")"; };
+const rtLight = (h, f) => { h = String(h).replace("#", ""); return "rgb(" + [0,2,4].map(i => { const v = parseInt(h.substr(i,2),16); return Math.round(v + (255 - v) * f); }).join(",") + ")"; };
+function rootBody(o, cx, top, id){
+  const N = 50, L = [], R = [];
+  for(let i = 0; i <= N; i++){
+    const t = i / N, y = top + t * o.len;
+    let w;
+    if(o.shape === "round") w = o.W * Math.sqrt(Math.max(0, 1 - Math.pow((t - .45) / .55, 2))) * (o.flat ? Math.min(1, .55 + t * 2) : 1);
+    else if(o.shape === "cyl") w = o.W * Math.sqrt(Math.min(1, t * 5)) * (t > .82 ? Math.max(.12, (1 - t) / .18) : 1);
+    else if(o.shape === "oblong") w = o.W * Math.min(1, t * 5) * (t > .7 ? Math.max(.1, Math.sqrt(Math.max(0, (1 - t) / .3))) : 1);
+    else w = o.W * Math.pow(Math.max(0, 1 - t), .9) * Math.sqrt(Math.min(1, .35 + t * 6)); // taper (carrot)
+    L.push([cx - w, y]); R.push([cx + w, y]);
+  }
+  const d = "M" + L.concat(R.reverse()).map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L") + "Z";
+  let g = `<clipPath id="${id}c"><path d="${d}"/></clipPath><path d="${d}" fill="url(#${id})" stroke="${rtShade(o.col, .62)}" stroke-width=".5"/>`;
+  g += `<g clip-path="url(#${id}c)">`;
+  if(o.top) g += `<rect x="${cx - o.W - 1}" y="${top - 1}" width="${o.W * 2 + 2}" height="${o.len * .42}" fill="${o.top}" opacity=".92"/><rect x="${cx - o.W - 1}" y="${top + o.len * .38}" width="${o.W * 2 + 2}" height="${o.len * .08}" fill="${o.top}" opacity=".45"/>`;
+  if(o.tip) g += `<rect x="${cx - o.W - 1}" y="${top + o.len * .62}" width="${o.W * 2 + 2}" height="${o.len * .5}" fill="${o.tip}"/>`;
+  if(o.core) g += `<path d="M${cx} ${top + 1}L${cx} ${top + o.len * .9}" stroke="${o.core}" stroke-width="${o.W * .5}" opacity=".35"/>`;
+  if(o.shape === "taper" || o.shape === "cyl") for(let i = 1; i < 6; i++){ const y = top + o.len * i / 6.5; g += `<path d="M${cx - o.W * .7} ${y}q${o.W * .3} .7 ${o.W * .6} 0" stroke="${rtShade(o.col, .7)}" stroke-width=".55" fill="none" opacity=".6"/>`; }
+  g += `<ellipse cx="${cx - o.W * .45}" cy="${top + o.len * .3}" rx="${o.W * .18}" ry="${o.len * .14}" fill="#fff" opacity=".32"/></g>`;
+  // the thin tail root
+  g += `<path d="M${cx} ${top + o.len - .5}q.6 2.6 -.4 4.5" stroke="${rtShade(o.col, .7)}" stroke-width=".7" fill="none"/>`;
+  return g;
+}
+function rootSVG(name, slug, pickedHex){
+  const o = rootInfo(name, slug);
+  if(pickedHex && pickedHex.length){ o.col = pickedHex[0]; if(o.cut && pickedHex[0] !== "#D9577E") o.rings = o.rings && /chioggia/i.test(name); }
+  const id = "rt" + (ROOT_UID++);
+  const grad = (gid, col) => `<radialGradient id="${gid}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${rtLight(col, .3)}"/><stop offset="1" stop-color="${rtShade(col, .76)}"/></radialGradient>`;
+  const leafCol = o.leaf || "#4E8F35", stemCol = (slug === "beets" || !slug) ? (o.col === "#F1EEE4" ? "#9DCB78" : o.col === "#E39A2B" ? "#E8B24A" : "#B83A62") : "#7FB35A";
+  const top = Math.max(11, Math.min(17, 36 - o.len));
+  const cx = o.cut ? 16 : 20;
+  let leaves = "";
+  [[-26, 12], [0, 14], [26, 12]].forEach(([a, h0]) => { const h = Math.min(h0, top - 1.2);
+    leaves += `<g transform="rotate(${a} ${cx} ${top + 1})"><line x1="${cx}" y1="${top + 1}" x2="${cx}" y2="${top - h * .55}" stroke="${stemCol}" stroke-width="1.2"/>` +
+      (slug === "carrots" ? `<path d="M${cx} ${top - h * .45}l-2.5 -2.5M${cx} ${top - h * .45}l2.5 -2.5M${cx} ${top - h * .7}l-2.2 -2.2M${cx} ${top - h * .7}l2.2 -2.2M${cx} ${top - h * .55}L${cx} ${top - h}" stroke="#4E8F35" stroke-width="1.3" stroke-linecap="round"/>`
+       : `<ellipse cx="${cx}" cy="${top - h * .78}" rx="2.6" ry="${h * .32}" fill="${leafCol}"/><line x1="${cx}" y1="${top - h * .5}" x2="${cx}" y2="${top - h}" stroke="${stemCol}" stroke-width=".6"/>`) + `</g>`;
+  });
+  let body = rootBody(o, cx, top, id);
+  if(o.multi){ // Easter egg mix: three colors side by side
+    const cols = ["#D62E45", "#6B3FA0", "#F1EEE4"];
+    body = cols.map((c, i) => { const oo = { ...o, W: o.W * .62, len: o.len * .8, col: c }; return `<defs>${grad(id + i, c)}</defs>` + rootBody(oo, 11 + i * 9, top + 2, id + i); }).join("");
+  }
+  let slice = "";
+  if(o.cut){ // a cut slice next to the root: Chioggia's rings, a watermelon radish's pink inside
+    const sx = 30, sy = 29, r = 7;
+    slice = `<circle cx="${sx}" cy="${sy}" r="${r}" fill="${o.rings ? "#FBEFF3" : o.cut}" stroke="${rtShade(o.col, .6)}" stroke-width=".6"/>`;
+    if(o.rings) for(let i = 1; i <= 3; i++) slice += `<circle cx="${sx}" cy="${sy}" r="${r - i * 1.8}" fill="none" stroke="${o.cut}" stroke-width="1"/>`;
+    else slice += `<circle cx="${sx}" cy="${sy}" r="${r - 1.4}" fill="${rtLight(o.cut, .15)}"/>`;
+    slice = `<circle cx="${sx}" cy="${sy}" r="${r + .6}" fill="${o.col === "#E8F0D8" ? "#C9DDB0" : o.col}"/>` + slice;
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${grad(id, o.col)}</defs>${leaves}${body}${slice}</svg>`;
+}
+
+/* Broccoli drawings from photos: a cloud-shaped crown of floret clusters with a
+   fine bud texture, a thick pale stem branching into it, and big wavy
+   blue-green leaves. Dense domes (Waltham 29, Solstice, Calabrese), a medium
+   head with side shoots (Di Cicco), loose sprouting florets on long stems
+   (Piracicaba). Also cauliflower, romanesco and purple sprouting. */
+const BROC_INFO = [
+  ["purple",     { kind:"sprout", col:"#5A2A6E", n:5 }],
+  ["piracicaba", { kind:"sprout", col:"#6FAE4A", n:5, loose:1 }],
+  ["sprouting",  { kind:"sprout", col:"#5E9E40", n:5 }],
+  ["rapini",     { kind:"sprout", col:"#5E9E40", n:4, loose:1 }],
+  ["broccolini", { kind:"sprout", col:"#4E8F3A", n:4 }],
+  ["dicicco",    { kind:"head", R:8.5, col:"#4E8F3A", side:1, lumps:5 }],
+  ["waltham",    { kind:"head", R:11.5,col:"#2F6A44", lumps:7, fine:1 }],
+  ["solstice",   { kind:"head", R:11.5,col:"#466E58", lumps:7, fine:1, tint:"#7A6A9E" }],
+  ["calabrese",  { kind:"head", R:10,  col:"#3E7E3C", lumps:6 }],
+  ["romanesco",  { kind:"roma", R:11,  col:"#B5D35A" }],
+  ["cauliflower",{ kind:"head", R:11.5,col:"#F3ECD8", lumps:7, fine:1, wrap:1 }]
+];
+function brocInfo(name){
+  const k = String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const hit = BROC_INFO.find(([key]) => k.includes(key));
+  return hit ? { ...hit[1] } : { kind:"head", R:10, col:"#3E7E3C", lumps:6 };
+}
+let BROC_UID = 0;
+const brShade = (h, f) => { h = String(h).replace("#", ""); return "rgb(" + [0,2,4].map(i => Math.round(parseInt(h.substr(i,2),16) * f)).join(",") + ")"; };
+const brLight = (h, f) => { h = String(h).replace("#", ""); return "rgb(" + [0,2,4].map(i => { const v = parseInt(h.substr(i,2),16); return Math.round(v + (255 - v) * f); }).join(",") + ")"; };
+// a big wavy broccoli leaf from (x,y), pointing at angle a (0 = up)
+function brocLeaf(x, y, a, len, w, col){
+  const N = 24, L = [], R = [];
+  for(let i = 0; i <= N; i++){ const t = i / N, hw = w * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), .7) * (1 + .12 * Math.sin(t * 22)) * Math.min(1, t * 3);
+    L.push([x - hw, y - t * len]); R.push([x + hw, y - t * len]); }
+  const d = "M" + L.concat(R.reverse()).map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
+  let g = `<g transform="rotate(${a} ${x} ${y})"><path d="${d}" fill="${col}" stroke="${brShade(col, .78)}" stroke-width=".4"/>`;
+  g += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - len * .92}" stroke="#D6E4D0" stroke-width="1"/>`;
+  for(let i = 1; i < 5; i++){ const yy = y - len * i / 5.5; g += `<path d="M${x} ${yy}l${-w * .7} ${-len * .1}M${x} ${yy}l${w * .7} ${-len * .1}" stroke="#C3D6BD" stroke-width=".5"/>`; }
+  return g + `</g>`;
+}
+// a crown: overlapping floret clusters, clipped texture of tiny buds
+function brocCrown(cx, cy, R, col, lumps, fine, id, tint){
+  const pts = [];
+  const n = lumps || 6;
+  pts.push([cx, cy - R * .25, R * .55]);
+  for(let i = 0; i < n; i++){ const a = Math.PI * (1.05 + i * .9 / (n - 1)) ; pts.push([cx + Math.cos(a) * R * .62, cy + Math.sin(a) * R * .48 + R * .15, R * (.42 + .05 * (i % 2))]); }
+  pts.push([cx - R * .3, cy - R * .05, R * .45], [cx + R * .3, cy - R * .05, R * .45]);
+  const shape = pts.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`).join("");
+  let g = `<clipPath id="${id}k">${shape}</clipPath>`;
+  g += `<g>${pts.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + .5).toFixed(1)}" fill="${brShade(col, .62)}"/>`).join("")}</g>`;
+  g += `<g clip-path="url(#${id}k)"><rect x="${cx - R * 1.3}" y="${cy - R * 1.2}" width="${R * 2.6}" height="${R * 2}" fill="url(#${id})"/>`;
+  // each cluster's own shading
+  pts.forEach(([x, y, r]) => { g += `<circle cx="${(x - r * .25).toFixed(1)}" cy="${(y - r * .3).toFixed(1)}" r="${(r * .7).toFixed(1)}" fill="${brLight(col, .25)}" opacity=".35"/><path d="M${(x - r).toFixed(1)} ${(y + r * .3).toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${(x + r).toFixed(1)} ${(y + r * .3).toFixed(1)}" stroke="${brShade(col, .6)}" stroke-width=".8" fill="none" opacity=".7"/>`; });
+  // bud texture
+  const step = fine ? 1.15 : 1.45;
+  let k = 0;
+  for(let y = cy - R; y < cy + R * .8; y += step){ for(let x = cx - R * 1.2 + ((k++ % 2) * step / 2); x < cx + R * 1.2; x += step){
+    const j = ((x * 7.3 + y * 3.1) % 1 + 1) % 1;
+    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(step * .32).toFixed(2)}" fill="${j > .5 ? brLight(col, .35) : brShade(col, .7)}" opacity=".55"/>`; } }
+  if(tint) g += `<rect x="${cx - R * 1.3}" y="${cy - R * 1.2}" width="${R * 2.6}" height="${R * 2}" fill="${tint}" opacity=".18"/>`;
+  return g + `</g>`;
+}
+function brocSVG(name, pickedHex){
+  const o = brocInfo(name);
+  if(pickedHex && pickedHex.length) o.col = pickedHex[0];
+  const id = "br" + (BROC_UID++);
+  const leafCol = "#5E8E72";
+  let g = `<defs><radialGradient id="${id}" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="${brLight(o.col, .22)}"/><stop offset="1" stop-color="${brShade(o.col, .78)}"/></radialGradient></defs>`;
+  if(o.kind === "sprout"){
+    g += brocLeaf(20, 39, -48, 18, 5, leafCol) + brocLeaf(20, 39, 50, 17, 5, leafCol);
+    const heads = [[11, 15, 4.2], [20, 10, 4.6], [29, 15, 4.2], [15, 22, 3.6], [25, 22, 3.6]].slice(0, o.n);
+    heads.forEach(([x, y]) => { g += `<path d="M20 39Q${(x * .6 + 20 * .4).toFixed(1)} ${((y + 39) / 2 + 4).toFixed(1)} ${x} ${y + 2}" stroke="#9CC47E" stroke-width="${o.loose ? 1.3 : 1.7}" fill="none"/>`; });
+    heads.forEach(([x, y, r], i) => { g += o.loose
+      ? [[0, 0], [-r * .55, r * .35], [r * .55, r * .35]].map(([dx, dy], j) => brocCrown(x + dx, y + dy, r * .55, o.col, 3, false, id + "s" + i + j)).join("")
+      : brocCrown(x, y, r, o.col, 4, false, id + "s" + i); });
+  } else if(o.kind === "roma"){
+    g += brocLeaf(20, 39, -50, 16, 5, leafCol) + brocLeaf(20, 39, 50, 16, 5, leafCol);
+    g += `<path d="M20 7L32 31L8 31Z" fill="${brShade(o.col, .8)}"/>`;
+    for(let r = 0; r < 6; r++){ const y = 10 + r * 3.8, w = 1.8 + r * 2.1, n = r + 1; for(let i = 0; i < n; i++){ const x = 20 - w + (2 * w) * (i + .5) / n; g += `<path d="M${x} ${y - 2.4}L${x + 1.9} ${y + 1.6}L${x - 1.9} ${y + 1.6}Z" fill="url(#${id})" stroke="${brShade(o.col, .7)}" stroke-width=".3"/>`; } }
+  } else {
+    g += brocLeaf(20, 39, -50, 21, 5.5, leafCol) + brocLeaf(20, 39, 50, 21, 5.5, leafCol);
+    if(o.wrap) g += brocLeaf(20, 39, -28, 21, 6, leafCol) + brocLeaf(20, 39, 28, 21, 6, leafCol);
+    const cy = 23 - o.R * .55, top = cy + o.R * .4;
+    // thick stem branching into the crown
+    g += `<path d="M17 39L17.6 ${top + 3}L15 ${top}L17 ${top}L19 ${top + 2}L20 ${top - 1}L21 ${top + 2}L23 ${top}L25 ${top}L22.4 ${top + 3}L23 39Z" fill="#A9CB8A" stroke="#86AD6A" stroke-width=".4"/>`;
+    g += `<path d="M18.6 38L19 ${top + 4}" stroke="#D2E6C0" stroke-width=".8"/>`;
+    if(o.side){ g += `<path d="M18 32Q11 29 9 23" stroke="#9CC47E" stroke-width="1.4" fill="none"/><path d="M22 33Q29 30 31 24" stroke="#9CC47E" stroke-width="1.4" fill="none"/>`;
+      g += brocCrown(9, 21, 3.4, o.col, 3, false, id + "a") + brocCrown(31, 22, 3.4, o.col, 3, false, id + "b"); }
+    g += brocCrown(20, cy, o.R, o.col, o.lumps, o.fine, id + "c", o.tint);
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+/* Fennel and pea drawings. Fennel: feathery fronds on thin stalks — sweet
+   (leaf) fennel with a slim base, Florence fennel with a fat white bulb,
+   bronze fennel with bronze fronds. Peas: plump round snap pea pods
+   (Sugar Ann), flat snow pea pods, an open shelling pod, purple pods. */
+let FP_UID = 0;
+function fennelSVG(name, pickedHex){
+  const n = String(name || "").toLowerCase();
+  const bulb = /florence|bulb|finocchio|orion|zefa|perfection|romanesco|mantovano/.test(n);
+  const bronze = /bronze|purpureum|smoky/.test(n);
+  const frond = pickedHex && pickedHex[0] ? pickedHex[0] : bronze ? "#7A4E3A" : "#5FA447";
+  let g = "";
+  const baseY = bulb ? 27 : 33;
+  // stalks with feathery fronds
+  [[-26, 20], [-10, 23], [8, 24], [24, 20]].forEach(([a, len]) => {
+    g += `<g transform="rotate(${a} 20 ${baseY})"><line x1="20" y1="${baseY}" x2="20" y2="${baseY - len}" stroke="${bronze ? "#8E6A4A" : "#9CCB6E"}" stroke-width="1.4"/>`;
+    for(let i = 0; i < 7; i++){ const y = baseY - len * (.35 + i * .1), w = 4.5 - i * .45;
+      g += `<path d="M20 ${y}l${-w} ${-w * .8}M20 ${y}l${w} ${-w * .8}M${20 - w * .5} ${y - w * .4}l${-w * .5} ${w * .1}M${20 + w * .5} ${y - w * .4}l${w * .5} ${w * .1}" stroke="${frond}" stroke-width=".7" stroke-linecap="round"/>`; }
+    g += `</g>`;
+  });
+  if(bulb) g += `<path d="M20 25C10 25 9 32 12 36C15 39 25 39 28 36C31 32 30 25 20 25Z" fill="#F4F1E2" stroke="#C9C4A6" stroke-width=".6"/><path d="M15 27Q13 32 15 37M20 25.5L20 38M25 27Q27 32 25 37" stroke="#DCD8BE" stroke-width=".8" fill="none"/><path d="M14 28Q20 24 26 28" stroke="#A9CF84" stroke-width="1.6" fill="none"/>`;
+  else g += `<path d="M17 33Q16 37 18 39L22 39Q24 37 23 33Z" fill="#E8F0D2" stroke="#BFD2A0" stroke-width=".5"/>`;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+function peaSVG(name, pickedHex){
+  const n = String(name || "").toLowerCase(), id = "fp" + (FP_UID++);
+  const snow = /snow|oregon|mammoth|dwarf grey|avalanche|sugar pod|chinese/.test(n) && !/snap/.test(n);
+  const shell = /shell|english|garden pea|little marvel|green arrow|wando|lincoln|alderman|tall telephone|petit/.test(n);
+  let col = /purple|blauwschokker|shiraz|sugar magnolia|royal snow/.test(n) ? "#5A2A6E" : /golden|yellow/.test(n) ? "#D9C83A" : "#5FAE3A";
+  if(pickedHex && pickedHex[0]) col = pickedHex[0];
+  const light = c => { c = c.replace("#", ""); return "rgb(" + [0,2,4].map(i => { const v = parseInt(c.substr(i,2),16); return Math.round(v + (255 - v) * .35); }).join(",") + ")"; };
+  const dark = c => { c = c.replace("#", ""); return "rgb(" + [0,2,4].map(i => Math.round(parseInt(c.substr(i,2),16) * .68)).join(",") + ")"; };
+  let g = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light(col)}"/><stop offset="1" stop-color="${dark(col)}"/></linearGradient></defs>`;
+  const pod = (x, y, rot, len, w, plump) => {
+    let p = `<g transform="rotate(${rot} ${x} ${y})">`, d = "M" + x + " " + y;
+    const top = [], bot = [], N = 30;
+    for(let i = 0; i <= N; i++){ const t = i / N, cx = x + t * len, bend = -Math.sin(Math.PI * t) * len * .12;
+      let hw = w * Math.sin(Math.PI * Math.pow(t, .9)) ** .6; if(plump) hw *= 1 + .16 * Math.max(0, Math.sin(Math.PI * 6 * t));
+      top.push([cx, y + bend - hw]); bot.push([cx, y + bend + hw * (plump ? 1 : .6)]); }
+    d = "M" + top.concat(bot.reverse()).map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L") + "Z";
+    p += `<path d="${d}" fill="url(#${id})" stroke="${dark(col)}" stroke-width=".5"/>`;
+    if(!plump) for(let i = 1; i < 6; i++){ const t = i / 6.2, cx = x + t * len, cy = y - Math.sin(Math.PI * t) * len * .12; p += `<ellipse cx="${cx}" cy="${cy}" rx="1.6" ry="1" fill="${dark(col)}" opacity=".35"/>`; }
+    p += `<path d="M${x + len * .1} ${y - w * .3 - len * .04}Q${x + len * .5} ${y - len * .14 - w * .5} ${x + len * .9} ${y - w * .3 - len * .04}" stroke="#fff" stroke-width=".7" opacity=".35" fill="none"/>`;
+    p += `<path d="M${x} ${y}l-2 -1.5l1 -1.5M${x} ${y}l-1.5 1.8" stroke="#4E8F35" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M${x + len} ${y}q1.5 -.6 2 -2" stroke="${dark(col)}" stroke-width=".6" fill="none"/>`;
+    return p + `</g>`;
+  };
+  if(shell){ // an open pod with round peas
+    g += `<path d="M6 22Q20 34 34 20Q20 27 6 22Z" fill="url(#${id})" stroke="${dark(col)}" stroke-width=".5"/>`;
+    for(let i = 0; i < 6; i++) g += `<circle cx="${10 + i * 4.2}" cy="${23.5 - Math.sin(Math.PI * (i + .5) / 6) * 1.6}" r="2.1" fill="#7CC04A" stroke="#4E8F35" stroke-width=".4"/>`;
+    g += `<path d="M6 22Q20 12 34 20" stroke="${dark(col)}" stroke-width=".8" fill="none"/>`;
+  } else if(snow) g += pod(6, 16, 8, 27, 3.6, false) + pod(8, 27, -6, 25, 3.4, false);
+  else g += pod(6, 15, 10, 26, 3.2, true) + pod(9, 27, -8, 24, 3, true);
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+/* Beans and root crops: the varieties inside each sowing date show as picture
+   tiles, the same way as tomatoes, greens, peppers and eggplants. */
+const MORE_TILE_CROPS = {
+  bushbeans:"bean", longbeans:"bean", wingedbeans:"bean", puertoricanblackbeans:"bean",
+  beets:"root", carrots:"root", radishes:"root", turnips:"root",
+  broccoli:"broc", cauliflower:"broc", fennel:"fennel", snappeas:"pea", peas:"pea", snowpeas:"pea"
+};
+function moreChipTiles(){
+  Object.keys(MORE_TILE_CROPS).forEach(slug => {
+    document.querySelectorAll(`#sow-chips-${slug} .sow-card:not(.editing) .sow-card-varieties`).forEach(box => {
+      box.classList.add("tv-chips");
+      box.querySelectorAll(".variety-chip:not([data-tv])").forEach(ch => {
+        ch.dataset.tv = "1";
+        let name = "";
+        [...ch.childNodes].forEach(n => { if(n.nodeType === 3 && n.textContent.trim()){ name += n.textContent; n.remove(); } });
+        name = name.trim();
+        const badge = ch.querySelector(".variety-meta-badge");
+        const swatches = badge ? [...badge.querySelectorAll(".variety-color-swatch")] : [];
+        const bits = badge ? [...badge.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").replace(/[()]/g, "").split(",").map(x => x.trim()).filter(Boolean) : [];
+        const dtm = (bits.find(x => /^\d+(\s*[–-]\s*\d+)?\s*d$/i.test(x)) || "").replace(/\s*d$/i, "");
+        const flags = bits.filter(x => /^(F1|OP|H)$/.test(x));
+        const clean = name.replace(/[❤️]/g, "").replace(/\(.*?\)/g, " ").trim();
+        const pickMap = MORE_TILE_CROPS[slug] === "root" ? ROOT_PICK_HEX : (typeof PE_PICK_HEX !== "undefined" ? PE_PICK_HEX : {});
+        const picked = swatches.map(sw => pickMap[String(sw.title || "").toLowerCase()]).filter(Boolean);
+        const pic = document.createElement("span"); pic.className = "tv-pic";
+        const kind = MORE_TILE_CROPS[slug];
+        pic.innerHTML = kind === "root" ? rootSVG(name, slug, picked) : kind === "broc" ? brocSVG(slug === "cauliflower" ? "cauliflower " + name : name, picked)
+          : kind === "fennel" ? fennelSVG(name, picked) : kind === "pea" ? peaSVG(name, picked) : beanSVG(clean || name, slug, picked);
+        const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
+        const tags = document.createElement("span"); tags.className = "tv-meta";
+        tags.innerHTML = `${dtm ? `<i class="tv-dtm">${fertEsc(dtm)} days</i>` : ""}${flags.map(f => `<i class="tv-f1">${f}</i>`).join("")}`;
+        if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
+        swatches.forEach(sw => tags.appendChild(sw));
+        const link = ch.querySelector(".variety-search-link");
+        ch.prepend(pic, nm, tags);
+        if(link){ link.classList.add("tv-google"); link.textContent = "🔍 Google"; ch.appendChild(link); }
+      });
+    });
+  });
+}
+(function(){
+  let q = false;
+  new MutationObserver(() => { if(q) return; q = true; requestAnimationFrame(() => { q = false; moreChipTiles(); }); })
+    .observe(document.body, { childList:true, subtree:true });
+})();
+
+/* Tomatoes: the varieties inside each sowing date ("34 varieties ▾") show as
+   picture tiles — the drawn tomato in its real color & shape, name, plant type,
+   days to maturity, F1, and a 🔍 Google seed search. The chip itself stays the
+   same element, so tapping it works exactly as before. Type/days you entered
+   come first; the app's variety info fills any gaps. */
+function tomatoChipMeta(name, metaTxt){
+  const TYPE = { IN:"Indeterminate", D:"Determinate", SD:"Semi-determinate" };
+  const m = String(metaTxt || "").replace(/[()]/g, "").split(",").map(x => x.trim()).filter(Boolean);
+  let type = "", dtm = "", f1 = false;
+  m.forEach(x => { if(TYPE[x]) type = TYPE[x]; else if(/^\d+(\s*[–-]\s*\d+)?\s*d$/i.test(x)) dtm = x.replace(/\s*d$/i, ""); else if(/^F1$/i.test(x)) f1 = true; });
+  const clean = String(name).replace(/[❤️]/g, "").replace(/\(.*?\)/g, "").trim();
+  const lk = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, "");
+  let c = null;
+  try{ const C = COMMON_TOMATO_VARIETIES; c = C[clean.toLowerCase()] || Object.values(C).find(v => lk(v.name) === lk(clean)) || null; }catch(e){}
+  let pr = null; try{ pr = cropProfileFor("tomatoes", clean); }catch(e){}
+  if(!type) type = (c && c.type) || (pr && (/semi/i.test(pr.plant) ? "Semi-determinate" : /indeterminate/i.test(pr.plant) ? "Indeterminate" : /determinate/i.test(pr.plant) ? "Determinate" : "")) || (/everglades/i.test(clean) ? "Indeterminate" : "");
+  if(!dtm){ dtm = (c && c.dtm) || ""; if(!dtm && pr && pr.days){ const d = String(pr.days).match(/(\d+)(?:\s*[–-]\s*(\d+))?/); if(d) dtm = d[2] ? `${d[1]}–${d[2]}` : d[1]; } }
+  if(!f1 && c && c.f1) f1 = true;
+  return { clean, type, dtm, f1 };
+}
+function tomatoChipTiles(){
+  document.querySelectorAll("#sow-chips-tomatoes .sow-card:not(.editing) .sow-card-varieties").forEach(box => {
+    box.classList.add("tv-chips");
+    box.querySelectorAll(".variety-chip:not([data-tv])").forEach(ch => {
+      ch.dataset.tv = "1";
+      // name = the chip's own text before the details
+      let name = "";
+      [...ch.childNodes].forEach(n => { if(n.nodeType === 3 && n.textContent.trim()){ name += n.textContent; n.remove(); } });
+      name = name.trim();
+      const badge = ch.querySelector(".variety-meta-badge");
+      const swatches = badge ? [...badge.querySelectorAll(".variety-color-swatch")] : [];
+      const metaTxt = badge ? [...badge.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("") : "";
+      const meta = tomatoChipMeta(name, metaTxt);
+      const TY = { "Indeterminate":["in","Indeterminate"], "Determinate":["d","Determinate"], "Semi-determinate":["sd","Semi-det."] };
+      const ty = TY[meta.type];
+      const picked = swatches.map(sw => TOMATO_PIC_HEX[String(sw.title || "").toLowerCase()]).filter(Boolean);
+      const pic = document.createElement("span"); pic.className = "tv-pic"; pic.innerHTML = tomatoPicSVG(meta.clean, false, picked);
+      const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
+      const tags = document.createElement("span"); tags.className = "tv-meta";
+      tags.innerHTML = `${ty ? `<i class="tv-ty-${ty[0]}">${ty[1]}</i>` : ""}${meta.dtm ? `<i class="tv-dtm">${fertEsc(meta.dtm)} days</i>` : ""}${meta.f1 ? `<i class="tv-f1">F1</i>` : ""}`;
+      if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
+      swatches.forEach(sw => tags.appendChild(sw));
+      const link = ch.querySelector(".variety-search-link");
+      ch.prepend(pic, nm, tags);
+      if(link){ link.classList.add("tv-google"); link.textContent = "🔍 Google"; ch.appendChild(link); }
+    });
+  });
+}
+(function(){
+  let q = false;
+  new MutationObserver(() => { if(q) return; q = true; requestAnimationFrame(() => { q = false; tomatoChipTiles(); }); })
+    .observe(document.body, { childList:true, subtree:true });
+})();
+/* Add a New Garden → "What's around it?": trees, palms, a house, a fence or a
+   hedge that could shade the new beds — what it is, which way (compass), how
+   tall, how far (and how long, for a house/fence/hedge). A live sun estimate
+   uses the new garden's own size and direction. On "Create garden" the list
+   becomes that garden's Sun Exposure trees (editable there, 48-hour lock). */
+(function(){
+  const $ = id => document.getElementById(id);
+  const box = $("waBox"); if(!box) return;
+  if(typeof READ_ONLY !== "undefined" && READ_ONLY){ box.hidden = true; return; }
+  const KIND = {
+    tree:  { ic:"🌳", name:"Tree",         width: h => Math.max(15, Math.round(h * 0.8)), row:false },
+    palm:  { ic:"🌴", name:"Palm",         width: () => 14, row:false },
+    house: { ic:"🏠", name:"House",        width: () => 30, row:true, rowDef:50 },
+    fence: { ic:"🧱", name:"Fence / wall", width: () => 1.5, row:true, rowDef:40 },
+    hedge: { ic:"🌿", name:"Hedge",        width: () => 5, row:true, rowDef:30 }
+  };
+  const DIRNAME = { N:"North", NE:"Northeast", E:"East", SE:"Southeast", S:"South", SW:"Southwest", W:"West", NW:"Northwest" };
+  let items = [], kind = "tree", dir = "", editing = null;
+  // the compass: a copy of the Direction compass's buttons
+  const src = $("bgNgDir"), comp = src.cloneNode(true);
+  comp.id = "waDir"; comp.classList.add("wa-compass"); comp.querySelector(".nb-bed")?.remove();
+  $("waDirSlot").appendChild(comp);
+  const showDir = () => { comp.querySelectorAll(".nb-dir").forEach(b => { b.classList.toggle("on", b.dataset.dir === dir); b.classList.remove("on2"); }); $("waDirTxt").textContent = dir ? `${DIRNAME[dir]} of the beds` : "Tap a direction"; };
+  comp.querySelectorAll(".nb-dir").forEach(b => b.addEventListener("click", e => { e.preventDefault(); dir = dir === b.dataset.dir ? "" : b.dataset.dir; showDir(); }));
+  const showKind = () => { $("waKinds").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === kind)); $("waLenWrap").hidden = !KIND[kind].row; };
+  $("waKinds").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { kind = b.dataset.k; showKind(); }));
+  const clearForm = () => { editing = null; dir = ""; kind = "tree"; $("waH").value = ""; $("waD").value = ""; $("waL").value = ""; $("waHint").textContent = "";
+    $("waAdd").textContent = "+ Add"; $("waCancelEdit").hidden = true; $("waAddLbl").textContent = items.length ? "Add another" : "Add something"; showDir(); showKind(); };
+  const drawList = () => {
+    $("waList").innerHTML = items.map(t => `<div class="wa-row${editing === t.id ? " editing" : ""}"><span class="ic">${KIND[t.kind].ic}</span><span class="tx"><b>${fertEsc(t.name)}</b><small>${DIRNAME[t.dir] || t.dir} · ~${t.height} ft tall · ~${t.dist} ft away${t.row ? ` · ${t.row} ft long` : ""}</small></span><button type="button" class="wa-ed" data-ed="${t.id}">✏️ Edit</button><button type="button" class="wa-x" data-x="${t.id}" aria-label="Remove">✕</button></div>`).join("");
+    $("waList").querySelectorAll("[data-ed]").forEach(b => b.addEventListener("click", () => {
+      const t = items.find(x => x.id === b.dataset.ed); if(!t) return;
+      editing = t.id; kind = t.kind; dir = t.dir; $("waH").value = t.height; $("waD").value = t.dist; $("waL").value = t.row || "";
+      $("waAdd").textContent = "Save changes"; $("waCancelEdit").hidden = false; $("waAddLbl").textContent = `Editing: ${t.name}`; showDir(); showKind(); drawList();
+      box.querySelector(".wa-add").scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }));
+    $("waList").querySelectorAll("[data-x]").forEach(b => b.addEventListener("click", () => { items = items.filter(x => x.id !== b.dataset.x); if(editing === b.dataset.x) clearForm(); drawList(); refresh(); }));
+  };
+  $("waAdd").addEventListener("click", () => {
+    const h = Number($("waH").value), d = Number($("waD").value), L = Number($("waL").value);
+    const miss = [!dir && "the direction", !(h > 0) && "the height", !($("waD").value !== "" && d >= 0) && "the distance"].filter(Boolean);
+    if(miss.length){ $("waHint").textContent = `Add ${miss.join(" and ")} first.`; return; }
+    const K = KIND[kind];
+    const t = { id: editing || "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind, name: K.name, dir, height: h, dist: d, width: K.width(h) };
+    if(K.row) t.row = L > 0 ? L : K.rowDef;
+    if(editing){ const i = items.findIndex(x => x.id === editing); if(i >= 0) items[i] = t; } else items.push(t);
+    clearForm(); drawList(); refresh();
+  });
+  $("waCancelEdit").addEventListener("click", () => { clearForm(); drawList(); });
+  function refresh(){
+    const el = $("waSun"); if(!el) return;
+    const dims = window.bgNgDims ? window.bgNgDims() : { b:4, w:4, l:12 };
+    const G = sunGeom({ n: dims.b, w: dims.w, l: dims.l, gap: 3, dir: window.bgNgDirNow || "N" });
+    const cans = sunCanopies(G, items);
+    const now = new Date(), D = new Date(now.getFullYear(), now.getMonth(), now.getDate()), J = new Date(now.getFullYear(), 5, 21);
+    const avg = day => G.beds.reduce((t, b) => t + sunHoursFor(b, day, cans), 0) / G.beds.length;
+    let clear = null;
+    G.beds.forEach(b => { for(let h = 6.5; h < 12.5; h += .25){ const f = sunLit(b, D, h, cans); if(f >= 0 && f < .7) clear = Math.max(clear || 0, h + .25); } });
+    const today = Math.round(avg(D) * 2) / 2, june = Math.round(avg(J));
+    el.innerHTML = `☀️ <b>Sun estimate for this garden</b><br>Today: about <b>${today} h of sun</b>${items.length ? (clear ? `, shaded until about ${sunFmtH(clear)}` : ", no morning shade") : " — full sun, nothing added yet"}.<br>June: about <b>${june} h</b>.${window.bgNgDirNow ? "" : " <i>Pick the beds' Direction above for a better estimate.</i>"} You'll see the full Sun Exposure page for it once it's created.`;
+  }
+  window.waRefresh = refresh;
+  window.waReset = () => { items = []; clearForm(); drawList(); setTimeout(refresh, 0); };
+  window.waSaveFor = async id => {
+    const now = Date.now();
+    const list = items.map((t, i) => ({ ...t, id: "t" + (now + i).toString(36), at: now }));
+    try{ await window.storage.set(`sunShadeTrees@${id}`, JSON.stringify(list), false); }catch(e){}
+    items = []; clearForm(); drawList();
+  };
+  clearForm(); drawList(); refresh();
 })();
 // Sun Exposure pop-up: ✕ or tapping outside the sheet closes it.
 function sunClosePop(){ const box = document.getElementById("bgSunBox"); if(!box) return; box.classList.remove("open"); const h = document.getElementById("bgSunHead"); if(h) h.setAttribute("aria-expanded", "false"); }
@@ -20345,7 +21405,8 @@ document.getElementById("bgSunHead")?.addEventListener("click", async () => {
   if(on && box.parentNode !== document.body) document.body.appendChild(box); // pop-up above everything
   box.classList.toggle("open", on);
   document.getElementById("bgSunHead").setAttribute("aria-expanded", on ? "true" : "false");
-  if(on){ if(!SUN_TREES) await sunLoad(); sunDate = null; sunTime = null; sunRender(); }
+  if(on){ if(!sunFresh()) await sunLoad(); sunDate = null; sunTime = null; sunEditing = null; sunRender();
+    const tt = document.querySelector("#bgSunBox .sun-top b"); if(tt) tt.textContent = `☀️ Sun Exposure${BG_GARDEN ? " · " + bgGardenName() : ""}`; }
 });
 </script>
 <script>
