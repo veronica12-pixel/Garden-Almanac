@@ -1188,9 +1188,9 @@
   .tv-tile svg{ width:52px; height:52px; display:block; }
   .tv-score{ position:absolute; top:4px; right:4px; }
   .tv-score .variety-score{ font-size:9.5px; padding:1px 4px; }
-  .tv-chips .variety-chip > .tv-star{ position:absolute; top:1px; right:1px; width:33px; height:33px; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25)); }
+  .tv-chips .variety-chip > .tv-star{ position:absolute; top:-9px; right:-7px; width:38px; height:38px; z-index:2; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.22)); }
   .tv-star svg{ width:100%; height:100%; display:block; }
-  .tv-star b{ position:absolute; left:0; right:0; top:52%; transform:translateY(-50%); text-align:center; font:800 10px 'Inter',sans-serif; color:#fff; letter-spacing:-.4px; }
+  .tv-star b{ position:absolute; left:0; right:0; top:55%; transform:translateY(-50%); text-align:center; font:800 13px 'Inter',sans-serif; color:#fff; letter-spacing:-.6px; text-shadow:0 1px 1px rgba(0,0,0,.35); }
   .tv-chips .variety-chip > .tv-score{ position:absolute; top:4px; right:4px; }
   .tv-chips .variety-chip > .tv-score .variety-score{ font:700 10.5px 'Inter',sans-serif; padding:2px 6px; border-radius:999px; color:#fff; margin:0; }
   .tv-name{ font-size:12px; font-weight:700; color:#3A2C28; line-height:1.15; min-height:28px; display:flex; align-items:center; justify-content:center; overflow-wrap:anywhere; }
@@ -20707,7 +20707,7 @@ function leafChipTiles(){
       const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
       const tags = document.createElement("span"); tags.className = "tv-meta";
       tags.innerHTML = `${dtm ? `<i class="tv-dtm">${fertEsc(dtm)} days</i>` : ""}${size ? `<i class="tv-f1">${fertEsc(size.replace(" x ", " × "))}</i>` : ""}${flags.map(f => `<i class="tv-f1">${f}</i>`).join("")}`;
-      if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
+      if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="${bg}" stroke-width="1.6" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
       swatches.forEach(sw => tags.appendChild(sw));
       const link = ch.querySelector(".variety-search-link");
       ch.prepend(pic, nm, tags);
@@ -20868,7 +20868,7 @@ function peChipTiles(){
         const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
         const tags = document.createElement("span"); tags.className = "tv-meta";
         tags.innerHTML = `${dtm ? `<i class="tv-dtm">${fertEsc(dtm)} days</i>` : ""}${flags.map(f => `<i class="tv-f1">${f}</i>`).join("")}`;
-        if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
+        if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="${bg}" stroke-width="1.6" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
         swatches.forEach(sw => tags.appendChild(sw));
         const link = ch.querySelector(".variety-search-link");
         ch.prepend(pic, nm, tags);
@@ -21233,7 +21233,7 @@ function moreChipTiles(){
         const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
         const tags = document.createElement("span"); tags.className = "tv-meta";
         tags.innerHTML = `${dtm ? `<i class="tv-dtm">${fertEsc(dtm)} days</i>` : ""}${flags.map(f => `<i class="tv-f1">${f}</i>`).join("")}`;
-        if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
+        if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="${bg}" stroke-width="1.6" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
         swatches.forEach(sw => tags.appendChild(sw));
         const link = ch.querySelector(".variety-search-link");
         ch.prepend(pic, nm, tags);
@@ -21288,7 +21288,7 @@ function tomatoChipTiles(){
       const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
       const tags = document.createElement("span"); tags.className = "tv-meta";
       tags.innerHTML = `${ty ? `<i class="tv-ty-${ty[0]}">${ty[1]}</i>` : ""}${meta.dtm ? `<i class="tv-dtm">${fertEsc(meta.dtm)} days</i>` : ""}${meta.f1 ? `<i class="tv-f1">F1</i>` : ""}`;
-      if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
+      if(badge){ badge.hidden = true; const sc = badge.querySelector(".variety-score"); if(sc){ const num = (sc.textContent.match(/\d+/) || [""])[0], bg = sc.style.background || "#4E8F35"; const w = document.createElement("span"); w.className = "tv-star"; w.title = sc.title; w.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="${bg}" stroke="${bg}" stroke-width="1.6" stroke-linejoin="round"/></svg><b>${num}</b>`; ch.appendChild(w); } }
       swatches.forEach(sw => tags.appendChild(sw));
       const link = ch.querySelector(".variety-search-link");
       ch.prepend(pic, nm, tags);
