@@ -1261,6 +1261,8 @@
   #tab-today > h2.section-title .away-plane{ right:64px !important; }
   #tab-today > h2.section-title + .sub{ padding-right:0 !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:clamp(12px, 3.75vw, 15px); }
   .ur-pin{ font-size:13px; margin-left:3px; }
+  .ur-row .ur-pin{ cursor:pointer; border-radius:6px; }
+  .ur-row .ur-pin:active{ background:rgba(138,62,99,.12); }
   .ur-back{ position:fixed; inset:0; background:rgba(40,30,50,.45); display:flex; align-items:flex-end; justify-content:center; z-index:9000; }
   .ur-sheet{ width:100%; max-width:560px; max-height:92vh; overflow-y:auto; box-sizing:border-box; background:#fff; border-radius:20px 20px 0 0; padding:16px 14px 22px; font-family:Inter,sans-serif; box-shadow:0 -8px 30px rgba(0,0,0,.2); }
   .ur-sheet h3{ margin:0 0 6px; font:700 17px Inter,sans-serif; color:#3A2C28; }
@@ -4494,6 +4496,14 @@
     border-radius:999px !important; font:700 15px/1 Inter,sans-serif !important; }
   #tab-today > h2.section-title .ur-add:active, #tab-today > h2.section-title .cold-snow:active{ transform:translateY(-50%) scale(.94) !important; }
   #tab-today > h2.section-title .away-plane{ right:84px !important; }
+
+  /* Watercolor drawings in places that used emoji */
+  .bg-svg.bg-wc{ display:inline-block; }
+  .bg-cell .bg-svg.bg-wc{ width:1.35em; height:1.35em; }
+  .bg-big .bg-svg.bg-wc{ width:1.15em; height:1.15em; }
+  .gtemp-row-icon.wc-on{ display:flex; align-items:center; justify-content:center; height:22px; }
+  .gtemp-row-icon .wc-ic{ width:24px !important; height:24px !important; }
+  .tomorrow-icon.wc-on{ display:inline-flex; flex:none; width:40px; height:40px; border-radius:10px; background:#FBF7EC; padding:2px; box-sizing:border-box; overflow:hidden; }
 </style>
 </head>
 <body>
@@ -6291,7 +6301,7 @@ const SECTION_EMOJI_FALLBACK = { vegetables:"🥕", herbs:"🌿", flowers:"🌸"
 const CROP_SVG_ICON = { turnips: '<svg class="bg-svg crop-svg" viewBox="0 0 20 20"><path d="M9 7.6 6.4 2M10 7.4V1.2M11 7.6l2.8-5.4" stroke="#4E9A3A" stroke-width="1.1" stroke-linecap="round"/><path d="M6.4 2C3.4 2.2 2.6 5 4.4 6.6 6.2 6.4 7.2 4.4 6.4 2Z" fill="#5FAE45"/><path d="M10 1.2C8 2.6 8.2 5.6 10 6.6 11.8 5.6 12 2.6 10 1.2Z" fill="#4E9A3A"/><path d="M13.8 2.2C16.8 2.4 17.4 5.2 15.6 6.8 13.8 6.4 12.8 4.4 13.8 2.2Z" fill="#5FAE45"/><path d="M10 7.2C5.4 7.2 3.4 10.2 4.2 13 5 15.6 7.6 16.6 10 17.6 12.4 16.6 15 15.6 15.8 13 16.6 10.2 14.6 7.2 10 7.2Z" fill="#F4F0E6" stroke="#CFC6B2" stroke-width=".5"/><path d="M4.4 11.4C4.6 8.6 6.8 7.2 10 7.2 13.2 7.2 15.4 8.6 15.6 11.4 13.6 10.2 11.8 9.8 10 9.8 8.2 9.8 6.4 10.2 4.4 11.4Z" fill="#8E3FA6"/><path d="M10 17.6V19.6" stroke="#B9AF98" stroke-width=".8" stroke-linecap="round"/><path d="M7 13.4C7.4 14.6 8.4 15.4 9.4 15.8" stroke="#FFFFFF" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>', beets: '<svg class="bg-svg crop-svg" viewBox="0 0 20 20"><path d="M9.2 9.2 6.6 2.4M10 9V1.6M10.8 9.2l2.8-6.4" stroke="#B0294F" stroke-width="1.1" stroke-linecap="round"/><path d="M6.6 2.4C3.6 2.6 2.6 5.6 4.4 7.2 6.2 7 7.4 4.8 6.6 2.4Z" fill="#4E9A3A"/><path d="M10 1.6C8 3 8.2 6.4 10 7.4 11.8 6.4 12 3 10 1.6Z" fill="#5FAE45"/><path d="M13.6 2.8C16.6 3 17.4 6 15.6 7.6 13.8 7.2 12.6 5 13.6 2.8Z" fill="#4E9A3A"/><path d="M10 8.6C6 8.6 4.4 11.4 5.2 14 6 16.4 8.4 17.2 10 19.4 11.6 17.2 14 16.4 14.8 14 15.6 11.4 14 8.6 10 8.6Z" fill="#8E1F4A"/><path d="M7.2 11.4C7.6 10.4 8.6 9.8 9.6 9.8" stroke="#C04A78" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M10 19.4V20" stroke="#8E1F4A" stroke-width=".8" stroke-linecap="round"/></svg>' };
 function cropIcon(p, sectionKey){
   const emoji = CROP_SVG_ICON[p.slug] || CROP_EMOJI[p.slug] || SECTION_EMOJI_FALLBACK[sectionKey] || "🌱";
-  return `<span class="plant-icon" style="background:${p.color}">${emoji}</span>`;
+  return `<span class="plant-icon" data-wcs="${p.slug || ""}" style="background:${p.color}">${emoji}</span>`;
 }
 
 /* each plant: dates = array of "waves"; each wave = array of {a: action label, m, d} */
@@ -13051,6 +13061,19 @@ async function taskLoggedHit(slug, t, cache){
 // Coming Up: logged today → 🌱 Done; logged before today → off the list.
 const LEDGER_DONE = new Map();   // "slug|action|m-d" -> logged Date
 const ledgerKey = x => `${x.slug}|${x.action}|${x.m}-${x.d}`;
+// 📌 reminders tied to a crop count as done the same way: a sow (or, for a
+// "Transplant…" reminder, a transplant) logged in that crop's card within
+// 2 days of the reminder's date.
+const UR_DONE = new Map();   // reminder id -> logged Date
+async function urDoneHit(r, cache){
+  if(!r || !r.slug || !/(sow|seed|start|plant)/i.test(r.text || "")) return null;
+  const kind = /transplant/i.test(r.text) ? "transplant" : "sow";
+  const ck = r.slug + ":" + kind;
+  if(!cache[ck]) cache[ck] = (await getActualDates(r.slug, kind)).map(entryDate).filter(Boolean);
+  const q = String(r.date).split("-").map(Number), at = new Date(q[0], q[1] - 1, q[2]).getTime();
+  return cache[ck].map(iso => { const a = String(iso).split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); })
+    .find(d => Math.abs(d.getTime() - at) <= 2 * 86400000) || null;
+}
 let ledgerDoneSig = "";
 async function refreshLedgerDone(candidates){
   const cache = {};
@@ -13058,7 +13081,11 @@ async function refreshLedgerDone(candidates){
     const hit = await taskLoggedHit(x.slug, { a:x.action, m:x.m, d:x.d, m2:x.m2, d2:x.d2 }, cache);
     if(hit) LEDGER_DONE.set(ledgerKey(x), hit); else LEDGER_DONE.delete(ledgerKey(x));
   }
-  const sig = [...LEDGER_DONE.entries()].map(([k, d]) => k + "@" + d.getTime()).sort().join(";");
+  let reminders = [];
+  try{ reminders = USER_REMINDERS || []; }catch(e){}
+  UR_DONE.clear();
+  for(const r of reminders){ const hit = await urDoneHit(r, cache); if(hit) UR_DONE.set(r.id, hit); }
+  const sig = [...LEDGER_DONE.entries(), ...[...UR_DONE.entries()].map(([k, d]) => ["ur:" + k, d])].map(([k, d]) => k + "@" + d.getTime()).sort().join(";");
   if(sig !== ledgerDoneSig){ ledgerDoneSig = sig; renderLedger(true); }
 }
 function renderLedger(fromRefresh){
@@ -13119,7 +13146,13 @@ function renderLedger(fromRefresh){
       </div>`;
   }).join("");
   ledger.querySelectorAll(".ledger-row").forEach(row => {
-    if(row.dataset.rem){ row.addEventListener("click", () => urOpen(row.dataset.rem)); return; }
+    if(row.dataset.rem){
+      row.addEventListener("click", e => {
+        if(!row.dataset.slug || (e.target.closest && e.target.closest(".ur-pin"))){ urOpen(row.dataset.rem); return; }
+        goToCropDirect(row.dataset.section, row.dataset.slug);
+      });
+      return;
+    }
     row.addEventListener("click", () => goToCropDirect(row.dataset.section, row.dataset.slug));
   });
 }
@@ -15895,7 +15928,7 @@ async function renderGerminationTempChart(){
       const dtmText = g.dtm ? `${g.dtm[0]}–${g.dtm[1]}d` : "—";
       html += `
         <div class="gtemp-row">
-          <div class="gtemp-row-icon">${emoji}</div>
+          <div class="gtemp-row-icon" data-wcs="${p.slug}" data-wcn="${escAttr(p.name)}">${emoji}</div>
           <div class="gtemp-row-label">${label}</div>
           <div class="gtemp-row-val" data-label="Temp">${g.optMin}–${g.optMax}°F</div>
           <div class="gtemp-row-days" data-label="Sprouts">${daysText}</div>
@@ -17375,8 +17408,15 @@ const BG_SVG = {
   butterflypeawhite: '<svg class="bg-svg" viewBox="0 0 20 20"><path d="M10 18.8V13" stroke="#4E9A3A" stroke-width="1.1" stroke-linecap="round"/><path d="M10 16.4C7.6 16.6 5.6 15.6 5.2 14 7.4 13.6 9.2 14.6 10 16.4Z" fill="#5FAE45"/><path d="M10 16.4C12.4 16.6 14.4 15.6 14.8 14 12.6 13.6 10.8 14.6 10 16.4Z" fill="#4E9A3A"/><path d="M10 13.6C5.2 13.6 2 10.4 2.4 6.4 2.8 2.8 6 1.2 10 2.6 14 1.2 17.2 2.8 17.6 6.4 18 10.4 14.8 13.6 10 13.6Z" fill="#FBFBF7" stroke="#C9C6D8" stroke-width=".7"/><path d="M10 4.4C8.4 6.4 8.2 9.4 10 12.4 11.8 9.4 11.6 6.4 10 4.4Z" fill="#F6EFC9"/><path d="M10 7.6C9.4 8.8 9.4 10.2 10 11.6 10.6 10.2 10.6 8.8 10 7.6Z" fill="#F2D24B"/><path d="M10 12.4V13.6" stroke="#7F6BB0" stroke-width=".6"/></svg>',
   asparagus: '<svg class="bg-svg" viewBox="0 0 20 20"><g><path d="M5.4 19V8.4Q6.5 3.6 7.6 8.4V19Z" fill="#6DAE45"/><path d="M8.9 19V5.6Q10 1 11.1 5.6V19Z" fill="#5DA23A"/><path d="M12.4 19V7.4Q13.5 2.8 14.6 7.4V19Z" fill="#6DAE45"/></g><g fill="#8A62B3"><path d="M5.4 8.4Q6.5 3.6 7.6 8.4L6.5 7.4Z"/><path d="M8.9 5.6Q10 1 11.1 5.6L10 4.6Z"/><path d="M12.4 7.4Q13.5 2.8 14.6 7.4L13.5 6.4Z"/></g><path d="M5.9 11.5l.6-.6.6.6M9.4 9.4l.6-.6.6.6M12.9 11l.6-.6.6.6M9.4 13.2l.6-.6.6.6" stroke="#3F7E28" stroke-width=".55" fill="none"/><rect x="4.6" y="15.6" width="10.8" height="1.7" rx=".8" fill="#C9A57E"/></svg>'
 };
-function bgIc(e){ return e && String(e).startsWith("svg:") ? (BG_SVG[String(e).slice(4)] || "🌿") : (e || ""); }
-function bgTx(e){ return e && String(e).startsWith("svg:") ? "" : (e ? e + " " : ""); }
+function bgIc(e, rich){
+  if(e && String(e).startsWith("wc:")){
+    const a = window.wcArtByKey && window.wcArtByKey(String(e).slice(3), !rich, "bg-svg bg-wc");
+    return a ? (rich ? a.replace('class="wc-ic"', 'class="bg-svg bg-wc"') : a) : "🌱";
+  }
+  return e && String(e).startsWith("svg:") ? (BG_SVG[String(e).slice(4)] || "🌿") : (e || "");
+}
+function bgTx(e){ return e && /^(svg|wc):/.test(String(e)) ? "" : (e ? e + " " : ""); }
+function bgWcEmoji(s, n, fallback){ const k = window.wcKey && window.wcKey(s, n); return k ? `wc:${k}` : fallback; }
 let BG_BEDS = 4, BG_ROWS = 5, BG_COLS = 44;
 /* Several gardens: each has its own beds, size, bed names, plantings and
    saved log. The first garden keeps the original storage keys; every added
@@ -17514,8 +17554,8 @@ function bgDeleteCustom(c, after){
 }
 function bgCrops(){
   const out = [], data = DATA_now();
-  SECTION_KEYS.forEach(sk => (data[sk] || []).forEach(p => out.push({ s: p.slug, n: p.name, color: p.color, emoji: BG_SVG[p.slug] ? `svg:${p.slug}` : (CROP_EMOJI[p.slug] || SECTION_EMOJI_FALLBACK[sk] || "🌱") })));
-  BG_EXTRA_CROPS.forEach(c => { if(!out.some(x => x.s === c.s)) out.push({ ...c }); });
+  SECTION_KEYS.forEach(sk => (data[sk] || []).forEach(p => out.push({ s: p.slug, n: p.name, color: p.color, emoji: bgWcEmoji(p.slug, p.name, BG_SVG[p.slug] ? `svg:${p.slug}` : (CROP_EMOJI[p.slug] || SECTION_EMOJI_FALLBACK[sk] || "🌱")) })));
+  BG_EXTRA_CROPS.forEach(c => { if(!out.some(x => x.s === c.s)) out.push({ ...c, emoji: bgWcEmoji(c.s, c.n, c.emoji) }); });
   bgCustom.forEach(c => out.push({ s: c.s, n: c.n, color: c.color, emoji: c.emoji, custom: true }));
   return out;
 }
@@ -17791,7 +17831,7 @@ function bgRenderBigIn(container, allData){
         big.style.height = `calc(var(--bgc) * ${best.h})`;
       }
       big.style.fontSize = `calc(var(--bgc) * ${(best.side * 0.8).toFixed(2)})`;
-      big.innerHTML = bgIc(info.emoji);
+      big.innerHTML = bgIc(info.emoji, true);
       big.title = info.n;
       bedEl.appendChild(big);
     }
@@ -17843,10 +17883,18 @@ const bgSavesKey = () => bgK(`bedgridSaves:${activeSeason}`);
 function bgFmtSaveDate(at){
   return new Date(at).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
 }
+// The date a saved garden shows: the day it was saved, unless it was
+// corrected with ✏️ (stored as sv.day "YYYY-MM-DD"). The 48-hour lock still
+// counts from when it was saved (sv.at).
+function bgSaveTime(sv){
+  if(sv && sv.day){ const q = String(sv.day).split("-").map(Number); if(q.length === 3 && q.every(Number.isFinite)) return new Date(q[0], q[1] - 1, q[2], 12).getTime(); }
+  return sv.at;
+}
+function bgSaveISO(sv){ const d = new Date(bgSaveTime(sv)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
 // Same-day saves get a number so they can be told apart: "Oct 17, 2026 (2)".
 function bgSaveLabel(sv){
-  const day = bgFmtSaveDate(sv.at);
-  const same = bgSaves.filter(x => bgFmtSaveDate(x.at) === day).sort((a, b) => a.at - b.at);
+  const day = bgFmtSaveDate(bgSaveTime(sv));
+  const same = bgSaves.filter(x => bgFmtSaveDate(bgSaveTime(x)) === day).sort((a, b) => a.at - b.at);
   return same.length > 1 ? `${day} (${same.indexOf(sv) + 1})` : day;
 }
 // Same picture as the beds window, built from any snapshot (read-only).
@@ -17881,13 +17929,46 @@ function bgRenderSaves(){
   if(!el) return;
   const cnt = document.getElementById("bgLogCount"); if(cnt) cnt.textContent = bgSaves.length ? `(${bgSaves.length})` : "";
   if(!bgSaves.length){ el.innerHTML = `<div class="bg-saves-empty">No gardens saved yet. Tap 💾 to save today's layout.</div>`; return; }
-  el.innerHTML = bgSaves.slice().sort((a, b) => b.at - a.at).map(sv => {
-    const locked = !READ_ONLY && isEntryLocked(sv.at);
+  el.innerHTML = bgSaves.slice().sort((a, b) => (bgSaveTime(b) - bgSaveTime(a)) || (b.at - a.at)).map(sv => {
+    const canEdit = !READ_ONLY && GLOBAL_UNLOCK;
     return `<div class="bg-save" data-id="${sv.id}">
       <button type="button" class="bg-save-open" data-act="view">📅 ${bgSaveLabel(sv)}</button>
-      ${READ_ONLY ? "" : `<button type="button" class="bg-save-del" data-act="${locked ? "locked" : "del"}" aria-label="${locked ? "Locked" : "Delete"}" title="${locked ? "Locked after 48 hours — unlock in Save a copy" : "Delete"}">${locked ? "🔒" : "🗑️"}</button>`}
+      ${canEdit ? `<button type="button" class="bg-save-del bg-save-edit" data-act="date" aria-label="Change date" title="Change date">✏️</button>` : ""}
+      ${canEdit ? `<button type="button" class="bg-save-del" data-act="del" aria-label="Delete" title="Delete">🗑️</button>` : ""}
     </div>`;
   }).join("");
+}
+// ✏️ Change the date of a saved garden (for a garden saved on the wrong day).
+function bgEditSaveDate(sv){
+  if(READ_ONLY || !GLOBAL_UNLOCK) return;
+  const old = document.getElementById("bgDateBack"); if(old) old.remove();
+  const back = document.createElement("div");
+  back.className = "ur-back"; back.id = "bgDateBack";
+  const cur = bgSaveISO(sv);
+  back.innerHTML = `<div class="ur-sheet" role="dialog" aria-label="Change date">
+    <h3>📅 Change date</h3>
+    <div class="ur-l">This garden is saved as ${fertEsc(bgSaveLabel(sv))}. Pick the right day:</div>
+    <input type="date" class="ur-in" id="bgDateIn" value="${cur}">
+    <div class="ur-btns">
+      <button type="button" class="ur-cancel" id="bgDateCancel">Cancel</button>
+      <button type="button" class="ur-save" id="bgDateSave">Save</button>
+    </div>
+  </div>`;
+  document.body.appendChild(back);
+  const close = () => back.remove();
+  back.addEventListener("click", e => { if(e.target === back) close(); });
+  back.querySelector("#bgDateCancel").addEventListener("click", close);
+  back.querySelector("#bgDateSave").addEventListener("click", async () => {
+    const v = back.querySelector("#bgDateIn").value;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ back.querySelector("#bgDateIn").focus(); return; }
+    const prev = sv.day;
+    sv.day = v;
+    await bgStoreSaves(); bgRenderSaves(); close();
+    showUndoToast(`📅 Date changed to ${bgFmtSaveDate(bgSaveTime(sv))}`, async () => {
+      if(prev) sv.day = prev; else delete sv.day;
+      await bgStoreSaves(); bgRenderSaves();
+    }, "Undo");
+  });
 }
 async function bgSaveGarden(){
   if(READ_ONLY) return;
@@ -18237,11 +18318,13 @@ async function renderBedGrid(){
     const btn = e.target.closest("button[data-act]"); if(!btn) return;
     const id = btn.closest(".bg-save").dataset.id, sv = bgSaves.find(x => x.id === id); if(!sv) return;
     if(btn.dataset.act === "view") openAll(sv);
+    else if(!GLOBAL_UNLOCK || READ_ONLY) return;
+    else if(btn.dataset.act === "date") bgEditSaveDate(sv);
     else if(btn.dataset.act === "locked") showUndoToast("🔒 Saved gardens lock after 48 hours. Unlock editing in Save a copy to delete it.", null, "OK");
     else if(btn.dataset.act === "del"){
       const idx = bgSaves.indexOf(sv);
       bgSaves.splice(idx, 1); await bgStoreSaves(); bgRenderSaves();
-      showUndoToast(`Deleted garden from ${bgFmtSaveDate(sv.at)}`, async () => { bgSaves.splice(idx, 0, sv); await bgStoreSaves(); bgRenderSaves(); }, "Undo");
+      showUndoToast(`Deleted garden from ${bgFmtSaveDate(bgSaveTime(sv))}`, async () => { bgSaves.splice(idx, 0, sv); await bgStoreSaves(); bgRenderSaves(); }, "Undo");
     }
   });
   document.getElementById("bgAllClose").addEventListener("click", closeAll);
@@ -19853,6 +19936,7 @@ async function getPlantingTasksForOffset(offsetDays){
               action: isTransplant ? "Transplant" : "Start seeds",
               emoji,
               icon: CROP_SVG_ICON[p.slug] || emoji,
+              slug: p.slug,
               key: `${p.slug}:${t.a}:${t.m}-${t.d}:${activeSeason}`
             });
           }
@@ -19974,7 +20058,7 @@ function unlockGardenAudio(){
   if(jingleCtx && jingleCtx.state === "running") ["touchend", "click", "keydown"].forEach(x => document.removeEventListener(x, first, true));
 }, true));
 function celebratePlantingDay(items, card, withSound){
-  const emojis = [...new Set((items || []).map(it => it.icon || it.emoji).filter(Boolean))];
+  const emojis = [...new Set((items || []).map(it => (window.wcArt && window.wcArt(it.slug, it.name, true)) || it.icon || it.emoji).filter(Boolean))];
   cropConfetti(emojis, { host: card });
   if(withSound !== false) playGardenJingle().then(played => {
     if(played) return;
@@ -19986,7 +20070,7 @@ function celebratePlantingDay(items, card, withSound){
   });
   if(card){
     // Tap a crop's icon to rain it again.
-    card.querySelectorAll(".tomorrow-icon").forEach(ic => ic.addEventListener("click", () => cropConfetti([ic.querySelector("svg") ? ic.innerHTML : (ic.dataset.e || ic.textContent.trim())], { count: 24, host: card })));
+    card.querySelectorAll(".tomorrow-icon").forEach(ic => ic.addEventListener("click", () => cropConfetti([(window.wcArt && window.wcArt(ic.dataset.wcs, ic.dataset.wcn, true)) || (ic.querySelector("svg") ? ic.innerHTML : (ic.dataset.e || ic.textContent.trim()))], { count: 24, host: card })));
   }
 }
 function showPlantingModal(id, title, items){
@@ -19995,7 +20079,7 @@ function showPlantingModal(id, title, items){
     if(existing) existing.remove();
     const rows = items.map(item => `
       <div class="tomorrow-row">
-        <span class="tomorrow-icon" data-e="${item.emoji}">${item.icon || item.emoji}</span>
+        <span class="tomorrow-icon" data-e="${item.emoji}"${item.slug ? ` data-wcs="${item.slug}" data-wcn="${fertEsc(item.name)}"` : ""}>${item.icon || item.emoji}</span>
         <span class="tomorrow-text"><b>${item.action}</b> ${item.name}</span>
       </div>
     `).join("");
@@ -20645,7 +20729,7 @@ async function urLoad(){
   try{ const r = await window.storage.get("userReminders", false); USER_REMINDERS = r ? (JSON.parse(r.value) || []) : []; }catch(e){ USER_REMINDERS = []; }
 }
 async function urStore(){ try{ await window.storage.set("userReminders", JSON.stringify(USER_REMINDERS), false); }catch(e){} }
-function urRefresh(){ try{ renderLedger(true); }catch(e){} try{ renderMonthDropdowns(); }catch(e){} }
+function urRefresh(){ try{ renderLedger(); }catch(e){} try{ renderMonthDropdowns(); }catch(e){} }
 const urISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const urParse = iso => { const [y, m, d] = String(iso).split("-").map(Number); return new Date(y, m - 1, d); };
 function urPlant(slug){
@@ -20661,23 +20745,28 @@ function urLedgerItems(now){
   return USER_REMINDERS.map(r => {
     const d = urParse(r.date), diff = Math.round((d - t0) / 864e5);
     return { isReminder:true, r, diff, d };
-  }).filter(x => x.diff >= 0 && x.diff <= 45);
+  }).filter(x => {
+    if(x.diff < 0 || x.diff > 45) return false;
+    const h = UR_DONE.get(x.r.id);
+    return !h || h.getTime() >= t0.getTime();
+  });
 }
 function urRowHTML(x){
   const r = x.r, hit = urPlant(r.slug), type = hit && CROP_BIO_TYPE[r.slug];
   const name = hit ? hit.p.name : "Reminder";
   let icon = `<span class="plant-icon" style="background:#FCE4EF">📌</span>`;
   if(hit){ try{ icon = cropIcon({ ...hit.p, slug:r.slug }, hit.sectionKey); }catch(e){} }
-  const when = x.diff === 0 ? "Today" : x.diff === 1 ? "Tomorrow" : `in ${x.diff}d`;
+  const doneHit = UR_DONE.get(r.id);
+  const when = doneHit ? "Done" : x.diff === 0 ? "Today" : x.diff === 1 ? "Tomorrow" : `in ${x.diff}d`;
   return `
-      <div class="ledger-row${type ? ` bio-${type}` : ""} ur-row" data-rem="${fertEsc(r.id)}">
+      <div class="ledger-row${type ? ` bio-${type}` : ""}${doneHit ? " is-done" : ""} ur-row" data-rem="${fertEsc(r.id)}"${hit ? ` data-section="${fertEsc(hit.sectionKey)}" data-slug="${fertEsc(r.slug)}"` : ""}>
         <div class="ledger-date">${MONTHS[x.d.getMonth()]} ${x.d.getDate()}<span class="dow">${DOW[x.d.getDay()]}</span></div>
         <div class="ledger-icon">${icon}</div>
         <div class="ledger-mid">
-          <div class="name">${fertEsc(name)}<span class="ur-pin" title="Your reminder">📌</span></div>
+          <div class="name">${fertEsc(name)}<span class="ur-pin" role="button" tabindex="0" title="Edit or delete this reminder" aria-label="Edit or delete this reminder">📌</span></div>
           <div class="action">${fertEsc(r.text)}</div>
         </div>
-        <div class="ledger-when">${when}</div>
+        ${doneHit ? `<span class="logged-check ledger-done" title="Done — ${MONTHS[doneHit.getMonth()]} ${doneHit.getDate()}">🌱</span>` : ""}<div class="ledger-when">${when}</div>
       </div>`;
 }
 function urMonthEntries(m){
@@ -22927,17 +23016,25 @@ async function renderAsparagusCard(gridEl){
   const WC_MONTH = {"january": "orange", "february": "peas", "march": "strawberry", "april": "broccoli", "may": "tomato", "june": "mango", "july": "avocado", "august": "banana", "september": "pepper", "october": "pumpkin", "november": "starfruit", "december": "butterflypeablue"};
   const keyFor = (slug, name) => { if(slug && WC_SLUG[slug]) return WC_SLUG[slug]; name = (name || "").trim(); for(const [re, k] of WC_NAMES) if(re.test(name)) return k; return null; };
   const emojiKey = el => { const t = (el.textContent || "").trim(); return el.querySelector("svg:not(.wc-ic), img") ? null : (WC_EMOJI[t] || WC_EMOJI[t.replace(/\uFE0F/g, "")] || null); };
+  // Light version (no painted-paper filter) for the bed squares and falling
+  // confetti: hundreds of tiny icons would be slow with the full filter.
+  const plain = (key, cls) => WC_ART[key].replace(/<ellipse[^>]*url\(#wcS\)[^>]*\/>/g, "").replace(/ filter="url\(#wc[FS]\)"/g, "").replace('class="wc-ic"', `class="${cls || "wc-ic"}"`);
+  window.wcKey = (slug, name) => { const k = keyFor(slug, name); return k && WC_ART[k] ? k : null; };
+  window.wcArt = (slug, name, light, cls) => { const k = window.wcKey(slug, name); return k ? (light ? plain(k, cls) : WC_ART[k]) : null; };
+  window.wcArtByKey = (k, light, cls) => WC_ART[k] ? (light ? plain(k, cls) : WC_ART[k]) : null;
   const paint = (ic, key) => { if(!key || !WC_ART[key]) return; if(ic.dataset.wc === key && ic.querySelector(".wc-ic")) return; ic.innerHTML = WC_ART[key]; ic.dataset.wc = key; ic.classList.add("wc-on"); };
   function wcApply(){
     document.querySelectorAll(".bg-tool[data-s] .bgt-ic").forEach(ic => { const t = ic.closest(".bg-tool"); paint(ic, keyFor(t.dataset.s, (t.querySelector(".bgt-nm") || {}).textContent)); });
     document.querySelectorAll(".plant-icon").forEach(ic => {
       const card = ic.closest('[id^="plant-card-"]');
       const row = ic.closest("[data-slug]");
-      const slug = card ? card.id.slice(11) : (row ? row.dataset.slug : "");
+      const slug = ic.dataset.wcs || (card ? card.id.slice(11) : (row ? row.dataset.slug : ""));
       const host = row || ic.closest(".plant-head, #stickyCropBar, li, .row") || ic.parentElement;
       const nm = (card && card.querySelector(".name")) || (host && host.querySelector(".name"));
       paint(ic, keyFor(slug, nm ? nm.textContent : "") || (ic.dataset.wc ? null : emojiKey(ic)));
     });
+    // Anything else tagged with its crop (Germination Temperature list, Plant today pop-up…)
+    document.querySelectorAll("[data-wcs]:not(.plant-icon)").forEach(ic => paint(ic, keyFor(ic.dataset.wcs, ic.dataset.wcn)));
     document.querySelectorAll("#monthDropdowns .mo-ic").forEach(ic => { const b = ic.closest(".mo-btn") || ic.parentElement; const m = ((b && b.textContent) || "").toLowerCase().match(/january|february|march|april|may|june|july|august|september|october|november|december/); paint(ic, m ? WC_MONTH[m[0]] : null); });
     document.querySelectorAll(".home-tab-icon").forEach(ic => { if(ic.dataset.wc) { if(!ic.querySelector(".wc-ic")) delete ic.dataset.wc; else return; } paint(ic, emojiKey(ic)); });
   }
