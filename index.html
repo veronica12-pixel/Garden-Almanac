@@ -4357,6 +4357,8 @@
   .plant-topnote b{ color:#3E6B2F; }
   .harvest-month-card .hm-deco .hm-svg{ display:inline-flex; width:1.05em; height:1.05em; }
   .harvest-month-card .hm-deco .hm-svg svg{ width:100%; height:100%; }
+  .harvest-month-card .hm-deco .hm-svg.hm-wait:not(.wc-on){ width:auto; height:auto; }
+  .harvest-month-card .hm-deco .hm-svg:has(> .wc-ic){ width:1.4em; height:1.4em; }
   .harvest-month-card > .month-toggle .legend-title{ white-space:nowrap !important; flex:none !important; }
   .harvest-month-card .hm-deco{ flex:0 1 auto !important; min-width:0; overflow:hidden; justify-content:flex-end; }
   .harvest-month-card .hm-deco > span{ margin-left:-4px !important; }
@@ -4504,6 +4506,38 @@
   .gtemp-row-icon.wc-on{ display:flex; align-items:center; justify-content:center; height:22px; }
   .gtemp-row-icon .wc-ic{ width:24px !important; height:24px !important; }
   .tomorrow-icon.wc-on{ display:inline-flex; flex:none; width:40px; height:40px; border-radius:10px; background:#FBF7EC; padding:2px; box-sizing:border-box; overflow:hidden; }
+
+  /* "Your … varieties" / "About …" button on crop cards: removed (code kept, hidden) */
+  details.pv-dd{ display:none !important; }
+
+  /* Harvest Year in Review: "Saved $" ribbon */
+  /* year on the left; Count + Weight on the right with the ribbon centered under them */
+  #harvestYearBody .hyr-controls{ align-items:flex-start; }
+  .hyr-right{ display:flex; flex-direction:column; align-items:center; gap:8px; margin-left:auto; }
+  .hyr-save{ text-align:center; line-height:0; }
+  .hyr-rib-wrap{ position:relative; display:inline-block; isolation:isolate; margin:0 16px; }
+  .hyr-rib{ position:relative; z-index:1; display:inline-flex !important; align-items:center; margin:0; padding:4px 12px !important; min-height:0 !important; border-radius:5px !important;
+    background:linear-gradient(180deg,#FAFEF4 0%,#EAF6DC 100%) !important; border:2px solid #7FAE5A !important; box-shadow:0 2px 4px rgba(60,100,40,.18) !important; cursor:pointer; -webkit-tap-highlight-color:transparent; transform:none !important; }
+  .hyr-rib:active{ filter:brightness(.97); }
+  .hyr-rib-tail{ position:absolute; top:7px; width:16px; height:100%; z-index:0; }
+  .hyr-rib-tail.l{ left:-14px; } .hyr-rib-tail.r{ right:-14px; }
+  .hyr-rib-in{ display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap; }
+  .hyr-save-ic{ font-size:15px; line-height:1; align-self:center; }
+  .hyr-save-k{ font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#4E6E2E; }
+  .hyr-save-v{ font-size:16px; font-weight:800; color:#2E6B3A; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .hyr-save-more{ margin-top:8px; padding:12px 14px; border-radius:16px; background:linear-gradient(135deg,#FFFBEA 0%,#EEF7E4 100%); border:1px solid #DCCB86; }
+  .hyr-save-more[hidden]{ display:none; }
+  .hyr-save-sub{ font-size:13px; color:#5B5540; font-weight:600; }
+  .hyr-save-rows{ margin-top:6px; display:grid; gap:3px; font-size:13.5px; }
+  .hyr-save-rows div{ display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed rgba(0,0,0,.08); padding:2px 0; }
+  .hyr-save-rows div.tot{ border-bottom:none; border-top:1.5px solid #CDBB72; margin-top:3px; padding-top:5px; font-weight:800; color:#2E6B3A; }
+  .hyr-save-note{ margin-top:8px; font-size:11.5px; color:#6B6450; line-height:1.4; }
+
+  /* Year in Review tiles: the Fruits/Vegetables color dot was picking up the on/off switch style (white knob, gray) */
+  #harvestYearBody .hyr-tile .k i.sw{ position:static !important; display:inline-block !important; width:9px !important; height:9px !important; min-width:0 !important; border-radius:3px !important; margin-right:5px !important; border:none !important; box-shadow:none !important; vertical-align:baseline; }
+  #harvestYearBody .hyr-tile .k i.sw::before, #harvestYearBody .hyr-tile .k i.sw::after{ display:none !important; content:none !important; }
+  #harvestYearBody .hyr-tile .k i.sw.hyr-fruit-bg{ background:var(--hyr-fruit) !important; }
+  #harvestYearBody .hyr-tile .k i.sw.hyr-veg-bg{ background:var(--hyr-veg) !important; }
 </style>
 </head>
 <body>
@@ -6385,7 +6419,8 @@ const SEASONS = {
       dates:[[
         {a:"Start seeds", m:8, d:12, m2:8, d2:14},
         {a:"Start seeds", m:8, d:22, m2:8, d2:24},
-        {a:"Transplant", m:9, d:29}
+        {a:"Transplant", m:9, d:29},
+        {a:"Take cuttings", m:12, d:28, exact:true}
       ]],
       note:"Take cuttings end of Dec (small/cherry only) for emergency use after a freeze."},
     {slug:"peppers", name:"Peppers", shape:"teardrop", color:C.greenMed,
@@ -8412,10 +8447,27 @@ const HARVEST_ICON_WORDS = [
   [/pomegranate|lychee|litchi/, "🍒"]
 ];
 function harvestIcon(name, kind){
+  if(kind === "vegetable"){
+    if(window.wcKey){
+      const k = window.wcKey("", name);
+      if(k) return `<span class="hm-svg">${window.wcArtByKey(k, true)}</span>`;
+    } else {
+      // Drawings not loaded yet: show the old icon for a moment, swapped for the drawing when ready.
+      return `<span class="hm-svg hm-wait" data-wcs="" data-wcn="${String(name || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c])}" data-wclight>${harvestIconOld(name, kind)}</span>`;
+    }
+  }
+  return harvestIconOld(name, kind);
+}
+function harvestIconOld(name, kind){
   const n = String(name || "").toLowerCase();
   const hit = HARVEST_ICON_WORDS.find(([re]) => re.test(n));
   let ic = hit ? hit[1] : null;
   if(!ic && typeof bgGuessEmoji === "function"){ try{ ic = bgGuessEmoji(name); }catch(e){} }
+  if(ic && String(ic).startsWith("wc:")){
+    const art = window.wcArtByKey && window.wcArtByKey(String(ic).slice(3), true);
+    if(art) return `<span class="hm-svg">${art}</span>`;
+    ic = null;
+  }
   if(!ic) ic = kind === "vegetable" ? "🥕" : "🍓";
   if(String(ic).startsWith("svg:")){
     const k = ic.slice(4);
@@ -8950,6 +9002,103 @@ async function renderBestPlanting(){
 }
 
 let hyrYear = null, hyrMode = null, hyrTip = null;
+/* ---------- Estimated savings (Harvest Year in Review) ----------
+   What the year's harvest would cost at the store. $/lb and $/piece are
+   US averages: USDA AMS weekly retail report (Oct 23, 2026) and BLS
+   average prices (Oct 2026). est:true = not in those reports — a typical
+   store / farmers' market price instead. Harvests counted in pieces use
+   the per-piece price; weighed harvests use the per-pound price. Pickings
+   with no amount aren't counted. First match wins, so specific names
+   (cherry tomato, hot pepper) come before general ones. */
+const HARVEST_PRICES = [
+  [/cherry tom|grape tom|currant tom|tomatillo/, 3.50, 0.04, true],
+  [/tomato/,                1.95, 0.68],
+  [/jalape|habanero|chil|cayenne|serrano|hot pepper|scotch|datil|thai pepper|aji\b/, 3.00, 0.10, true],
+  [/pepper/,                3.00, 1.05],
+  [/eggplant|aubergine/,    1.57, 1.49],
+  [/cucumber|cuke/,         2.06, 1.03],
+  [/zucchini|squash|courgette|pumpkin/, 1.91, 1.15],
+  [/okra/,                  4.00, 0.16, true],
+  [/snap pea|snow pea|sugar snap|\bpeas?\b/, 4.50, 0.03, true],
+  [/bean|winged/,           2.75, 0.17],
+  [/sweet potato|yam/,      1.21, 0.73],
+  [/lettuce|romaine/,       3.49, 2.62],
+  [/kale|chard|collard|spinach|arugula|green/, 4.00, 2.50, true],
+  [/radish/,                2.00, 0.06, true],
+  [/carrot/,                1.50, 0.15, true],
+  [/beet/,                  2.00, 0.40, true],
+  [/onion|shallot|leek|garlic/, 1.50, 0.40, true],
+  [/watermelon/,            0.60, 6.00, true],
+  [/melon|cantaloupe/,      1.00, 3.00, true],
+  [/luffa|loofah/,          3.00, 2.00, true],
+  [/roselle|hibiscus/,      8.00, 0.08, true],
+  [/basil|dill|cilantro|parsley|mint|oregano|thyme|sage|rosemary|chive|lemongrass|herb/, 16.00, 2.00, true],
+  [/tangerine|mandarin|satsuma|clementine|tangelo/, 2.00, 0.50, true],
+  [/kumquat|calamondin|calamodin/, 5.00, 0.10, true],
+  [/grapefruit|pummelo|pomelo/, 0.99, 1.08],
+  [/lemon/,                 0.93, 0.64],
+  [/lime/,                  1.22, 0.43],
+  [/orange|citrus/,         1.19, 0.89],
+  [/mango/,                 1.84, 1.38],
+  [/avocado/,               1.50, 1.50, true],
+  [/papaya/,                1.03, 2.21],
+  [/pineapple/,             0.93, 3.40],
+  [/banana|plantain/,       0.66, 0.26],
+  [/persimmon/,             2.35, 1.78],
+  [/pomegranate/,           2.99, 2.96],
+  [/kiwi/,                  2.90, 0.58, true],
+  [/strawberr/,             3.22, 0.13],
+  [/blueberr/,              8.60, 0.03],
+  [/blackberr|raspberr|dewberr/, 8.30, 0.07],
+  [/mulberr/,              10.00, 0.04, true],
+  [/\bfigs?\b/,             6.00, 0.66, true],
+  [/loquat/,                5.00, 0.35, true],
+  [/starfruit|star fruit|carambola/, 3.75, 1.50, true],
+  [/guava/,                 3.00, 1.00, true],
+  [/jaboticaba/,           10.00, 0.10, true],
+  [/lychee|litchi|longan/,  6.00, 0.10, true],
+  [/passion ?fruit|maracuja/, 4.00, 1.00, true],
+  [/dragon ?fruit|pitaya/,  4.00, 4.00, true],
+  [/peach|nectarine|plum|apricot/, 2.50, 0.60, true],
+  [/cherr/,                 5.00, 0.05, true],
+  [/grape/,                 3.00, 0.02, true],
+  [/apple/,                 2.00, 1.00, true],
+  [/pear/,                  2.00, 1.00, true],
+  [/coconut/,               2.50, 2.50, true]
+];
+function harvestPriceFor(name){
+  const n = String(name || "").toLowerCase();
+  const hit = HARVEST_PRICES.find(([re]) => re.test(n));
+  return hit ? { lb: hit[1], each: hit[2], est: !!hit[3] } : null;
+}
+let hyrSaveOpen = false;
+function hyrSavingsParts(entries){
+  const byCrop = {}; let total = 0, unpriced = 0, anyEst = false;
+  (entries || []).forEach(e => {
+    const nm = String(e.fruit || e.vegetable || e.name || "").trim(); if(!nm) return;
+    const amt = harvestAmount(e); if(amt.type === "picking") return;
+    const pr = harvestPriceFor(nm); if(!pr){ unpriced++; return; }
+    const v = amt.type === "weight" ? amt.lbs * pr.lb : (amt.n || 0) * pr.each;
+    if(!(v > 0)) return;
+    total += v; if(pr.est) anyEst = true;
+    const k = nm.toLowerCase(); (byCrop[k] = byCrop[k] || { name: nm, v: 0, est: pr.est }).v += v;
+  });
+  if(!(total > 0)) return { rib: "", more: "" };
+  const money = v => "$" + (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(2));
+  const top = Object.values(byCrop).sort((a, b) => b.v - a.v);
+  const tail = side => `<svg class="hyr-rib-tail ${side}" viewBox="0 0 20 26" aria-hidden="true"><path d="${side === "l" ? "M19 1 H1 L7 13 L1 25 H19 Z" : "M1 1 H19 L13 13 L19 25 H1 Z"}" fill="#B9DFA0" stroke="#7FAE5A" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  return {
+    rib: `<div class="hyr-save">
+    <span class="hyr-rib-wrap">${tail("l")}${tail("r")}<button type="button" class="hyr-rib" aria-expanded="${hyrSaveOpen}" aria-label="Saved ${money(total)} (estimated) — tap for details">
+      <span class="hyr-rib-in"><span class="hyr-save-ic">💰</span><span class="hyr-save-k">Saved</span><span class="hyr-save-v">${money(total)}</span></span>
+    </button></span></div>`,
+    more: `    <div class="hyr-save-more"${hyrSaveOpen ? "" : " hidden"}>
+      <div class="hyr-save-sub">Estimated savings — what this harvest would cost at average US grocery prices:</div>
+      <div class="hyr-save-rows">${top.map(c => `<div><span>${fertEsc(c.name)}${c.est ? " *" : ""}</span><b>${money(c.v)}</b></div>`).join("")}<div class="tot"><span>Total</span><b>${money(total)}</b></div></div>
+      <div class="hyr-save-note">Prices: USDA weekly retail report and BLS U.S. average prices (Oct 2026)${anyEst ? "; * = typical store or farmers' market price, since these aren't in those reports" : ""}. Counted harvests use a price per piece, weighed ones a price per pound.${unpriced ? ` ${unpriced} harvest${unpriced > 1 ? "s" : ""} of crops without a store price ${unpriced > 1 ? "aren't" : "isn't"} included.` : ""} Harvests with no amount aren't counted.</div>
+    </div>`
+  };
+}
 async function renderHarvestYear(){
   const el = document.getElementById("harvestYearBody");
   if(!el) return;
@@ -8978,7 +9127,7 @@ async function renderHarvestYear(){
     if(a.type === "count"){ tot.n += a.n; months[m][k].n += a.n; c.n += a.n; mc.n += a.n; tot[k === "fruit" ? "fruitN" : "vegN"] += a.n; }
   });
   // Default view: weight if anything was weighed, otherwise count.
-  const mode = hyrMode || (tot.lbs > 0 ? "lbs" : "n");
+  const mode = hyrMode || (tot.n > 0 ? "n" : "lbs");
   // Count view also adds "pickings" for entries with no amount, so nothing
   // you logged disappears from the totals.
   const val = o => mode === "lbs" ? o.lbs : o.n;
@@ -9039,11 +9188,13 @@ async function renderHarvestYear(){
   const noAmt = yearEntries.filter(e => harvestAmount(e).type === "picking").length;
   const otherUnitEntries = yearEntries.filter(e => harvestAmount(e).type === (mode === "lbs" ? "count" : "weight")).length;
 
+  const hyrSv = hyrSavingsParts(yearEntries);
   el.innerHTML = `
     <div class="hyr-controls">
       <div class="hyr-years">${years.map(y => `<button type="button" data-y="${y}" class="${y === hyrYear ? "on" : ""}">${y}</button>`).join("")}</div>
-      <div class="hyr-mode"><button type="button" data-mode="lbs" class="${mode === "lbs" ? "on" : ""}">⚖️ Weight</button><button type="button" data-mode="n" class="${mode === "n" ? "on" : ""}">🔢 Count</button></div>
+      <div class="hyr-right"><div class="hyr-mode"><button type="button" data-mode="n" class="${mode === "n" ? "on" : ""}">🔢 Count</button><button type="button" data-mode="lbs" class="${mode === "lbs" ? "on" : ""}">⚖️ Weight</button></div>${hyrSv.rib}</div>
     </div>
+    ${hyrSv.more}
     <div class="hyr-tiles">
       <div class="hyr-tile"><div class="k">Total weight</div><div class="v">${fmtLbs(tot.lbs)} <small>lbs</small></div></div>
       <div class="hyr-tile"><div class="k">Total count</div><div class="v">${Math.round(tot.n).toLocaleString()} <small>pieces</small></div></div>
@@ -9067,6 +9218,12 @@ async function renderHarvestYear(){
   `;
   el.querySelectorAll(".hyr-years button").forEach(b => b.addEventListener("click", () => { hyrYear = Number(b.dataset.y); hyrMode = null; renderHarvestYear(); }));
   el.querySelectorAll(".hyr-mode button").forEach(b => b.addEventListener("click", () => { hyrMode = b.dataset.mode; renderHarvestYear(); }));
+  const hyrCloud = el.querySelector(".hyr-rib");
+  if(hyrCloud) hyrCloud.addEventListener("click", () => {
+    hyrSaveOpen = !hyrSaveOpen;
+    hyrCloud.setAttribute("aria-expanded", String(hyrSaveOpen));
+    el.querySelector(".hyr-save-more").hidden = !hyrSaveOpen;
+  });
   const readout = el.querySelector("#hyrReadout");
   const showMonth = i => {
     const m = months[i];
@@ -10526,6 +10683,7 @@ async function renderGrid(sectionKey, containerId){
     const plannedTransplants = (await getActualDates(p.slug, "transplant")).map(entryDate).filter(Boolean);
     const isoToLocal = iso => { const q = String(iso).split("-").map(Number); return new Date(q[0], q[1]-1, q[2]); };
     const lineHit = t => {
+      if(!/^(Start|Transplant)/.test(t.a)) return undefined;
       const start = plannedDateObj(activeSeason, t);
       const end = (t.d2 != null) ? new Date(seasonYearForMonth(activeSeason, t.m2 || t.m), (t.m2 || t.m) - 1, t.d2) : start;
       const pool = /^Transplant/.test(t.a) ? plannedTransplants : plannedSows;
@@ -13048,6 +13206,7 @@ function loggedSproutsHTML(sows, transplants){
   return Array.from({ length: shown }, () => `<span class="logged-check" title="${title}">🌱</span>`).join("");
 }
 async function taskLoggedHit(slug, t, cache){
+  if(!/^(Start|Transplant)/.test(t.a)) return null;
   cache = cache || {};
   const kind = /^Transplant/.test(t.a) ? "transplant" : "sow";
   const ck = slug + ":" + kind;
@@ -19918,7 +20077,8 @@ async function getPlantingTasksForOffset(offsetDays){
         for(const t of wave){
           const isSow = /^Start/.test(t.a);
           const isTransplant = /^Transplant/.test(t.a);
-          if(!isSow && !isTransplant) continue;
+          const isCuttings = /^Take cuttings/.test(t.a);
+          if(!isSow && !isTransplant && !isCuttings) continue;
           // Multi-day windows (m2/d2) are valid for every day they cover per
           // the biodynamic calendar, not just the first day — so the heads-up
           // should fire on each day in the range, not only day one.
@@ -19933,7 +20093,7 @@ async function getPlantingTasksForOffset(offsetDays){
             const emoji = CROP_EMOJI[p.slug] || SECTION_EMOJI_FALLBACK[sectionKey] || "🌱";
             results.push({
               name: p.name,
-              action: isTransplant ? "Transplant" : "Start seeds",
+              action: isCuttings ? t.a : isTransplant ? "Transplant" : "Start seeds",
               emoji,
               icon: CROP_SVG_ICON[p.slug] || emoji,
               slug: p.slug,
@@ -19944,6 +20104,28 @@ async function getPlantingTasksForOffset(offsetDays){
       }
     }
   }
+  // 📌 plantings added with the pin button, unless already logged as done
+  try{
+    // The pin-button code loads further down the page; on first open, wait for it.
+    if(typeof urLoad !== "function" && document.readyState !== "complete") await new Promise(res => window.addEventListener("load", res, { once:true }));
+    if(typeof urLoad === "function") await urLoad();
+    const iso = `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(target.getDate()).padStart(2, "0")}`;
+    const cache = {};
+    for(const r of (USER_REMINDERS || [])){
+      if(!r || r.date !== iso) continue;
+      if(await urDoneHit(r, cache)) continue;
+      const hit = typeof urPlant === "function" ? urPlant(r.slug) : null;
+      const emoji = hit ? (CROP_EMOJI[r.slug] || SECTION_EMOJI_FALLBACK[hit.sectionKey] || "🌱") : "📌";
+      results.push({
+        name: hit ? hit.p.name : "",
+        action: r.text || "Reminder",
+        emoji,
+        icon: (hit && CROP_SVG_ICON[r.slug]) || emoji,
+        slug: hit ? r.slug : "",
+        key: `ur:${r.id}:${r.date}`
+      });
+    }
+  }catch(e){}
   return results;
 }
 
@@ -20117,7 +20299,8 @@ function showPlantingModal(id, title, items){
 // today (plant it now) and, right after, anything planned for tomorrow
 // (heads-up to prep), so there's time before the day arrives.
 async function checkTomorrowReminder(){
-  const todayISO = new Date().toISOString().slice(0, 10);
+  const _n = new Date();
+  const todayISO = `${_n.getFullYear()}-${String(_n.getMonth() + 1).padStart(2, "0")}-${String(_n.getDate()).padStart(2, "0")}`;
 
   const todayItems = await getPlantingTasksForOffset(0);
   let todayShown = [];
@@ -23022,7 +23205,7 @@ async function renderAsparagusCard(gridEl){
   window.wcKey = (slug, name) => { const k = keyFor(slug, name); return k && WC_ART[k] ? k : null; };
   window.wcArt = (slug, name, light, cls) => { const k = window.wcKey(slug, name); return k ? (light ? plain(k, cls) : WC_ART[k]) : null; };
   window.wcArtByKey = (k, light, cls) => WC_ART[k] ? (light ? plain(k, cls) : WC_ART[k]) : null;
-  const paint = (ic, key) => { if(!key || !WC_ART[key]) return; if(ic.dataset.wc === key && ic.querySelector(".wc-ic")) return; ic.innerHTML = WC_ART[key]; ic.dataset.wc = key; ic.classList.add("wc-on"); };
+  const paint = (ic, key) => { if(!key || !WC_ART[key]) return; if(ic.dataset.wc === key && ic.querySelector(".wc-ic")) return; ic.innerHTML = ic.hasAttribute("data-wclight") ? plain(key) : WC_ART[key]; ic.dataset.wc = key; ic.classList.add("wc-on"); };
   function wcApply(){
     document.querySelectorAll(".bg-tool[data-s] .bgt-ic").forEach(ic => { const t = ic.closest(".bg-tool"); paint(ic, keyFor(t.dataset.s, (t.querySelector(".bgt-nm") || {}).textContent)); });
     document.querySelectorAll(".plant-icon").forEach(ic => {
