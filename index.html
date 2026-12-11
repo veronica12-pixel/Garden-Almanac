@@ -4629,6 +4629,43 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
 .sx-in #savePdfList{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .sx-in #savePdfList .pdf-btn{ margin:0 !important; line-height:1.25; padding-top:9px !important; padding-bottom:9px !important; }
 .sx-in #savePdfList .pdf-yr{ font-size:17px; font-weight:800; }
+
+/* Cold-night banner: centered text, big temperature, scattered snowflakes */
+.cold-alert{ position:relative; overflow:hidden; }
+.cold-alert .ca-flakes{ position:absolute; inset:0; pointer-events:none; z-index:0; }
+.cold-alert .ca-flake{ position:absolute; color:#5A9BD0; line-height:1; }
+.cold-alert.freeze .ca-flake{ color:#8C74D6; }
+.cold-alert .ca-ic, .cold-alert .ca-txt, .cold-alert .ca-go{ position:relative; z-index:1; }
+.cold-alert .ca-ic{ font-size:28px !important; line-height:1; }
+.cold-alert{ gap:8px !important; padding:10px 10px 10px 12px !important; }
+.cold-alert .ca-txt{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.cold-alert .ca-line{ display:flex; align-items:baseline; justify-content:center; flex-wrap:nowrap; gap:0 5px; white-space:nowrap; transform-origin:center; }
+.cold-alert .ca-txt b{ font-size:14.5px; }
+.cold-alert .ca-dot{ color:#7FA9CC; font-weight:700; }
+.cold-alert .ca-low{ display:inline-flex; align-items:baseline; gap:4px; font-weight:600; font-size:13.5px; }
+.cold-alert .ca-deg{ font-family:'Fraunces',Georgia,serif; font-size:27px; font-weight:700; line-height:1; color:#173D5C; }
+.cold-alert.freeze .ca-deg{ color:#3B2A70; }
+.cold-alert .ca-go{ margin-left:0 !important; font-size:30px !important; line-height:1; font-weight:400 !important; color:#2F6E9E; padding:0 2px; }
+
+/* Snowflake button beside "By Month" removed — the Cold Night Log opens from the cold-night banner */
+#tab-today > h2.section-title #coldSnowBtn.cold-snow, #coldSnowBtn{ display:none !important; }
+
+/* Cold-night banner: same font as the Coming Up rows, text fills the width */
+.cold-alert{ gap:6px !important; padding:8px 8px 8px 10px !important; }
+.cold-alert .ca-ic{ font-size:30px !important; }
+.cold-alert .ca-line{ gap:0 6px !important; }
+.cold-alert .ca-txt b{ font-family:'Inter',sans-serif !important; font-size:16.5px !important; font-weight:700 !important; color:#4A4058 !important; }
+.cold-alert .ca-low{ font-family:'Inter',sans-serif !important; font-size:16.5px !important; font-weight:600 !important; color:#4A4058 !important; gap:5px !important; }
+.cold-alert .ca-dot{ color:#9AB6CF !important; }
+.cold-alert .ca-deg{ font-family:'Fraunces',Georgia,serif !important; font-size:28px !important; font-weight:700 !important; color:#173D5C !important; }
+.cold-alert.freeze .ca-deg{ color:#3B2A70 !important; }
+.cold-alert .ca-go{ font-size:28px !important; padding:0 !important; }
+
+/* Cold-night banner: slimmer — less space above and below the text */
+.cold-alert{ padding:3px 8px 3px 10px !important; line-height:1.1 !important; min-height:0 !important; }
+.cold-alert .ca-ic{ font-size:26px !important; }
+.cold-alert .ca-deg{ line-height:1 !important; }
+.cold-alert .ca-txt{ gap:0 !important; }
 </style>
 </head>
 <body>
@@ -5315,7 +5352,7 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
       </div>
     </section>
     <div class="foot-set"><button type="button" id="footSettingsBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" class="set-gear"><g filter="url(#sgbsh)"><path d="M41.23 21.31L36.55 6.01A46 46 0 0 1 63.45 6.01L58.77 21.31A30 30 0 0 0 41.23 21.31Z" fill="url(#sgbt0)" stroke="#993639" stroke-width="1.2" stroke-linejoin="round"/><path d="M64.08 23.51L71.60 9.38A46 46 0 0 1 90.62 28.40L76.49 35.92A30 30 0 0 0 64.08 23.51Z" fill="url(#sgbt1)" stroke="#995F28" stroke-width="1.2" stroke-linejoin="round"/><path d="M78.69 41.23L93.99 36.55A46 46 0 0 1 93.99 63.45L78.69 58.77A30 30 0 0 0 78.69 41.23Z" fill="url(#sgbt2)" stroke="#998224" stroke-width="1.2" stroke-linejoin="round"/><path d="M76.49 64.08L90.62 71.60A46 46 0 0 1 71.60 90.62L64.08 76.49A30 30 0 0 0 76.49 64.08Z" fill="url(#sgbt3)" stroke="#407947" stroke-width="1.2" stroke-linejoin="round"/><path d="M58.77 78.69L63.45 93.99A46 46 0 0 1 36.55 93.99L41.23 78.69A30 30 0 0 0 58.77 78.69Z" fill="url(#sgbt4)" stroke="#2E5A99" stroke-width="1.2" stroke-linejoin="round"/><path d="M35.92 76.49L28.40 90.62A46 46 0 0 1 9.38 71.60L23.51 64.08A30 30 0 0 0 35.92 76.49Z" fill="url(#sgbt5)" stroke="#5D3789" stroke-width="1.2" stroke-linejoin="round"/><path d="M21.31 58.77L6.01 63.45A46 46 0 0 1 6.01 36.55L21.31 41.23A30 30 0 0 0 21.31 58.77Z" fill="url(#sgbt6)" stroke="#90366C" stroke-width="1.2" stroke-linejoin="round"/><path d="M23.51 35.92L9.38 28.40A46 46 0 0 1 28.40 9.38L35.92 23.51A30 30 0 0 0 23.51 35.92Z" fill="url(#sgbt7)" stroke="#994935" stroke-width="1.2" stroke-linejoin="round"/><path d="M42.73 32.45L36.99 18.59A34 34 0 0 1 63.01 18.59L57.27 32.45A19 19 0 0 0 42.73 32.45Z" fill="url(#sgbt0)"/><path d="M57.27 32.45L63.01 18.59A34 34 0 0 1 81.41 36.99L67.55 42.73A19 19 0 0 0 57.27 32.45Z" fill="url(#sgbt1)"/><path d="M67.55 42.73L81.41 36.99A34 34 0 0 1 81.41 63.01L67.55 57.27A19 19 0 0 0 67.55 42.73Z" fill="url(#sgbt2)"/><path d="M67.55 57.27L81.41 63.01A34 34 0 0 1 63.01 81.41L57.27 67.55A19 19 0 0 0 67.55 57.27Z" fill="url(#sgbt3)"/><path d="M57.27 67.55L63.01 81.41A34 34 0 0 1 36.99 81.41L42.73 67.55A19 19 0 0 0 57.27 67.55Z" fill="url(#sgbt4)"/><path d="M42.73 67.55L36.99 81.41A34 34 0 0 1 18.59 63.01L32.45 57.27A19 19 0 0 0 42.73 67.55Z" fill="url(#sgbt5)"/><path d="M32.45 57.27L18.59 63.01A34 34 0 0 1 18.59 36.99L32.45 42.73A19 19 0 0 0 32.45 57.27Z" fill="url(#sgbt6)"/><path d="M32.45 42.73L18.59 36.99A34 34 0 0 1 36.99 18.59L42.73 32.45A19 19 0 0 0 32.45 42.73Z" fill="url(#sgbt7)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#00000030" stroke-width="1.2"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(0 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(30 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(60 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(90 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(120 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(150 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(180 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(210 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(240 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(270 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(300 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(330 50 50)"/><circle cx="50" cy="50" r="8.5" fill="url(#sgbc)"/><circle cx="54.0" cy="50.0" r=".9" fill="#2A1808"/><circle cx="52.0" cy="53.5" r=".9" fill="#2A1808"/><circle cx="48.0" cy="53.5" r=".9" fill="#2A1808"/><circle cx="46.0" cy="50.0" r=".9" fill="#2A1808"/><circle cx="48.0" cy="46.5" r=".9" fill="#2A1808"/><circle cx="52.0" cy="46.6" r=".9" fill="#2A1808"/><circle cx="50" cy="50" r="46" fill="url(#sgbhi)"/></g></svg></button></div>
-    <div class="app-footer">© 2026 Thor · v2026.12.11-298</div>
+    <div class="app-footer">© 2026 Thor · v2026.12.11-302</div>
   </main>
 
   <nav class="tabbar">
@@ -7932,7 +7969,13 @@ async function renderColdAlert(){
   const day = iso => iso === fertTodayISO() ? "Tonight" : new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { weekday:"long" }) + " night";
   const freeze = coldest.low <= 32;
   el.classList.toggle("freeze", freeze);
-  el.innerHTML = `<span class="ca-ic">${freeze ? "🥶" : "❄️"}</span><span><b>${freeze ? "Freeze" : "Cold night"} ahead</b> — ${soon.map(x => `${day(x.date)}: low ${Math.round(x.low)}°F`).join(" · ")}.<br>Time to protect tender plants.</span><span class="ca-go">Open ›</span>`;
+  // Background snowflakes: random sizes, but the same pattern every time (no jumping on refresh)
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const flakes = Array.from({ length: 14 }, () =>
+    `<span class="ca-flake" style="left:${(rnd()*96).toFixed(1)}%;top:${(rnd()*80 - 10).toFixed(1)}%;font-size:${(9 + rnd()*20).toFixed(0)}px;opacity:${(.18 + rnd()*.3).toFixed(2)};transform:rotate(${(rnd()*60).toFixed(0)}deg)">❄</span>`).join("");
+  el.innerHTML = `<span class="ca-flakes" aria-hidden="true">${flakes}</span><span class="ca-ic">${freeze ? "🥶" : "❄️"}</span><span class="ca-txt">${soon.map((x, i) => `<span class="ca-line">${i === 0 ? `<b>${freeze ? "Freeze" : "Cold night"} ahead</b><span class="ca-dot">·</span>` : ""}<span class="ca-low">${day(x.date)} low <span class="ca-deg">${Math.round(x.low)}°F</span></span></span>`).join("")}</span><span class="ca-go" aria-label="Open">›</span>`;
+  // keep each line on one row: shrink it a little if the phone is narrow
+  requestAnimationFrame(() => el.querySelectorAll(".ca-line").forEach(l => { l.style.transform = ""; const box = l.parentElement.clientWidth, w = l.scrollWidth; if(w > box) l.style.transform = `scale(${(box / w).toFixed(3)})`; }));
   el.hidden = false;
 }
 function setColdPanelOpen(open){
