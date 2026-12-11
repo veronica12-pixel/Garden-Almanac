@@ -3851,6 +3851,8 @@
   #harvestYearToggle.open{ box-shadow:inset 0 0 0 2px #8A4FAD, 0 2px 8px rgba(0,0,0,.12) !important; }
 
   /* Harvests buttons: pastel rainbow, top to bottom */
+  #harvestSeasonsToggle{ background:linear-gradient(180deg,#F5EEFD 0%,#E3D3F7 48%,#CFB6EF 100%) !important; border:1px solid #AE92D6 !important; }
+  #harvestSeasonsToggle.open{ box-shadow:inset 0 0 0 2px #7E5DB0, 0 2px 8px rgba(0,0,0,.12) !important; }
   #harvestFruitToggle{ background:linear-gradient(180deg,#FDEBEB 0%,#F8CACA 48%,#F0A9A9 100%) !important; border:1px solid #D98888 !important; }
   #harvestFruitToggle.open{ box-shadow:inset 0 0 0 2px #B5544F, 0 2px 8px rgba(0,0,0,.12) !important; }
   #harvestVegToggle{ background:linear-gradient(180deg,#FEF1E6 0%,#FBD9BC 48%,#F5C095 100%) !important; border:1px solid #DDA06E !important; }
@@ -4672,6 +4674,152 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
 .cold-alert .ca-line, .cold-alert .ca-low{ align-items:center !important; }
 .cold-alert .ca-txt b, .cold-alert .ca-low, .cold-alert .ca-dot{ line-height:1 !important; }
 .cold-alert .ca-deg{ display:inline-block; }
+
+/* ---------- Harvest Seasons chart ---------- */
+.hs-filter{ display:flex; gap:6px; margin:2px 0 10px; }
+.hs-filter button{ flex:1; padding:7px 0; border-radius:999px; border:1px solid var(--line); background:#fff; font:600 13px 'Inter',sans-serif; color:#6B6478; }
+.hs-filter button.on{ background:#E2F0CB; border-color:#A9CC7A; color:#3F6E3A; }
+.hs-grid{ --hs-name:124px; position:relative; }
+.hs-row{ display:flex; align-items:center; min-height:34px; border-top:1px dashed #EAE3D6; }
+.hs-row.hs-head{ min-height:20px; border-top:none; }
+.hs-row.live{ background:linear-gradient(90deg, rgba(226,240,203,.55), rgba(226,240,203,0)); border-radius:8px; }
+.hs-name{ flex:0 0 var(--hs-name); display:flex; align-items:center; gap:6px; min-width:0; padding-left:2px; }
+.hs-name > span:last-child{ display:flex; flex-direction:column; min-width:0; line-height:1.15; }
+.hs-name b{ font:600 13px 'Inter',sans-serif; color:#4A4058; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hs-ic{ font-size:17px; width:20px; text-align:center; flex:none; }
+.hs-now{ font:700 10.5px 'Inter',sans-serif; color:#3F7A3A; }
+.hs-soon{ font:600 10.5px 'Inter',sans-serif; color:#B8732E; }
+.hs-later{ font:500 10.5px 'Inter',sans-serif; color:#9A93A6; }
+.hs-track{ position:relative; flex:1; height:16px; }
+.hs-head .hs-track{ height:16px; }
+.hs-m{ position:absolute; top:0; width:calc(100%/12); text-align:center; font:600 10px 'Inter',sans-serif; color:#9A93A6; }
+.hs-m.cur{ color:#C0392B; font-weight:800; }
+.hs-bar{ position:absolute; top:3px; height:10px; border-radius:6px; background:linear-gradient(180deg,#F7D9A8,#EFC07E); box-shadow:inset 0 1px 0 rgba(255,255,255,.6); }
+.hs-peak{ position:absolute; top:3px; height:10px; border-radius:6px; background:linear-gradient(180deg,#F29E5B,#D9732E); }
+.live .hs-bar{ background:linear-gradient(180deg,#CFE8A9,#A9CC7A); }
+.live .hs-peak{ background:linear-gradient(180deg,#8CC266,#5E9E43); }
+.hs-dot{ position:absolute; top:4px; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:#fff; border:2px solid #7A3E9D; box-sizing:border-box; }
+.hs-today{ position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:#C0392B; opacity:.75; border-radius:2px; pointer-events:none; }
+.hs-key{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font:500 11.5px 'Inter',sans-serif; color:#6B6478; }
+.hs-key i{ display:inline-block; vertical-align:-1px; margin-right:5px; }
+.hs-key .k-bar{ width:18px; height:8px; border-radius:4px; background:#EFC07E; }
+.hs-key .k-peak{ width:18px; height:8px; border-radius:4px; background:#D9732E; }
+.hs-key .k-dot{ width:8px; height:8px; border-radius:50%; border:2px solid #7A3E9D; }
+.hs-key .k-today{ width:2px; height:11px; background:#C0392B; }
+.hs-note{ margin-top:6px; font:400 11.5px 'Inter',sans-serif; color:#8A8196; line-height:1.35; }
+.hs-ic{ width:24px !important; height:24px; display:flex; align-items:center; justify-content:center; }
+.hs-ic svg{ width:24px; height:24px; }
+.hs-today{ top:20px !important; }
+.hs-grid{ --hs-name:128px !important; }
+
+/* Harvests buttons in rainbow order, top to bottom */
+#harvestSeasonsToggle{ background:linear-gradient(180deg,#FDEBEB 0%,#F8CACA 48%,#F0A9A9 100%) !important; border:1px solid #D98888 !important; }
+#harvestSeasonsToggle.open{ box-shadow:inset 0 0 0 2px #B5544F, 0 2px 8px rgba(0,0,0,.12) !important; }
+#harvestFruitToggle{ background:linear-gradient(180deg,#FEF1E6 0%,#FBD9BC 48%,#F5C095 100%) !important; border:1px solid #DDA06E !important; }
+#harvestFruitToggle.open{ box-shadow:inset 0 0 0 2px #B8733B, 0 2px 8px rgba(0,0,0,.12) !important; }
+#harvestVegToggle{ background:linear-gradient(180deg,#FEFBE6 0%,#FAF0B8 48%,#F2E290 100%) !important; border:1px solid #D5C46A !important; }
+#harvestVegToggle.open{ box-shadow:inset 0 0 0 2px #A8952E, 0 2px 8px rgba(0,0,0,.12) !important; }
+#harvestChartToggle{ background:linear-gradient(180deg,#EDFAEC 0%,#CDEFCB 48%,#ACE2A9 100%) !important; border:1px solid #86C483 !important; }
+#harvestChartToggle.open{ box-shadow:inset 0 0 0 2px #4F9A4B, 0 2px 8px rgba(0,0,0,.12) !important; }
+#harvestBestToggle{ background:linear-gradient(180deg,#EAF3FD 0%,#C9DEF8 48%,#A6C7F0 100%) !important; border:1px solid #7FA6D6 !important; }
+#harvestBestToggle.open{ box-shadow:inset 0 0 0 2px #4A78B5, 0 2px 8px rgba(0,0,0,.12) !important; }
+#harvestYearToggle{ background:linear-gradient(180deg,#F5EEFD 0%,#E3D3F7 48%,#CFB6EF 100%) !important; border:1px solid #AE92D6 !important; }
+#harvestYearToggle.open{ box-shadow:inset 0 0 0 2px #7E5DB0, 0 2px 8px rgba(0,0,0,.12) !important; }
+
+/* What's in Season — bars with drag dots (like the Shingleback Temp/Basking charts) */
+.hsx{ --hsx-name:118px; position:relative; }
+.hsx-row{ display:flex; align-items:center; min-height:56px; border-bottom:1px solid #E6EFD9; }
+.hsx-row.hsx-head{ min-height:22px; border-bottom:1px solid #D9E6C8; align-items:flex-end; padding-bottom:4px; }
+.hsx-row.live{ background:linear-gradient(90deg, rgba(226,240,203,.6), rgba(226,240,203,0)); }
+.hsx-row.hid{ opacity:.45; }
+.hsx-row.dragging{ background:#F4EEFA; }
+.hsx-name{ flex:0 0 var(--hsx-name); display:flex; align-items:center; gap:6px; min-width:0; cursor:pointer; }
+.hsx-name b{ display:block; font:700 13.5px 'Inter',sans-serif; color:#3B3346; line-height:1.15; }
+.hsx-axis{ position:relative; flex:1; height:16px; margin-right:12px; margin-left:6px; }
+.hsx-axis span{ position:absolute; width:calc(100%/12); text-align:center; font:800 11px 'Inter',sans-serif; color:#8A8196; }
+.hsx-axis span.cur{ color:#C0392B; }
+.hsx-track{ position:relative; flex:1; height:26px; margin-top:16px; margin-right:12px; margin-left:6px; touch-action:none; user-select:none; -webkit-user-select:none;
+  background:repeating-linear-gradient(90deg, transparent 0 calc(100%/12 - 1px), rgba(128,128,128,.13) calc(100%/12 - 1px) calc(100%/12)); }
+.hsx-bar{ position:absolute; z-index:2; top:0; height:26px; border-radius:14px; box-sizing:border-box; border:1px solid rgba(0,0,0,.18);
+  background:color-mix(in srgb, var(--c) 45%, #fff); }
+.hsx-bar.cut-r{ border-top-right-radius:3px; border-bottom-right-radius:3px; border-right-style:dashed; }
+.hsx-bar.cut-l{ border-top-left-radius:3px; border-bottom-left-radius:3px; border-left-style:dashed; }
+.hsx-pk{ position:absolute; z-index:2; top:4px; height:18px; border-radius:9px; background:var(--c); pointer-events:none; }
+.hsx-lab{ position:absolute; top:-17px; transform:translateX(-50%); font:800 11px 'Inter',sans-serif; color:#3B3346; white-space:nowrap; pointer-events:none; }
+.hsx-h{ position:absolute; top:13px; width:22px; height:22px; margin-left:-7px; transform:translate(-50%,-50%); border-radius:50%; background:#fff;
+  border:3px solid var(--c); box-sizing:border-box; box-shadow:0 1px 4px rgba(0,0,0,.35); cursor:ew-resize; z-index:3; display:flex; align-items:center; justify-content:center; }
+.hsx-h[data-h=b]{ margin-left:7px; }
+.hsx-h::before{ content:""; width:2.5px; height:10px; border-radius:2px; background:#6B6478; opacity:.6; }
+.dragging .hsx-h{ transform:translate(-50%,-50%) scale(1.15); }
+.dragging .hsx-lab{ color:#7A3E9D; }
+body:not(.edit-unlocked) .hsx-h{ opacity:.55; box-shadow:none; }
+.hsx-none{ position:absolute; left:4px; top:5px; font:600 11px 'Inter',sans-serif; color:#9A93A6; }
+.hsx-today{ position:absolute; z-index:1; top:24px; margin-left:-1px; bottom:0; width:2px; margin-left:-1px; background:#C0392B; opacity:.55; pointer-events:none; }
+.hsx-menu{ display:flex; gap:8px; padding:8px 0 10px var(--hsx-name); border-bottom:1px solid #E6EFD9; }
+.hsx-menu button{ font:600 12px 'Inter',sans-serif; border-radius:999px; padding:6px 12px; background:#fff; color:#7A3E9D; border:1px solid #B79AD6; cursor:pointer; }
+.hsx-menu button[data-act=hide]{ color:#A0453A; border-color:#E2B9B2; }
+.hs-showhid{ display:block; margin:8px auto 0; background:none; border:none; font:600 12px 'Inter',sans-serif; color:#7A3E9D; text-decoration:underline; cursor:pointer; }
+.hs-pen{ font-size:10px; }
+.hs-lockhint.flash{ animation:hsFlash .9s; }
+@keyframes hsFlash{ 0%,100%{ color:#8A8196; } 30%{ color:#7A3E9D; } }
+
+.hs-filter{ gap:5px !important; }
+.hs-filter button{ padding:7px 2px !important; font-size:12.5px !important; white-space:nowrap; }
+
+/* Settings sections: same cream style as Home "By Month" (icons kept) */
+#settingsList .sx-item{ --c:#F6F0E2; --e:#DCCFB4; }
+#settingsList .sx-item .sx-b{ background:linear-gradient(180deg,#FCFAF4 0%,#F6F0E2 48%,#EFE6D2 100%) !important; border:1px solid #DCCFB4 !important; border-radius:14px !important;
+  box-shadow:0 1px 2px rgba(90,70,110,.06), 0 6px 16px rgba(90,70,110,.07) !important; padding:6px 12px !important; gap:9px !important; transition:transform .08s, filter .08s; }
+#settingsList .sx-item .sx-b:active{ transform:translateY(1px); filter:brightness(.97); box-shadow:0 1px 2px rgba(90,70,110,.06) !important; }
+#settingsList .sx-item.open .sx-b{ box-shadow:inset 0 0 0 2px #A8916A, 0 2px 8px rgba(0,0,0,.12) !important; border-radius:14px 14px 0 0 !important; }
+#settingsList .sx-item .sx-b .ic{ width:36px !important; height:36px !important; border-radius:10px !important;
+  background:rgba(255,255,255,.35) linear-gradient(160deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.35) 45%, rgba(0,0,0,.06) 100%) !important; border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 3px 0 rgba(0,0,0,.14), 0 5px 10px rgba(60,40,30,.18), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,0,0,.08) !important; }
+#settingsList .sx-item .sx-b b{ font:600 16.5px 'Inter',sans-serif !important; color:var(--ink) !important; letter-spacing:0 !important; }
+#settingsList .sx-item .sx-b small{ font:500 12px 'Inter',sans-serif !important; color:#8A7A5C !important; }
+#settingsList .sx-item .sx-b .ch{ background:rgba(255,255,255,.7) !important; color:#A8916A !important; box-shadow:none !important; border:1px solid #DCCFB4; }
+#settingsList .sx-item .sx-body{ border:1px solid #DCCFB4 !important; border-top:none !important; box-shadow:0 6px 16px rgba(90,70,110,.07) !important; border-radius:0 0 14px 14px !important; }
+#settingsList{ display:flex; flex-direction:column; gap:7px !important; }
+#settingsList .sx-item{ margin:0 !important; }
+#settingsList .sx-item .sx-body{ margin-bottom:0 !important; }
+.home-tab-icon .hat-ic{width:1.5em;height:1.5em;display:block;overflow:visible}
+
+/* ===== One button style for Home and Garden Beds (icon tile on the left, compact),
+   colored in color-chart order: red → orange → yellow → lime → green → teal → blue → indigo → purple.
+   The Biodynamic Calendar keeps its night-sky look. ===== */
+.home-tabs-card .home-tab-btn:not(.tab-calendar):not(#_z):not(#_y), #tab-beds .bg-grid6 > button:not(#_z):not(#_y){
+  display:flex !important; align-items:center !important; justify-content:flex-start !important; gap:9px !important;
+  min-height:50px !important; padding:6px 10px !important; border-radius:14px !important; text-align:left !important;
+  background:linear-gradient(180deg,var(--rt) 0%,var(--rm) 48%,var(--rb) 100%) !important; border:1px solid var(--re) !important;
+  box-shadow:0 1px 2px rgba(90,70,110,.06), 0 6px 16px rgba(90,70,110,.07) !important; color:#222 !important; transition:transform .08s, filter .08s; }
+.home-tabs-card .home-tab-btn:not(.tab-calendar):not(#_z):not(#_y):active, #tab-beds .bg-grid6 > button:not(#_z):not(#_y):active{ transform:translateY(1px); filter:brightness(.97); }
+.home-tabs-card .home-tab-btn:not(.tab-calendar):not(#_z):not(#_y).active, #tab-beds .bg-grid6 > button:not(#_z):not(#_y)[aria-expanded="true"]{ box-shadow:inset 0 0 0 2px var(--ra), 0 2px 8px rgba(0,0,0,.12) !important; }
+.home-tabs-card .home-tab-btn.tab-calendar{ min-height:50px !important; padding:6px 10px !important; gap:9px !important; }
+.home-tabs-card .home-tab-btn .home-tab-icon, #tab-beds .bg-grid6 .gb-ic{
+  flex:none !important; width:34px !important; height:34px !important; border-radius:10px !important; display:flex !important; align-items:center !important; justify-content:center !important;
+  font-size:20px !important; line-height:1 !important; margin:0 !important;
+  background:rgba(255,255,255,.35) linear-gradient(160deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.35) 45%, rgba(0,0,0,.06) 100%) !important; border:1px solid rgba(255,255,255,.8) !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.14), 0 5px 10px rgba(60,40,30,.18), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,0,0,.08) !important; }
+.home-tabs-card .home-tab-btn > span:not(.home-tab-icon), #tab-beds .bg-grid6 .gb-tx{ font:600 14.5px/1.2 'Inter',sans-serif !important; color:#222 !important; letter-spacing:0 !important; }
+.home-tabs-card .home-tab-btn.tab-calendar > span:not(.home-tab-icon){ color:#fff !important; }
+#tab-beds .bg-grid6 .gb-tx i{ font:500 13px 'Inter',sans-serif !important; color:#6B6478 !important; }
+/* Garden Beds: 2 per row like Home, so the names fit without squeezing */
+#tab-beds .bg-grid6{ grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:8px !important; }
+.home-tabs-card .home-tab-btn.tab-almanac{ --rt:#FDEBEB;--rm:#F8CACA;--rb:#F0A9A9;--re:#D98888;--ra:#B5544F; }
+.home-tabs-card .home-tab-btn.tab-journal{ --rt:#FEF1E6;--rm:#FBD9BC;--rb:#F5C095;--re:#DDA06E;--ra:#B8733B; }
+.home-tabs-card .home-tab-btn.tab-rain{ --rt:#FEFBE6;--rm:#FAF0B8;--rb:#F2E290;--re:#D5C46A;--ra:#A8952E; }
+.home-tabs-card .home-tab-btn.tab-germtemp{ --rt:#F4FBE6;--rm:#E2F3BE;--rb:#CDE89A;--re:#A6C86E;--ra:#78983A; }
+.home-tabs-card .home-tab-btn.tab-germination{ --rt:#EDFAEC;--rm:#CDEFCB;--rb:#ACE2A9;--re:#86C483;--ra:#4F9A4B; }
+.home-tabs-card .home-tab-btn.tab-fert{ --rt:#E8F8F6;--rm:#C4EEE8;--rb:#9EE0D6;--re:#6FC0B4;--ra:#3E8F84; }
+.home-tabs-card .home-tab-btn.tab-opc{ --rt:#EAF3FD;--rm:#C9DEF8;--rb:#A6C7F0;--re:#7FA6D6;--ra:#4A78B5; }
+.home-tabs-card .home-tab-btn.tab-compare{ --rt:#EEEFFD;--rm:#D5D8F7;--rb:#B9BEEF;--re:#8F95D6;--ra:#5B62B0; }
+.home-tabs-card .home-tab-btn.tab-reorder{ --rt:#F5EEFD;--rm:#E3D3F7;--rb:#CFB6EF;--re:#AE92D6;--ra:#7E5DB0; }
+#tab-beds .bg-grid6 > #bgSumHead{ --rt:#FDEBEB;--rm:#F8CACA;--rb:#F0A9A9;--re:#D98888;--ra:#B5544F; }
+#tab-beds .bg-grid6 > #bgAllBtn{ --rt:#FEF1E6;--rm:#FBD9BC;--rb:#F5C095;--re:#DDA06E;--ra:#B8733B; }
+#tab-beds .bg-grid6 > #bgLogBtn{ --rt:#FEFBE6;--rm:#FAF0B8;--rb:#F2E290;--re:#D5C46A;--ra:#A8952E; }
+#tab-beds .bg-grid6 > #bgSizeHead{ --rt:#EDFAEC;--rm:#CDEFCB;--rb:#ACE2A9;--re:#86C483;--ra:#4F9A4B; }
+#tab-beds .bg-grid6 > #bgNewHead{ --rt:#EAF3FD;--rm:#C9DEF8;--rb:#A6C7F0;--re:#7FA6D6;--ra:#4A78B5; }
+#tab-beds .bg-grid6 > #bgSaveBtn{ --rt:#F5EEFD;--rm:#E3D3F7;--rb:#CFB6EF;--re:#AE92D6;--ra:#7E5DB0; }
 </style>
 </head>
 <body>
@@ -4828,7 +4976,7 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
           <button type="button" class="home-tab-btn tab-germination" data-hometab="germination"><span class="home-tab-icon">🌱</span><span>Germination Report</span></button>
           <button type="button" class="home-tab-btn tab-fert" data-hometab="fert"><span class="home-tab-icon">🧪</span><span>Fertilizer Log</span></button>
           <button type="button" class="home-tab-btn tab-opc" data-hometab="opc"><span class="home-tab-icon">🐞</span><span>Organic Pest Control Log</span></button>
-          <button type="button" class="home-tab-btn tab-compare" id="compareBtn"><span class="home-tab-icon">🍆</span><span>Compare Seasons</span></button>
+          <button type="button" class="home-tab-btn tab-compare" id="compareBtn"><span class="home-tab-icon"><svg viewBox="0 0 100 100" aria-hidden="true" class="hat-ic"><defs><filter id="hcsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#3b2a1a" flood-opacity=".33"/></filter><radialGradient id="hchi" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="hcst" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#FBE3A6"/><stop offset=".7" stop-color="#E7C072"/><stop offset="1" stop-color="#C79A48"/></radialGradient></defs><g filter="url(#hcsh)"><ellipse cx="50" cy="64" rx="44" ry="18" fill="url(#hcst)" stroke="#9C7430" stroke-width="1.6"/><path d="M28 62 C28 36 38 26 50 26 C62 26 72 36 72 62 Z" fill="url(#hcst)" stroke="#9C7430" stroke-width="1.6"/><path d="M28.6 54 C40 60 60 60 71.4 54 L72 62 C60 67 40 67 28 62Z" fill="#4D96FF" stroke="#2F67B8" stroke-width="1.2"/><ellipse cx="66" cy="52" rx="3" ry="6" fill="#FF6FA5" stroke="#C2386E" stroke-width=".7" transform="rotate(0 66 58)"/><ellipse cx="66" cy="52" rx="3" ry="6" fill="#FF6FA5" stroke="#C2386E" stroke-width=".7" transform="rotate(60 66 58)"/><ellipse cx="66" cy="52" rx="3" ry="6" fill="#FF6FA5" stroke="#C2386E" stroke-width=".7" transform="rotate(120 66 58)"/><ellipse cx="66" cy="52" rx="3" ry="6" fill="#FF6FA5" stroke="#C2386E" stroke-width=".7" transform="rotate(180 66 58)"/><ellipse cx="66" cy="52" rx="3" ry="6" fill="#FF6FA5" stroke="#C2386E" stroke-width=".7" transform="rotate(240 66 58)"/><ellipse cx="66" cy="52" rx="3" ry="6" fill="#FF6FA5" stroke="#C2386E" stroke-width=".7" transform="rotate(300 66 58)"/><circle cx="66" cy="58" r="3.2" fill="#FFD24A"/><path d="M36 38 C40 33 46 31 50 31" stroke="#fff" stroke-width="2.5" opacity=".55" fill="none" stroke-linecap="round"/></g></svg></span><span>Compare Seasons</span></button>
           <button type="button" class="home-tab-btn tab-reorder" data-hometab="reorder"><span class="home-tab-icon">🛒</span><span>Seeds to Reorder</span></button>
         </div>
         <div id="almanacBody" class="home-tab-body" style="display:none;">
@@ -5183,8 +5331,17 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
 
     <section class="tab-panel" id="tab-fruits">
       <h2 class="section-title">Harvests</h2>
-      <div class="sub">Log what you harvest, as you go</div>
       <div class="away-note" id="awayNoteHarvest" hidden></div>
+
+      <div class="legend-card">
+        <button type="button" id="harvestSeasonsToggle" class="rain-toggle">
+          <span class="legend-title" style="margin-bottom:0;">What's in Season</span>
+          <span class="rain-toggle-right">
+            <span id="harvestSeasonsChevron" class="rain-chevron">▾</span>
+          </span>
+        </button>
+        <div id="harvestSeasonsBody" style="display:none; margin-top:10px;"></div>
+      </div>
 
       <div class="legend-card">
         <button type="button" id="harvestFruitToggle" class="rain-toggle">
@@ -5358,7 +5515,7 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
       </div>
     </section>
     <div class="foot-set"><button type="button" id="footSettingsBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" class="set-gear"><g filter="url(#sgbsh)"><path d="M41.23 21.31L36.55 6.01A46 46 0 0 1 63.45 6.01L58.77 21.31A30 30 0 0 0 41.23 21.31Z" fill="url(#sgbt0)" stroke="#993639" stroke-width="1.2" stroke-linejoin="round"/><path d="M64.08 23.51L71.60 9.38A46 46 0 0 1 90.62 28.40L76.49 35.92A30 30 0 0 0 64.08 23.51Z" fill="url(#sgbt1)" stroke="#995F28" stroke-width="1.2" stroke-linejoin="round"/><path d="M78.69 41.23L93.99 36.55A46 46 0 0 1 93.99 63.45L78.69 58.77A30 30 0 0 0 78.69 41.23Z" fill="url(#sgbt2)" stroke="#998224" stroke-width="1.2" stroke-linejoin="round"/><path d="M76.49 64.08L90.62 71.60A46 46 0 0 1 71.60 90.62L64.08 76.49A30 30 0 0 0 76.49 64.08Z" fill="url(#sgbt3)" stroke="#407947" stroke-width="1.2" stroke-linejoin="round"/><path d="M58.77 78.69L63.45 93.99A46 46 0 0 1 36.55 93.99L41.23 78.69A30 30 0 0 0 58.77 78.69Z" fill="url(#sgbt4)" stroke="#2E5A99" stroke-width="1.2" stroke-linejoin="round"/><path d="M35.92 76.49L28.40 90.62A46 46 0 0 1 9.38 71.60L23.51 64.08A30 30 0 0 0 35.92 76.49Z" fill="url(#sgbt5)" stroke="#5D3789" stroke-width="1.2" stroke-linejoin="round"/><path d="M21.31 58.77L6.01 63.45A46 46 0 0 1 6.01 36.55L21.31 41.23A30 30 0 0 0 21.31 58.77Z" fill="url(#sgbt6)" stroke="#90366C" stroke-width="1.2" stroke-linejoin="round"/><path d="M23.51 35.92L9.38 28.40A46 46 0 0 1 28.40 9.38L35.92 23.51A30 30 0 0 0 23.51 35.92Z" fill="url(#sgbt7)" stroke="#994935" stroke-width="1.2" stroke-linejoin="round"/><path d="M42.73 32.45L36.99 18.59A34 34 0 0 1 63.01 18.59L57.27 32.45A19 19 0 0 0 42.73 32.45Z" fill="url(#sgbt0)"/><path d="M57.27 32.45L63.01 18.59A34 34 0 0 1 81.41 36.99L67.55 42.73A19 19 0 0 0 57.27 32.45Z" fill="url(#sgbt1)"/><path d="M67.55 42.73L81.41 36.99A34 34 0 0 1 81.41 63.01L67.55 57.27A19 19 0 0 0 67.55 42.73Z" fill="url(#sgbt2)"/><path d="M67.55 57.27L81.41 63.01A34 34 0 0 1 63.01 81.41L57.27 67.55A19 19 0 0 0 67.55 57.27Z" fill="url(#sgbt3)"/><path d="M57.27 67.55L63.01 81.41A34 34 0 0 1 36.99 81.41L42.73 67.55A19 19 0 0 0 57.27 67.55Z" fill="url(#sgbt4)"/><path d="M42.73 67.55L36.99 81.41A34 34 0 0 1 18.59 63.01L32.45 57.27A19 19 0 0 0 42.73 67.55Z" fill="url(#sgbt5)"/><path d="M32.45 57.27L18.59 63.01A34 34 0 0 1 18.59 36.99L32.45 42.73A19 19 0 0 0 32.45 57.27Z" fill="url(#sgbt6)"/><path d="M32.45 42.73L18.59 36.99A34 34 0 0 1 36.99 18.59L42.73 32.45A19 19 0 0 0 32.45 42.73Z" fill="url(#sgbt7)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#00000030" stroke-width="1.2"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(0 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(30 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(60 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(90 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(120 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(150 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(180 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(210 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(240 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(270 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(300 50 50)"/><ellipse cx="50" cy="38" rx="3.6" ry="7" fill="#FFC93C" stroke="#D99A00" stroke-width=".8" transform="rotate(330 50 50)"/><circle cx="50" cy="50" r="8.5" fill="url(#sgbc)"/><circle cx="54.0" cy="50.0" r=".9" fill="#2A1808"/><circle cx="52.0" cy="53.5" r=".9" fill="#2A1808"/><circle cx="48.0" cy="53.5" r=".9" fill="#2A1808"/><circle cx="46.0" cy="50.0" r=".9" fill="#2A1808"/><circle cx="48.0" cy="46.5" r=".9" fill="#2A1808"/><circle cx="52.0" cy="46.6" r=".9" fill="#2A1808"/><circle cx="50" cy="50" r="46" fill="url(#sgbhi)"/></g></svg></button></div>
-    <div class="app-footer">© 2026 Thor · v2026.12.11-303</div>
+    <div class="app-footer">© 2026 Thor · v2026.12.11-310</div>
   </main>
 
   <nav class="tabbar">
@@ -7925,9 +8082,47 @@ function coldErrText(e){
   return `Couldn't reach the weather service: ${(e && e.message) || "check your connection and try again."}`;
 }
 
+// Night lows from the National Weather Service (weather.gov) — the official US
+// forecast for the ~1.5-mile grid square that holds the garden. Each "night"
+// period (Tonight, Saturday Night, …) carries that night's low.
+let coldForecastSrc = "";
+let NWS_POINT = null;   // { key:"lat,lon", forecast:url }
+async function nwsNightLows(){
+  await GARDEN_LOC_READY;
+  const lat = (+COLD_LAT).toFixed(4), lon = (+COLD_LON).toFixed(4), key = lat + "," + lon;
+  const get = async url => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
+    try{ const r = await fetch(url, { signal: c.signal, headers:{ Accept:"application/geo+json" } }); if(!r.ok) throw new Error("weather.gov " + r.status); return await r.json(); }
+    finally{ clearTimeout(t); }
+  };
+  if(!NWS_POINT || NWS_POINT.key !== key){
+    const pt = await get(`https://api.weather.gov/points/${lat},${lon}`);
+    const url = pt && pt.properties && pt.properties.forecast; if(!url) throw new Error("weather.gov: no forecast for this spot");
+    NWS_POINT = { key, forecast: url };
+  }
+  const fc = await get(NWS_POINT.forecast);
+  const per = (fc && fc.properties && fc.properties.periods) || [];
+  const out = [];
+  per.filter(x => x && x.isDaytime === false && Number.isFinite(+x.temperature)).forEach(x => {
+    const low = x.temperatureUnit === "C" ? Math.round(x.temperature * 9 / 5 + 32) : +x.temperature;
+    const date = String(x.startTime || "").slice(0, 10);
+    if(+String(x.startTime || "").slice(11, 13) < 12) return;   // skip the "Overnight" leftover when checked after midnight; the next real night follows
+    if(date && !out.some(o => o.date === date)) out.push({ date, low });
+  });
+  if(!out.length) throw new Error("weather.gov: no night lows");
+  return out;
+}
 async function coldLoadForecast(force){
   if(coldForecastCache && !force) return coldForecastCache;
   const today = fertTodayISO();
+  try{
+    const n = await nwsNightLows();
+    coldForecastCache = n.filter(x => x.date >= today).slice(0, 7);
+    coldForecastSrc = "National Weather Service";
+    coldForecastAt = Date.now();
+    return coldForecastCache;
+  }catch(e){ /* weather.gov unreachable — fall back to Open-Meteo below */ }
+  coldForecastSrc = "Open-Meteo";
   // A day's low is reached around dawn, so the low for the night that
   // starts on day D is the next day's daily minimum.
   const lows = await coldFetchLows(today, coldAddDays(today, 7));
@@ -8014,7 +8209,7 @@ async function renderColdForecast(){
     el.innerHTML = `<div class="cold-fc">${fc.map(x => {
       const cls = x.low <= 32 ? " freeze" : x.low <= coldThreshold ? " cold" : "";
       return `<div class="cold-fc-d${cls}">${dow(x.date)}<b>${Math.round(x.low)}°</b></div>`;
-    }).join("")}</div><div class="backup-status" style="margin-top:6px;">${anyCold ? "Shaded nights are at or below your cold line." : `No nights at or below ${coldThreshold}°F this week.`}</div>`;
+    }).join("")}</div><div class="backup-status" style="margin-top:6px;">${anyCold ? "Shaded nights are at or below your cold line." : `No nights at or below ${coldThreshold}°F this week.`}</div>${coldForecastSrc ? `<div class="backup-status" style="margin-top:2px;opacity:.75;">Forecast: ${coldForecastSrc}</div>` : ""}`;
   }catch(e){
     el.innerHTML = `<div class="backup-status">${fertEsc(coldErrText(e))}</div>`;
   }
@@ -9388,6 +9583,248 @@ function hchartParseDate(iso){
 // Pulls every logged harvest across every season (not just the one currently
 // being viewed), so "what time of year do I harvest X" reflects the crop's
 // full history rather than resetting each time the season changes.
+
+
+
+/* ---------- What's in Season (Harvests tab) — built from YOUR garden ----------
+   Fruits: only the fruits you grow (Fruit Trees list) or have harvested.
+     Solid = months you logged a harvest or marked a tree 🍊 Ripe (all years).
+     Dotted = typical Tampa Bay season, shown only until you have your own records.
+   Vegetables & herbs: only crops on your crop cards this season.
+     Light bar = expected harvest from YOUR planting windows + each crop's days
+     to maturity. Solid = months you actually logged a harvest.
+   Months run from this month forward; a line marks today. */
+const HS_FRUIT = [
+  // [name, typical [start,end] months, match]
+  ["Mango",[5,9],/mango/i], ["Avocado",[7,1],/avocado/i], ["Starfruit",[8,1],/star ?fruit|carambola/i],
+  ["Loquat",[1,4],/loquat/i], ["Persimmon",[9,11],/persimmon/i], ["Mandarin",[11,1],/mandarin|tangerine|sugar belle/i],
+  ["Kumquat",[11,3],/kumquat/i], ["Calamondin",[11,3],/calamondin|calamodin/i], ["Lemon",[11,3],/lemon/i],
+  ["Grapefruit",[11,4],/grapefruit/i], ["Orange",[3,6],/orange|valencia/i], ["Lychee",[5,6],/lychee|litchi/i],
+  ["Longan",[7,9],/longan/i], ["Peach",[4,5],/peach|nectarine/i], ["June plum",[10,1],/june ?plum|ambarella/i],
+  ["Plum",[5,6],/plum/i], ["Mulberry",[3,6],/mulberr/i], ["Jaboticaba",[3,9],/jaboticaba/i],
+  ["Dragon fruit",[6,11],/dragon/i], ["Jujube",[8,10],/jujube/i], ["Sapodilla",[1,5],/sapodilla/i],
+  ["Papaya",[1,12],/papaya/i], ["Banana",[1,12],/banana|plantain/i], ["Fig",[6,9],/\bfig/i],
+  ["Passion fruit",[7,12],/passion/i], ["Guava",[7,10],/guava/i], ["Strawberries",[12,4],/strawberr/i], ["Blueberries",[4,6],/blueberr/i]
+];
+const HS_ART = { "Mango":"mango","Avocado":"avocado","Starfruit":"starfruit","Mandarin":"orange","Kumquat":"orange","Calamondin":"orange","Grapefruit":"orange","Orange":"orange","Banana":"banana","Strawberries":"strawberry" };
+let HS_FILTER = "fruit", HS_OPEN = null, HS_SHOW_HIDDEN = false;
+const HS_EDIT_KEY = "harvestSeasonEdits";   // synced: {crops:{"fruit:mango":{months:[..],peak:[..]}}, hidden:[keys]}
+async function hsLoadEdits(){
+  let v = null; try{ const r = await window.storage.get(HS_EDIT_KEY, false); v = r && r.value ? JSON.parse(r.value) : null; }catch(e){}
+  const E = { crops:(v&&v.crops)||{}, hidden:(v&&v.hidden)||[], seed:(v&&v.seed)||0 };
+  if(E.seed < 1){   // one time: Pomegranate starts hidden (bring it back with "Show hidden")
+    if(!E.hidden.includes("fruit:pomegranate")) E.hidden.push("fruit:pomegranate");
+    E.seed = 1; await hsSaveEdits(E);
+  }
+  return E;
+}
+async function hsSaveEdits(E){ try{ await window.storage.set(HS_EDIT_KEY, JSON.stringify(E), false); }catch(e){} }
+function hsCanEdit(){ return (typeof GLOBAL_UNLOCK !== "undefined" && GLOBAL_UNLOCK) && !(typeof READ_ONLY !== "undefined" && READ_ONLY); }
+function hsMonthsIn(range){ const out = []; let m = range[0]; for(let i=0;i<12;i++){ out.push(m); if(m === range[1]) break; m = m % 12 + 1; } return out; }
+function hsFruitKind(name){
+  const n = String(name || "");
+  const hit = HS_FRUIT.find(f => f[2].test(n));
+  if(hit) return hit[0];
+  const c = n.split(/\s+[—–-]\s+|\s*\(|\s+by\s+/i)[0].trim();
+  return c ? c.charAt(0).toUpperCase() + c.slice(1) : "";
+}
+function hsIconFor(name, slug){
+  try{ if(window.wcArt){ const a = window.wcArt(slug || "", name, false); if(a) return a; } }catch(e){}
+  try{ const k = HS_ART[name]; if(k && window.wcArtByKey){ const a = window.wcArtByKey(k, false); if(a) return a; } }catch(e){}
+  try{ if(window.__orchIconFor){ const a = window.__orchIconFor(name); if(a && a !== "🌳") return a; } }catch(e){}
+  return "🌱";
+}
+// Expected harvest months for one crop card, from its planting windows + days to maturity.
+function hsExpectedMonths(crop, bloom){
+  const g = typeof GERM_TEMP_DATA !== "undefined" ? GERM_TEMP_DATA[crop.slug] : null;
+  if(!g || !g.dtm) return [];
+  const longPick = /tomato|pepper|eggplant|cucumber|squash|bean|pea|okra|melon|luffa|strawberr|basil|parsley|cilantro|dill|leafy|lettuce|spinach|kale|chard/.test(crop.slug) ? 60 : 21;
+  const keep = bloom || longPick;   // flowers keep blooming ~3 months
+  const months = new Set(), Y = 2025;
+  (crop.dates || []).forEach(set => {
+    const tasks = (set || []).filter(t => t && t.m);
+    let plant = tasks.filter(t => /transplant/i.test(t.a));
+    let shift = 0;
+    if(!plant.length){ plant = tasks.filter(t => /direct|^start$|sow|plant/i.test(t.a) && !/indoor|seeds/i.test(t.a)); }
+    if(!plant.length){ plant = tasks.filter(t => /start/i.test(t.a)); shift = 42; }   // seeds started indoors: ~6 weeks to transplant
+    plant.forEach(t => {
+      const a = new Date(Y, t.m - 1, t.d || 1), b = new Date(Y, (t.m2 || t.m) - 1, t.d2 || t.d || 1);
+      const from = new Date(a.getTime() + (shift + g.dtm[0]) * 864e5), to = new Date(b.getTime() + (shift + g.dtm[1] + keep) * 864e5);
+      for(let d = new Date(from); d <= to; d.setDate(d.getDate() + 7)) months.add(d.getMonth() + 1);
+      months.add(to.getMonth() + 1);
+    });
+  });
+  return [...months];
+}
+async function renderHarvestSeasons(){
+  const host = document.getElementById("harvestSeasonsBody"); if(!host) return;
+  const now = new Date(), m0 = now.getMonth() + 1, dayFrac = (now.getDate() - 1) / new Date(now.getFullYear(), m0, 0).getDate();
+  const order = Array.from({length:12}, (_, i) => (m0 - 1 + i) % 12 + 1);
+  const col = m => order.indexOf(m);
+  const MN = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+  const mon = iso => +String(iso || "").slice(5, 7) || 0;
+  let logs = [], trees = [];
+  try{ logs = await getAllHarvestEntries(); }catch(e){}
+  try{ const r = await window.storage.get("fruitTrees", false); trees = r && r.value ? (JSON.parse(r.value) || []) : []; }catch(e){}
+  const rows = [];
+  // ---- fruits: your trees + anything you've logged as a fruit harvest
+  if(HS_FILTER === "fruit"){
+    const F = {};
+    const add = (kind, m) => { if(!kind) return; const f = F[kind] || (F[kind] = { picked:{}, trees:0 }); if(m) f.picked[m] = (f.picked[m] || 0) + 1; };
+    trees.forEach(t => { const k = hsFruitKind(t.name); add(k); F[k].trees++; (t.events || []).filter(e => e.stage === "ripe").forEach(e => add(k, mon(e.date))); });
+    logs.filter(e => e.kind === "fruit").forEach(e => add(hsFruitKind(e.fruit), mon(e.date)));
+    Object.entries(F).forEach(([name, f]) => {
+      const picked = Object.keys(f.picked).map(Number);
+      const typ = HS_FRUIT.find(x => x[0] === name);
+      rows.push({ name, kind:"fruit", icon: hsIconFor(name), picked, pickedN: f.picked, expected: [], typical: picked.length ? [] : (typ ? hsMonthsIn(typ[1]) : []), trees: f.trees });
+    });
+  }
+  // ---- vegetables, herbs or flowers: your crop cards this season + anything you've logged
+  if(HS_FILTER !== "fruit"){
+    const D = (SEASONS[activeSeason] || {}).data || {};
+    const V = {};
+    [["veg", D.vegetables], ["herb", D.herbs], ["flower", D.flowers]].forEach(([g, list]) => (list || []).forEach(c => {
+      V[c.name.toLowerCase()] = { name:c.name, slug:c.slug, group:g, expected: hsExpectedMonths(c, g === "flower" ? 90 : 0), picked:{} }; }));
+    logs.filter(e => e.kind !== "fruit").forEach(e => {
+      const n = String(e.fruit || "").toLowerCase(); if(!n) return;
+      const key = Object.keys(V).find(k => n.includes(k.replace(/s$/, "")) || k.includes(n.replace(/s$/, ""))) || n;
+      const v = V[key] || (V[key] = { name: e.fruit, slug:"", group:"veg", expected:[], picked:{} });
+      const m = mon(e.date); if(m) v.picked[m] = (v.picked[m] || 0) + 1;
+    });
+    Object.values(V).forEach(v => { if(v.group !== HS_FILTER) return; const picked = Object.keys(v.picked).map(Number); if(!v.expected.length && !picked.length) return;
+      rows.push({ name:v.name, kind:v.group, icon: hsIconFor(v.name, v.slug), picked, pickedN: v.picked, expected: v.expected, typical: [] }); });
+  }
+  const E = await hsLoadEdits();
+  rows.forEach(r => {
+    r.key = r.kind + ":" + r.name.toLowerCase();
+    const ed = E.crops[r.key];
+    r.auto = [...new Set([...r.expected, ...r.typical, ...r.picked])];
+    r.mine = ed ? (ed.months || []) : null; r.minePk = ed ? (ed.peak || []) : [];
+    if(ed){ r.expected = []; r.typical = []; }
+    r.hidden = E.hidden.includes(r.key);
+  });
+  const hiddenN = rows.filter(r => r.hidden).length;
+  for(let i = rows.length - 1; i >= 0; i--) if(rows[i].hidden && !HS_SHOW_HIDDEN) rows.splice(i, 1);
+  const MF = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const arc = (a, b) => { const o = []; let m = a; for(let k = 0; k < 12; k++){ o.push(m); if(m === b) break; m = m % 12 + 1; } return o; };
+  const toArc = ms => {   // smallest wrap-around span covering the months
+    if(!ms.length) return null;
+    const s = new Set(ms); if(s.size === 12) return [1, 12];
+    let best = null;
+    for(let m = 1; m <= 12; m++){ if(s.has(m) || !s.has(m % 12 + 1)) continue; let g = 0, x = m; while(!s.has(x) && g < 12){ g++; x = (x + 10) % 12 + 1; } if(!best || g > best.g) best = { g, start: m % 12 + 1 }; }
+    const start = best.start; let end = start; for(let k = 0, x = start; k < 12; k++, x = x % 12 + 1) if(s.has(x)) end = x;
+    return [start, end];
+  };
+  rows.forEach(r => {
+    const ar = r.mine ? toArc(r.mine) : toArc(r.auto);
+    r.a = ar ? ar[0] : null; r.b = ar ? ar[1] : null;
+    r.pk = r.mine ? r.minePk : r.picked;            // dark = peak you set, or months you actually picked
+    const span = ar ? arc(r.a, r.b) : [];
+    r.inNow = span.includes(m0);
+    r.startsIn = r.inNow ? 0 : span.length ? Math.min(...span.map(m => (m - m0 + 12) % 12)) : 99;
+  });
+  rows.sort((a, b) => a.startsIn - b.startsIn || a.name.localeCompare(b.name));
+  // unwrapped columns on the rolling 12-month axis (this month = column 0)
+  const unw = (a, b) => { const s = col(a); let e = col(b); if(e < s) e += 12; return [s, e]; };
+  const barHTML = (r) => {
+    if(r.a == null) return `<span class="hsx-none">No dates yet — ${hsCanEdit() ? "tap to add" : "log a harvest"}</span>`;
+    const [s, e] = unw(r.a, r.b), pieces = e > 11 ? [[s, 11], [0, e - 12]] : [[s, e]];
+    const span = arc(r.a, r.b), pk = r.pk.filter(m => span.includes(m)).map(col).sort((x,y)=>x-y)
+      .reduce((R, c) => { const l = R[R.length-1]; if(l && c === l[1] + 1) l[1] = c; else R.push([c, c]); return R; }, []);
+    const main = pieces[0][1] - pieces[0][0] >= (pieces[1] ? pieces[1][1] - pieces[1][0] : -1) ? pieces[0] : pieces[1];
+    const lab = r.a === r.b ? MF[r.a-1] : `${MF[r.a-1]} – ${MF[r.b-1]}`;
+    const bc = hsColor(r.name, r.kind);
+    return pieces.map(([x, y], i) => `<span class="hsx-bar${pieces.length > 1 ? (i ? " cut-l" : " cut-r") : ""}" style="left:${x/12*100}%;width:${(y-x+1)/12*100}%;--c:${bc}"></span>`).join("")
+      + pk.map(([x, y]) => `<span class="hsx-pk" style="left:${x/12*100}%;width:${(y-x+1)/12*100}%;--c:${bc}"></span>`).join("")
+      + `<span class="hsx-lab" style="left:${(main[0] + main[1] + 1) / 24 * 100}%">${lab}</span>`
+      + `<span class="hsx-h" data-h="a" style="left:${s/12*100}%;--c:${bc}"></span><span class="hsx-h" data-h="b" style="left:${((e % 12) + 1)/12*100}%;--c:${bc}"></span>`;
+  };
+  host.innerHTML = `
+    <div class="hs-filter">${[["fruit","Fruits"],["veg","Vegetables"],["herb","Herbs"],["flower","Flowers"]].map(([k,l]) => `<button type="button" data-hs="${k}" class="${HS_FILTER===k?"on":""}">${l}</button>`).join("")}</div>
+    ${rows.length ? `<div class="hsx">
+      <div class="hsx-row hsx-head"><span class="hsx-name"></span><span class="hsx-axis">${order.map((m,i) => `<span class="${i===0?"cur":""}" style="left:${i/12*100}%">${MF[m-1].charAt(0)}</span>`).join("")}</span></div>
+      ${rows.map(r => `<div class="hsx-row${r.inNow ? " live" : ""}${r.hidden ? " hid" : ""}" data-k="${fertEsc(r.key)}">
+        <span class="hsx-name"><span class="hs-ic">${r.icon}</span><span><b>${fertEsc(r.name)}${r.mine ? ` <span class="hs-pen" title="Season set by you">✏️</span>` : ""}</b>${r.inNow ? `<span class="hs-now">🧺 In season</span>` : r.startsIn === 1 ? `<span class="hs-soon">Next month</span>` : r.startsIn < 99 ? `<span class="hs-later">in ${r.startsIn} mo</span>` : ""}</span></span>
+        <span class="hsx-track" data-k="${fertEsc(r.key)}">${barHTML(r)}</span>
+      </div>${HS_OPEN === r.key ? `<div class="hsx-menu" data-k="${fertEsc(r.key)}">${r.mine ? `<button type="button" data-act="reset">↺ Reset to automatic</button>` : ""}<button type="button" data-act="hide">${r.hidden ? "Show on chart" : "Hide from chart"}</button></div>` : ""}`).join("")}
+      <span class="hsx-today" style="left:calc(var(--hsx-name) + 6px + (100% - var(--hsx-name) - 18px) * ${(dayFrac/12).toFixed(4)})"></span>
+    </div>
+    ${hiddenN ? `<button type="button" class="hs-showhid">${HS_SHOW_HIDDEN ? "Hide hidden crops" : `Show ${hiddenN} hidden`}</button>` : ""}
+    <div class="hs-note hs-lockhint">${hsCanEdit()
+      ? "Drag the dots at each end of a bar to change when the season starts and ends, or slide the whole bar. Tap a month on the bar to mark it peak. Tap a crop's name to reset or hide it."
+      : "Each bar is that crop's harvest season; the darker part is when you actually picked. Unlock editing (padlock) to drag the dots and adjust a season."}</div>`
+    : `<div class="hs-note">Nothing yet — log a harvest, or add crops and fruit trees, and they'll show up here.</div>`}`;
+  host.querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { HS_FILTER = b.dataset.hs; HS_OPEN = null; renderHarvestSeasons(); });
+  const flash = () => { const h = host.querySelector(".hs-lockhint"); if(h){ h.classList.remove("flash"); void h.offsetWidth; h.classList.add("flash"); } };
+  const save = async (r) => {
+    const ms = arc(r.a, r.b); E.crops[r.key] = { months: ms, peak: r.pk.filter(m => ms.includes(m)).sort((x,y)=>x-y) };
+    await hsSaveEdits(E); renderHarvestSeasons();
+  };
+  host.querySelectorAll(".hsx-name").forEach(n => n.onclick = () => {
+    const k = n.closest(".hsx-row").dataset.k; if(!k) return;
+    if(!hsCanEdit()){ flash(); return; }
+    HS_OPEN = HS_OPEN === k ? null : k; renderHarvestSeasons();
+  });
+  host.querySelectorAll(".hsx-menu button").forEach(b => b.onclick = async () => {
+    const k = b.closest(".hsx-menu").dataset.k;
+    if(b.dataset.act === "reset") delete E.crops[k];
+    else E.hidden = E.hidden.includes(k) ? E.hidden.filter(x => x !== k) : [...E.hidden, k];
+    await hsSaveEdits(E); HS_OPEN = null; renderHarvestSeasons();
+  });
+  const sh = host.querySelector(".hs-showhid"); if(sh) sh.onclick = () => { HS_SHOW_HIDDEN = !HS_SHOW_HIDDEN; renderHarvestSeasons(); };
+  // ---- dragging (pointer events: finger, mouse and pen) ----
+  host.querySelectorAll(".hsx-track").forEach(tr => {
+    const r = rows.find(x => x.key === tr.dataset.k); if(!r) return;
+    let drag = null;
+    const fr = x => { const b = tr.getBoundingClientRect(); return (x - b.left) / b.width * 12; };
+    const colAt = x => Math.floor(fr(x));   // may run past the edges
+    const paint = () => { tr.innerHTML = barHTML(r); };
+    tr.addEventListener("pointerdown", ev => {
+      if(!hsCanEdit()){ flash(); return; }
+      const c = Math.max(0, Math.min(11, colAt(ev.clientX)));
+      if(r.a == null){ r.a = r.b = order[c]; r.pk = []; paint(); save(r); return; }
+      const h = ev.target.closest(".hsx-h"), [s, e] = unw(r.a, r.b), onBar = (c >= s && c <= e) || (c + 12 >= s && c + 12 <= e);
+      drag = { mode: h ? h.dataset.h : onBar ? "move" : "tap", c0: colAt(ev.clientX), s0: s, e0: e, x0: ev.clientX, moved: false };
+      tr.setPointerCapture(ev.pointerId); ev.preventDefault();
+      tr.closest(".hsx-row").classList.add("dragging");
+    });
+    tr.addEventListener("pointermove", ev => {
+      if(!drag) return; if(Math.abs(ev.clientX - drag.x0) > 6) drag.moved = true; if(!drag.moved || drag.mode === "tap") return;
+      const c = Math.max(-6, Math.min(17, colAt(ev.clientX))), bd = Math.max(-6, Math.min(18, Math.round(fr(ev.clientX)))), M = x => order[((x % 12) + 12) % 12];
+      let s = drag.s0, e = drag.e0;
+      if(drag.mode === "a"){ s = Math.max(e - 11, Math.min(e, bd)); }                        // left dot sits on the boundary before the first month
+      else if(drag.mode === "b"){ let x = bd - 1; if(drag.e0 > 11 && x < s) x += 12; e = Math.max(s, Math.min(s + 11, x)); }   // right dot after the last month
+      else { const sh = c - drag.c0; s += sh; e += sh; }
+      r.a = M(s); r.b = M(e); paint();
+    });
+    const end = ev => {
+      if(!drag) return;
+      tr.closest(".hsx-row").classList.remove("dragging");
+      if(!drag.moved){
+        const c = Math.max(0, Math.min(11, colAt(ev.clientX))), m = order[c];
+        if(drag.mode === "move" || drag.mode === "a" || drag.mode === "b"){ if(drag.mode === "move") r.pk = r.pk.includes(m) ? r.pk.filter(x => x !== m) : [...r.pk, m]; }
+        else { const [s, e] = unw(r.a, r.b); if(c < s && (e < 12 || c > e - 12)) r.a = m; else r.b = m; }
+        if(!r.mine && drag.mode === "move" && r.pk !== r.minePk){ /* first edit of an automatic crop keeps its picked months as peak */ }
+      }
+      drag = null; save(r);
+    };
+    tr.addEventListener("pointerup", end);
+    tr.addEventListener("pointercancel", () => { drag = null; paint(); });
+  });
+}
+const HS_COLORS = { mango:"#F2A03D", avocado:"#7FA046", starfruit:"#EEC643", loquat:"#F0A541", persimmon:"#E8772E", mandarin:"#F28C28", kumquat:"#F59B2B", calamondin:"#F3A33A",
+  lemon:"#EBCB3A", grapefruit:"#EE8A6E", orange:"#F28C28", lychee:"#D9485F", longan:"#C9A066", peach:"#F3A07A", plum:"#8E4A8C", mulberry:"#6E3A6A", jaboticaba:"#5B3A6E",
+  "dragon fruit":"#E0508A", papaya:"#F08A4B", banana:"#E9C83E", fig:"#8A5A9A", "passion fruit":"#8B4A9C", guava:"#E8798A", strawberries:"#E0483E", blueberries:"#5A72C4",
+  tomato:"#E0533E", pepper:"#E2683A", eggplant:"#7E4E9C", cucumber:"#6FA64A", squash:"#E9B33E", bean:"#78A84A", pea:"#86B85A", okra:"#7BA650", lettuce:"#8CC15F",
+  kale:"#5F9A50", spinach:"#5E9F4E", carrot:"#EE8A35", radish:"#D9506A", beet:"#A23B5E", onion:"#C99A5E", garlic:"#C8B79A", broccoli:"#5E9A5A", cabbage:"#8DBA6E",
+  basil:"#5FA052", zinnia:"#E0508A", pomegranate:"#C0303E", roselle:"#B8324E", marigold:"#F29A2E", sunflower:"#E9BE2E", cosmos:"#D86FA8", nasturtium:"#EE7A2E", calendula:"#F2A22E", celosia:"#D8434F", hibiscus:"#E0466A", salvia:"#7A5AC0", lavender:"#9A7AC8", borage:"#5A7AD0", gomphrena:"#B0407E", "blue":"#5A72C4", cilantro:"#6DAE5A", parsley:"#5E9E4C", dill:"#8DBB5E", melon:"#EAB04F", watermelon:"#E2585E", sweet:"#D9884A", potato:"#C59A62", corn:"#E9C540" };
+function hsColor(name, kind){
+  const n = String(name).toLowerCase(), k = Object.keys(HS_COLORS).sort((a,b) => b.length - a.length).find(k => n.includes(k));
+  if(k) return HS_COLORS[k];
+  const P = kind === "fruit" ? ["#F2A03D","#E8772E","#D9485F","#8E4A8C","#EEC643"] : kind === "flower" ? ["#E0508A","#F2A03D","#8E4A8C","#E8C33E","#D9485F","#5A72C4"] : ["#6FA64A","#5E9F4E","#8CC15F","#78A84A","#5FA052"];
+  let h = 0; for(const ch of n) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return P[h % P.length];
+}
+
 async function getAllHarvestEntries(){
   const seasonKeys = Object.keys(SEASONS);
   const all = [];
@@ -17506,6 +17943,8 @@ function wireSimpleToggle(toggleId, bodyId){
     toggle.classList.toggle("open", !isOpen);
   });
 }
+wireSimpleToggle("harvestSeasonsToggle", "harvestSeasonsBody");
+document.getElementById("harvestSeasonsToggle").addEventListener("click", () => renderHarvestSeasons());
 wireSimpleToggle("harvestFruitToggle", "harvestFruitBody");
 wireSimpleToggle("harvestVegToggle", "harvestVegBody");
 wireSimpleToggle("harvestChartToggle", "harvestChartBodyWrap");
@@ -22735,7 +23174,7 @@ document.getElementById("bgSunHead")?.addEventListener("click", async () => {
 <script>
 /* Harvests: give each section button its icon tile (Home-button style). */
 (function(){
-  const IC = { harvestFruitToggle:"🥭", harvestVegToggle:"🍅", harvestChartToggle:"📅", harvestBestToggle:"🏆", harvestYearToggle:"📊" };
+  const IC = { harvestSeasonsToggle:"🧺", harvestFruitToggle:"🥭", harvestVegToggle:"🍅", harvestChartToggle:"📅", harvestBestToggle:"🏆", harvestYearToggle:"📊" };
   Object.entries(IC).forEach(([id, ic]) => {
     const b = document.getElementById(id); if(!b || b.querySelector(".hv-ic")) return;
     b.parentElement.classList.add("hv-card");
@@ -22844,7 +23283,7 @@ const SX_SECTIONS = [
   { id:"backup",ic:"💾", t:"Backup & restore",    c:"#E3EEFF", e:"#9DB8E8" },
   { id:"pdf",   ic:"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" class=\"sx-gic\"><defs><filter id=\"gp2sh\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"2\" flood-color=\"#3b2a1a\" flood-opacity=\".33\"/></filter><radialGradient id=\"gp2hi\" cx=\".3\" cy=\".2\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".65\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"gp2body\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#C9D6E6\"/><stop offset=\".55\" stop-color=\"#93A7C2\"/><stop offset=\"1\" stop-color=\"#6E83A3\"/></linearGradient><linearGradient id=\"gp2lf\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#A6E39A\"/><stop offset=\"1\" stop-color=\"#3E9A45\"/></linearGradient></defs><g filter=\"url(#gp2sh)\"><rect x=\"28\" y=\"10\" width=\"44\" height=\"30\" rx=\"3\" fill=\"#FFFFFF\" stroke=\"#B8AE9C\" stroke-width=\"1.4\"/><rect x=\"10\" y=\"34\" width=\"80\" height=\"36\" rx=\"10\" fill=\"url(#gp2body)\" stroke=\"#5B6470\" stroke-width=\"1.6\"/><rect x=\"10\" y=\"34\" width=\"80\" height=\"36\" rx=\"10\" fill=\"url(#gp2hi)\"/><circle cx=\"78\" cy=\"44\" r=\"3.2\" fill=\"#6BCB77\" stroke=\"#2F7A33\" stroke-width=\".8\"/><rect x=\"20\" y=\"58\" width=\"60\" height=\"7\" rx=\"3\" fill=\"#3E4650\"/><path d=\"M26 62 H74 V94 H26 Z\" fill=\"#FFFFFF\" stroke=\"#B8AE9C\" stroke-width=\"1.4\"/><path d=\"M50 90 V78\" stroke=\"#2F7A33\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M50 81 C43 81 39 77 39 71 C46 71 50 75 50 81Z\" fill=\"url(#gp2lf)\" stroke=\"#2F7A33\" stroke-width=\"1\"/><path d=\"M50 79 C56 79 61 75 61 69 C55 69 50 73 50 79Z\" fill=\"url(#gp2lf)\" stroke=\"#2F7A33\" stroke-width=\"1\"/><path d=\"M32 18 h36 M32 24 h28 M32 30 h32\" stroke=\"#D8D1C3\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></g></svg>", t:"PDF season recaps",   c:"#EFE6FF", e:"#B7A2E6" },
   { id:"cal",   ic:"📅", t:"Calendar reminders",  c:"#FFEBD8", e:"#E8B07E" },
-  { id:"away",  ic:"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" class=\"sx-gic\"><defs><filter id=\"gash\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"2\" flood-color=\"#3b2a1a\" flood-opacity=\".33\"/></filter><radialGradient id=\"gahi\" cx=\".3\" cy=\".2\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".65\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"gast\" cx=\".45\" cy=\".35\" r=\".7\"><stop offset=\"0\" stop-color=\"#FBE3A6\"/><stop offset=\".7\" stop-color=\"#E7C072\"/><stop offset=\"1\" stop-color=\"#C79A48\"/></radialGradient></defs><g filter=\"url(#gash)\"><ellipse cx=\"50\" cy=\"64\" rx=\"44\" ry=\"18\" fill=\"url(#gast)\" stroke=\"#9C7430\" stroke-width=\"1.6\"/><path d=\"M28 62 C28 36 38 26 50 26 C62 26 72 36 72 62 Z\" fill=\"url(#gast)\" stroke=\"#9C7430\" stroke-width=\"1.6\"/><path d=\"M28.6 54 C40 60 60 60 71.4 54 L72 62 C60 67 40 67 28 62Z\" fill=\"#4D96FF\" stroke=\"#2F67B8\" stroke-width=\"1.2\"/><ellipse cx=\"66\" cy=\"52\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".7\" transform=\"rotate(0 66 58)\"/><ellipse cx=\"66\" cy=\"52\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".7\" transform=\"rotate(60 66 58)\"/><ellipse cx=\"66\" cy=\"52\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".7\" transform=\"rotate(120 66 58)\"/><ellipse cx=\"66\" cy=\"52\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".7\" transform=\"rotate(180 66 58)\"/><ellipse cx=\"66\" cy=\"52\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".7\" transform=\"rotate(240 66 58)\"/><ellipse cx=\"66\" cy=\"52\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".7\" transform=\"rotate(300 66 58)\"/><circle cx=\"66\" cy=\"58\" r=\"3.2\" fill=\"#FFD24A\"/><path d=\"M36 38 C40 33 46 31 50 31\" stroke=\"#fff\" stroke-width=\"2.5\" opacity=\".55\" fill=\"none\" stroke-linecap=\"round\"/></g></svg>", t:"Away mode",           c:"#E0F1FB", e:"#8EC3E3" },
+  { id:"away",  ic:"<svg viewBox=\"4 6 94 88\" aria-hidden=\"true\" class=\"sx-gic\"><defs><filter id=\"wcsh\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"2\" flood-color=\"#3b2a1a\" flood-opacity=\".33\"/></filter>\n<linearGradient id=\"wctr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7DB7E8\"/><stop offset=\"1\" stop-color=\"#4A86C4\"/></linearGradient>\n<radialGradient id=\"wcwh\" cx=\".4\" cy=\".35\" r=\".7\"><stop offset=\"0\" stop-color=\"#6B6B6B\"/><stop offset=\"1\" stop-color=\"#2E2E2E\"/></radialGradient></defs><g filter=\"url(#wcsh)\">\n<path d=\"M60 62 L66 84\" stroke=\"#6E5A44\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path d=\"M74 46 L95 36\" stroke=\"#9C6B3C\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M30 64 L24 74\" stroke=\"#6E5A44\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(0 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(30 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(60 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(90 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(120 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(150 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(180 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(210 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(240 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(270 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(300 50 26)\"/><ellipse cx=\"50\" cy=\"18\" rx=\"4.5\" ry=\"9\" fill=\"#F7C02E\" stroke=\"#C98A12\" stroke-width=\".7\" transform=\"rotate(330 50 26)\"/><circle cx=\"50\" cy=\"26\" r=\"6.5\" fill=\"#7A4A1E\"/><path d=\"M50 33 L50 42\" stroke=\"#3F7A3A\" stroke-width=\"3\"/><ellipse cx=\"28\" cy=\"28\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".6\" transform=\"rotate(0 28 33)\"/><ellipse cx=\"28\" cy=\"28\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".6\" transform=\"rotate(60 28 33)\"/><ellipse cx=\"28\" cy=\"28\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".6\" transform=\"rotate(120 28 33)\"/><ellipse cx=\"28\" cy=\"28\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".6\" transform=\"rotate(180 28 33)\"/><ellipse cx=\"28\" cy=\"28\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".6\" transform=\"rotate(240 28 33)\"/><ellipse cx=\"28\" cy=\"28\" rx=\"3\" ry=\"6\" fill=\"#FF6FA5\" stroke=\"#C2386E\" stroke-width=\".6\" transform=\"rotate(300 28 33)\"/><circle cx=\"28\" cy=\"33\" r=\"2.6\" fill=\"#FFD24A\"/><path d=\"M28 36 L28 42\" stroke=\"#3F7A3A\" stroke-width=\"2.5\"/><ellipse cx=\"70\" cy=\"30\" rx=\"3\" ry=\"6\" fill=\"#B07CE0\" stroke=\"#7A4AB0\" stroke-width=\".6\" transform=\"rotate(0 70 35)\"/><ellipse cx=\"70\" cy=\"30\" rx=\"3\" ry=\"6\" fill=\"#B07CE0\" stroke=\"#7A4AB0\" stroke-width=\".6\" transform=\"rotate(60 70 35)\"/><ellipse cx=\"70\" cy=\"30\" rx=\"3\" ry=\"6\" fill=\"#B07CE0\" stroke=\"#7A4AB0\" stroke-width=\".6\" transform=\"rotate(120 70 35)\"/><ellipse cx=\"70\" cy=\"30\" rx=\"3\" ry=\"6\" fill=\"#B07CE0\" stroke=\"#7A4AB0\" stroke-width=\".6\" transform=\"rotate(180 70 35)\"/><ellipse cx=\"70\" cy=\"30\" rx=\"3\" ry=\"6\" fill=\"#B07CE0\" stroke=\"#7A4AB0\" stroke-width=\".6\" transform=\"rotate(240 70 35)\"/><ellipse cx=\"70\" cy=\"30\" rx=\"3\" ry=\"6\" fill=\"#B07CE0\" stroke=\"#7A4AB0\" stroke-width=\".6\" transform=\"rotate(300 70 35)\"/><circle cx=\"70\" cy=\"35\" r=\"2.6\" fill=\"#FFD24A\"/><path d=\"M70 38 L70 42\" stroke=\"#3F7A3A\" stroke-width=\"2.5\"/>\n<path d=\"M10 42 L80 42 L70 66 L28 66 Z\" fill=\"url(#wctr)\" stroke=\"#2F5E94\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<path d=\"M8 40 L82 40\" stroke=\"#2F5E94\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n<path d=\"M16 46 L74 46\" stroke=\"#fff\" stroke-width=\"2.5\" opacity=\".45\" stroke-linecap=\"round\"/>\n<circle cx=\"24\" cy=\"76\" r=\"12\" fill=\"url(#wcwh)\" stroke=\"#1E1E1E\" stroke-width=\"1.5\"/>\n<circle cx=\"24\" cy=\"76\" r=\"6\" fill=\"#C9C9C9\" stroke=\"#8A8A8A\" stroke-width=\"1\"/>\n<circle cx=\"24\" cy=\"76\" r=\"2.2\" fill=\"#6B6B6B\"/>\n<path d=\"M17 69 A9 9 0 0 1 28 67\" stroke=\"#fff\" stroke-width=\"1.8\" opacity=\".4\" fill=\"none\" stroke-linecap=\"round\"/>\n</g></svg>", t:"Away mode",           c:"#E0F1FB", e:"#8EC3E3" },
   { id:"about", ic:"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" class=\"sx-gic\"><defs><filter id=\"glsh\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"2\" flood-color=\"#3b2a1a\" flood-opacity=\".33\"/></filter><radialGradient id=\"glhi\" cx=\".3\" cy=\".2\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".65\"/><stop offset=\".5\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"glsh2\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#FF8A80\"/><stop offset=\".6\" stop-color=\"#E53935\"/><stop offset=\"1\" stop-color=\"#A31515\"/></radialGradient></defs><g filter=\"url(#glsh)\"><path d=\"M38 26 C34 16 28 14 24 14 M62 26 C66 16 72 14 76 14\" stroke=\"#2B2B2B\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"14\" r=\"3\" fill=\"#2B2B2B\"/><circle cx=\"76\" cy=\"14\" r=\"3\" fill=\"#2B2B2B\"/><ellipse cx=\"50\" cy=\"32\" rx=\"16\" ry=\"12\" fill=\"#2B2B2B\"/><circle cx=\"44\" cy=\"30\" r=\"3\" fill=\"#fff\"/><circle cx=\"56\" cy=\"30\" r=\"3\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"60\" rx=\"34\" ry=\"30\" fill=\"url(#glsh2)\" stroke=\"#7A1010\" stroke-width=\"1.6\"/><path d=\"M50 32 V90\" stroke=\"#2B2B2B\" stroke-width=\"2.5\"/><circle cx=\"34\" cy=\"50\" r=\"5.5\" fill=\"#2B2B2B\"/><circle cx=\"66\" cy=\"50\" r=\"5.5\" fill=\"#2B2B2B\"/><circle cx=\"30\" cy=\"68\" r=\"5\" fill=\"#2B2B2B\"/><circle cx=\"70\" cy=\"68\" r=\"5\" fill=\"#2B2B2B\"/><circle cx=\"40\" cy=\"82\" r=\"4.5\" fill=\"#2B2B2B\"/><circle cx=\"60\" cy=\"82\" r=\"4.5\" fill=\"#2B2B2B\"/><ellipse cx=\"38\" cy=\"44\" rx=\"7\" ry=\"4\" fill=\"#fff\" opacity=\".45\" transform=\"rotate(-30 38 44)\"/></g></svg>", t:"About",               c:"#FFF5CC", e:"#E2C766" }
 ];
 let sxOpen = null;
