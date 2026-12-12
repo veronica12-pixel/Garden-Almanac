@@ -4649,8 +4649,7 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
 .cold-alert.freeze .ca-deg{ color:#3B2A70; }
 .cold-alert .ca-go{ margin-left:0 !important; font-size:30px !important; line-height:1; font-weight:400 !important; color:#2F6E9E; padding:0 2px; }
 
-/* Snowflake button beside "By Month" removed — the Cold Night Log opens from the cold-night banner */
-#tab-today > h2.section-title #coldSnowBtn.cold-snow, #coldSnowBtn{ display:none !important; }
+/* Snowflake button beside "By Month" is back (Dec 12, 2026): shows tonight's low and opens the Cold Night Log; the cold-night banner opens it too */
 
 /* Cold-night banner: same font as the Coming Up rows, text fills the width */
 .cold-alert{ gap:6px !important; padding:8px 8px 8px 10px !important; }
@@ -4954,8 +4953,7 @@ body.read-only-mode .page-lock{ display:none !important; }
         <p class="backup-hint">Records the nights the garden gets cold, so year after year you can see which weeks need frost cloth. Lows come from a free weather service for Odessa, FL (needs internet) — or type your own thermometer reading.</p>
         <div class="cold-thresh">
           <span>Count a night as cold at or below</span>
-          <input type="number" id="coldThreshold" inputmode="numeric" step="1" min="0" max="70" aria-label="Cold threshold in °F">
-          <span>°F</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;"><input type="number" id="coldThreshold" inputmode="numeric" step="1" min="0" max="70" aria-label="Cold threshold in °F"><span>°F</span></span>
         </div>
         <div class="cold-sec">
           <div class="cold-sec-t">❄️ Next 7 nights</div>
@@ -22975,8 +22973,10 @@ document.getElementById("bgSunHead")?.addEventListener("click", async () => {
      and tap the matching days.
    4 Save: the month's days go into the Biodynamic Calendar lists and the
      date search, replacing anything already listed for that month.
-   Saved under `myCalendar` (days) and `myCalendarPhoto:<YYYY-MM>` (photo),
-   synced like everything else. Saved months stay editable for 48 hours,
+   Only the days are saved, under `myCalendar`, synced like everything else.
+   The photo is used only on screen while marking the days and is thrown
+   away on Save — it is never stored (older stored `myCalendarPhoto:<YYYY-MM>`
+   photos are deleted once on load). Saved months stay editable for 48 hours,
    then lock (the app-wide unlock overrides).
    Reading the days automatically from the photo needs an AI image service;
    until one is connected, the days are marked by hand in step 3. */
@@ -22998,6 +22998,13 @@ document.getElementById("bgSunHead")?.addEventListener("click", async () => {
     try{ const r = await window.storage.get("myCalendar", false); if(r){ const v = JSON.parse(r.value); if(v && v.months) CAL = v; } }catch(e){}
     if(!SOURCES.some(o => o.id === CAL.source)) CAL.source = "thun";
     apply();
+    // Calendar photos are no longer kept: remove any saved by older versions.
+    if(!READ_ONLY){
+      try{
+        const r = await window.storage.list("myCalendarPhoto:");
+        for(const key of (r && r.keys) || []) await window.storage.delete(key);
+      }catch(e){}
+    }
   }
   async function store(){ try{ await window.storage.set("myCalendar", JSON.stringify(CAL), false); }catch(e){} }
   const keyName = k => { const [y, m] = k.split("-").map(Number); return `${MFULL[m - 1]} ${y}`; };
@@ -23052,8 +23059,7 @@ document.getElementById("bgSunHead")?.addEventListener("click", async () => {
       const [y, m] = k.split("-").map(Number);
       const dd = {}; if(mo.entries) mo.entries.forEach(([d, t]) => { if(!dd[d]) dd[d] = t; }); else Object.assign(dd, mo.days);
       draft = { y, m, days: dd, photo: null };
-      try{ const r = await window.storage.get(`myCalendarPhoto:${k}`, false); if(r) draft.photo = r.value; }catch(e){}
-      setPhoto(draft.photo); fillMonthSelects(); show(3);
+      setPhoto(null); $("csFile").value = ""; fillMonthSelects(); show(3);
     }));
     $("csSaved").querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
       const k = b.dataset.del, mo = CAL.months[k];
@@ -23147,7 +23153,8 @@ document.getElementById("bgSunHead")?.addEventListener("click", async () => {
       if(old && isEntryLocked(old.at) && !GLOBAL_UNLOCK){ $("csErr").textContent = "This month is locked. Unlock editing (🔒 in Save a copy) to replace it."; return; }
       CAL.months[k] = { at: Date.now(), days: { ...draft.days } };
       await store();
-      if(draft.photo){ try{ await window.storage.set(`myCalendarPhoto:${k}`, draft.photo, false); }catch(e){} }
+      // The photo was only for marking the days — throw it away, never store it.
+      draft.photo = null; setPhoto(null); $("csFile").value = "";
       apply();
       showUndoToast(`${MFULL[draft.m - 1]} ${draft.y} saved to your calendar`, null, "OK");
       show(1);
@@ -23338,8 +23345,10 @@ async function loadGardenName(){
 
 /* ===== Settings ▸ How to use this app — short guide. UPDATE "HOWTO" WITH EVERY APP CHANGE (new version + What's new). ===== */
 const HOWTO = {
-  ver: "2026.12.11-312",
+  ver: "2026.12.12-314",
   news: [
+    "The ❄️ snowflake next to By Month is back — tonight's low at a glance; tap it for the Cold Night Log",
+    "Calendar photos are used only to mark the days, then thrown away — nothing is stored",
     "This guide — a quick tour of every page",
     "What's in Season: Fruits · Vegetables · Herbs · Flowers, one-color bars, drag the dots to adjust",
     "Padlock on every page title (Settings too) to unlock editing",
@@ -23349,7 +23358,8 @@ const HOWTO = {
   pages: [
     { tab:"today", t:"Home", s:"Coming Up, By Month, logs", tips:[
       "<b>Coming Up</b> lists what to sow or transplant next; <b>By Month</b> shows the whole season month by month.",
-      "A <b>Cold night ahead</b> banner appears when a night drops to your cold line — tap it for the Cold Night Log.",
+      "The <b>❄️ snowflake</b> next to By Month shows tonight's low (gray mild, blue cold, purple freeze) — tap it anytime for the <b>Cold Night Log</b>.",
+      "A <b>Cold night ahead</b> banner also appears when a night drops to your cold line — tap it for the log too.",
       "The colored buttons open the logs: Daily Journal, Rain, Germination, Fertilizer, Pest Control, Seeds to Reorder and more." ]},
     { tab:"vegetables", t:"Vegetables · Herbs · Flowers · Cover Crops", s:"Your crop cards and dates", tips:[
       "Tap a crop card to open it and log the day you <b>seeded</b> and <b>transplanted</b>.",
@@ -23367,7 +23377,8 @@ const HOWTO = {
       "<b>What's in Season</b> shows when each of your crops is ready. Unlock, then drag the dots to adjust a season, or tap a name to hide it." ]},
     { tab:"biodynamic", t:"Biodynamic Calendar", s:"Fruit · leaf · root · flower days", tips:[
       "Each day is a fruit, leaf, root or flower day; sowing dates line up with them.",
-      "Swipe or use the arrows to change month." ]},
+      "Swipe or use the arrows to change month.",
+      "Adding your own month: snap the calendar page, tap the matching days, Save — only the days are kept; the photo is not stored." ]},
     { tab:"settings", t:"Settings", s:"Garden, task bar, backup, Away mode", tips:[
       "<b>My garden</b>: name and ZIP code (weather and cold nights use it).",
       "<b>Customize Task Bar</b> turns buttons on or off. <b>Away mode</b> plans what to do before a trip." ]},
