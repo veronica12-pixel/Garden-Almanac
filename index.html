@@ -4631,6 +4631,15 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
 .date-input-wrap input[type="date"]{ font-size:16px !important; text-align:center !important; color:var(--entry-text) !important; -webkit-appearance:none; appearance:none; min-height:42px; }
 .date-input-wrap input[type="date"]::-webkit-date-and-time-value{ text-align:center; }
 .date-input-label{ font-size:16px !important; left:0 !important; right:0; text-align:center; }
+/* Sweet potatoes: "Plant sweet potato slips" button + short form (Dec 2026) */
+.slips-card .af-stack > .af-reveal.af-pottedup, .slips-card .af-stack > .af-reveal.af-transplant, .slips-card .af-stack > .af-reveal.af-sprouted{ display:none !important; }
+.slips-card .actual-row > .actual-field.slip-hide{ display:none !important; }
+.slips-card .af-stack > .af-reveal.af-sow.af-show:not(.af-is-open){ background:linear-gradient(160deg,#E9F6EC 0%,#CFEBD6 100%); color:#24583A; border-color:#B4DCBF; }
+.slips-card .sow-variety-dtm-input, .slips-card .actual-field:first-child .temp-select,
+.slips-card .sow-where, .slips-card .sow-variety-meta-row-op-only, .slips-card .tidy-span{ display:none !important; }
+.slips-card .tidy-season .actual-row > .actual-field > .tidy-span.tidy-span.tidy-span.tidy-span{ display:none !important; }
+.slips-card .af-stack > .af-reveal.af-sow{ grid-column:1 / -1 !important; flex:1 1 100% !important; width:100% !important; max-width:none !important; justify-content:center; }
+.slips-card .actual-field:first-child .actual-input-row input[type="date"]{ width:100%; flex:1 1 100%; }
 /* Cold-night banner, compact (Dec 16, 2026): same size as a Coming Up row —
    white snowflake tile, title, the cold nights on one line, › on the right. */
 .cold-alert.ca-compact{ display:flex !important; align-items:center !important; gap:10px !important; padding:5px 12px !important; min-height:48px; box-sizing:border-box; border-radius:14px !important; margin:0 0 12px !important; line-height:1.2 !important; }
@@ -10282,6 +10291,30 @@ function tidyCard(card){
   // 4) the add-more buttons sit at the bottom, under the small buttons
   const stack = body.querySelector(".af-stack");
   if(stack && wrap) wrap.after(stack);
+  // 5) Sweet potatoes: no "Your season" seed form — one button opens a short
+  //    "plant slips" form (date, variety, seed company).
+  if(card.id === "plant-card-sweetpotatoslips") slipsTidy(body, "sweetpotatoslips");
+}
+/* Sweet potatoes grow from slips, so there is no "Your season" seed form:
+   one "🍠 Plant sweet potato slips" button opens a short form (date, variety,
+   seed company) and the slips you planted are listed above it. Entries save
+   exactly like before, so Fruiting, harvests and past seasons keep working. */
+function slipsTidy(body, slug){
+  if(body.dataset.slips) return; body.dataset.slips = "1";
+  body.classList.add("slips-card");
+  const title = body.querySelector(".tidy-season-title"); if(title) title.hidden = true;
+  const relabel = () => body.querySelectorAll(".actual-row > .actual-field > label").forEach(l => {
+    const t = l.textContent.trim();
+    if(/^(Seeded|Actual sow)$/.test(t)) l.textContent = "Slips planted";
+    else if(/^(Transplanted|Actual transplant)$/.test(t)) l.textContent = "Planted in the ground";
+  });
+  relabel();
+  // One list only: hide the Transplanted / Potted up / Sprouted rows.
+  [`#transplant-${slug}`, `#pottedup-${slug}`, `#sprouted-${slug}`].forEach(sel => {
+    const f = body.querySelector(sel); const fld = f && f.closest(".actual-field"); if(fld) fld.classList.add("slip-hide");
+  });
+  const v = body.querySelector(`#sow-variety-${slug}`); if(v) v.placeholder = "Variety (e.g. Tainung #64), press Enter";
+  const add = body.querySelector(`#sow-add-${slug}`); if(add && /Add sow entry/.test(add.textContent)) add.textContent = "+ Plant slips";
 }
 function initSubTiles(root){
   root.querySelectorAll(".sub-wrap").forEach(wrap => {
@@ -12301,7 +12334,7 @@ async function renderGrid(sectionKey, containerId){
         // adds a brand-new entry is reused to save the edit instead — its
         // label swaps to "Confirm changes" for that duration so it's clear
         // this tap is finishing an edit, not creating another entry.
-        const ADD_LABEL = "+ Add sow entry";
+        const ADD_LABEL = p.slug === "sweetpotatoslips" ? "+ Plant slips" : "+ Add sow entry";
         const CONFIRM_LABEL = "Confirm changes";
         // When a single variety chip (pending or already-committed) is
         // being renamed inline, the add/confirm button below is repurposed
@@ -17267,13 +17300,14 @@ async function openBugSheet(p, onChange, editId, icon){
     const formHere = !!dateInput;
     const count = chips.children.length;
     let btn = field._afBtn && field._afBtn.isConnected ? field._afBtn : null;
+    const slips = !!field.closest("#card-body-sweetpotatoslips");
     if(!btn){
       const id = (field.querySelector(":scope > label") || {}).htmlFor || "";
       const kind = id.split("-")[0];
       btn = document.createElement("button");
       btn.type = "button";
       btn.className = "af-reveal af-" + kind;
-      btn.dataset.openLabel = LABELS[kind] || "＋ Add another";
+      btn.dataset.openLabel = (slips && kind === "sow") ? "🍠 Plant sweet potato slips" : (LABELS[kind] || "＋ Add another");
       setBtnLabel(btn, btn.dataset.openLabel);
       field._afBtn = btn;
       const stack = stackFor(field);
@@ -17334,7 +17368,8 @@ async function openBugSheet(p, onChange, editId, icon){
     const passed = count === 0 && (
       (isPot && !!(tChips && tChips.children.length)) ||
       ((isPot || isOut) && !!(sChips && sChips.children.length)));
-    const has = count > 0 || passed;
+    // Sweet potatoes: the slip form always waits behind its button, even before the first planting.
+    const has = count > 0 || passed || (slips && btn.classList.contains("af-sow"));
     const collapse = formHere && has && !open;
     field.classList.toggle("af-collapsed", collapse);
     field.classList.toggle("af-none", formHere && passed && !open);
@@ -19371,7 +19406,47 @@ async function renderBedGrid(){
     drag = null;
   });
 })();
+/* Sweet potatoes keep one list, "Slips planted" (the sow entries). The first
+   time, plantings saved earlier as "Transplanted" are moved into it (same date
+   = one entry, varieties combined). After that the hidden Transplanted list
+   just mirrors the planting dates, so reminders and "Season done" still see
+   the slips as in the ground. */
+async function mergeSlipPlantings(){
+  const slug = "sweetpotatoslips";
+  const vk = v => String(typeof v === "object" && v ? v.name : v || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  for(const sk of Object.keys(SEASONS)){
+    try{
+      let outs = await getActualDatesFor(sk, slug, "transplant");
+      let sows = await getActualDatesFor(sk, slug, "sow");
+      const flag = `slipsMerged:${sk}`;
+      const done = await window.storage.get(flag, false);
+      if(!done){
+        outs.forEach(o => {
+          const d = entryDate(o); if(!d) return;
+          const vs = entryVarieties(o);
+          const hi = sows.findIndex(x => entryDate(x) === d);
+          if(hi < 0){ sows.push(typeof o === "string" ? { date:d, addedAt:Date.now() } : { ...o }); return; }
+          if(typeof sows[hi] === "string") sows[hi] = { date:sows[hi] };
+          const hit = sows[hi];
+          if(vs.length){
+            const have = entryVarieties(hit);
+            const seen = new Set(have.map(vk));
+            hit.varieties = have.concat(vs.filter(v => !seen.has(vk(v))));
+          }
+        });
+        sows.sort((a, b) => String(entryDate(a)).localeCompare(String(entryDate(b))));
+        if(outs.length) await window.storage.set(`actual:sow:${sk}:${slug}`, JSON.stringify(sows), false);
+        await window.storage.set(flag, "1", false);
+      }
+      // Mirror: the hidden Transplanted list = the planting dates.
+      const want = [...new Set(sows.map(entryDate).filter(Boolean))].sort();
+      const have = outs.map(entryDate).filter(Boolean).sort();
+      if(want.join() !== have.join()) await window.storage.set(`actual:transplant:${sk}:${slug}`, JSON.stringify(want.map(d => ({ date:d, addedAt:Date.now() }))), false);
+    }catch(e){}
+  }
+}
 async function renderAll(){
+  if(!READ_ONLY) await mergeSlipPlantings();
   renderLedger();
   renderMonthDropdowns();
   document.body.classList.add("home-ready");
@@ -23465,8 +23540,9 @@ async function loadGardenName(){
 
 /* ===== Settings ▸ How to use this app — short guide. UPDATE "HOWTO" WITH EVERY APP CHANGE (new version + What's new). ===== */
 const HOWTO = {
-  ver: "2026.12.16-320",
+  ver: "2026.12.16-321",
   news: [
+    "Sweet potatoes: one \"Slips planted\" list and a 🍠 Plant sweet potato slips button with a short form (date, variety, seed company)",
     "App icon: bigger purple pen",
     "Sweet potatoes (and strawberries, garlic, onions): the Fruiting list shows every variety you've grown, including ones from the harvest log",
     "New app icon: your heirloom tomato with a purple pen",
@@ -23491,6 +23567,7 @@ const HOWTO = {
     { tab:"vegetables", t:"Vegetables · Herbs · Flowers · Cover Crops", s:"Your crop cards and dates", tips:[
       "Tap a crop card to open it and log the day you <b>seeded</b> and <b>transplanted</b>.",
       "Empty boxes show a light hint of what to type; date boxes say <b>Date</b> until you pick one.",
+      "Sweet potatoes: tap <b>🍠 Plant sweet potato slips</b> to log a planting — date, variety and seed company only.",
       "Each variety tile shows where the seeds came from with a purple <b>🏷️ seed company</b> tag.",
       "<b>+ Add</b> puts in a new crop; type in the box at the top to find one.",
       "Cards sort by the next date coming up and flag <b>Overdue</b> if a date has passed." ]},
