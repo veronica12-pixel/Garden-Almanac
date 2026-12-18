@@ -2508,6 +2508,55 @@
   .sub-tile[aria-expanded="true"]{ box-shadow:inset 0 0 0 2px currentColor; }
   .sub-tile-pc{ background:linear-gradient(160deg, #E5F7F3 0%, #C8ECE3 100%); border-color:#B3E0D5; color:#2D7E6E; }
   .sub-tile-fruit{ background:#FFF4F1; border-color:#F0C9C2; color:#9E3B2C; }
+  .sub-tile.sub-tile-store, button.store-cal-btn{ background:radial-gradient(1.5px 1.5px at 12% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 30% 70%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 55% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 35%,#fff 99%,transparent),radial-gradient(1px 1px at 42% 45%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 95% 75%,#fff 99%,transparent),radial-gradient(1px 1px at 20% 90%,#fff 99%,transparent),linear-gradient(135deg,#1F2A55 0%,#34468C 60%,#4B5C9E 100%) !important; border-color:#141C3A !important; color:#fff !important; box-shadow:0 2px 0 #141C3A, 0 3px 6px rgba(31,42,85,.3) !important; }
+  .sub-tile.sub-tile-store[aria-expanded="true"]{ box-shadow:inset 0 0 0 2px #E8C93A, 0 2px 0 #141C3A !important; }
+  .sub-tile-store .sub-tile-ic, .store-cal-btn > span:first-child{ filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+  .info-pills{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2px 0 8px; max-width:calc(100% - 56px); }
+  button.info-pill{ display:flex; align-items:center; gap:6px; min-width:0; padding:4px 8px 4px 4px; border-radius:9px; cursor:pointer; text-align:left;
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; line-height:1.15; box-shadow:0 2px 0 rgba(120,90,60,.2); }
+  .info-pill-ic{ flex:none; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:7px; font-size:14px;
+    background:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.9); }
+  .info-pill-germ{ background:#F0E9F8; border:1px solid #D9CCEB; color:#5B4486; }
+  .info-pill-root{ background:linear-gradient(180deg,#F6EBDC 0%,#EBD8BC 100%); border:1px solid #D2B48C; color:#5A3412; }
+  .info-pop-bd{ position:fixed; inset:0; z-index:9999; background:rgba(30,24,40,.45); display:none; align-items:center; justify-content:center; padding:16px; }
+  .info-pop-bd.open{ display:flex; }
+  .info-pop{ position:relative; width:100%; max-width:400px; background:#FFFDF8; border-radius:18px; padding:20px 20px 22px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+    font-family:'Inter',sans-serif; color:#3A2E46; }
+  .info-pop-t{ font-weight:700; font-size:22px; line-height:1.25; margin:0 38px 10px 0; }
+  .info-pop-b{ font-size:19px; line-height:1.5; }
+  .info-pop-x{ position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%; border:1px solid #E4DCEC; background:#F5F1FA; cursor:pointer; font-size:17px; }
+  .info-pill-chill{ background:#E8F3FB; border:1px solid #BBD8EE; color:#24506E; }
+  .fridge-field > label, .fridge-field .fridge-hint{ display:none !important; }
+  .sub-panel > .fridge-field{ margin-top:6px !important; }
+  .info-pop .chill-sub{ margin-bottom:6px; }
+  .sub-tile-fridge{ background:linear-gradient(160deg,#EEF7FD 0%,#D6EAF8 100%); border-color:#A9CFEA; color:#1F4A68; }
+  .sub-tile-fridge.done{ background:linear-gradient(160deg,#E9F6EC 0%,#CFEBD6 100%); border-color:#B4DCBF; color:#24583A; }
+  .sub-panel .chill-sub{ margin-top:8px; font-size:13px; color:#24506E; }
+  .sub-panel .chill-ready{ margin-top:8px; padding:6px 10px; border-radius:10px; background:#E8F3FB; border:1px solid #BBD8EE; color:#24506E; font-size:14px; }
+  .sub-panel > .sub-count{ display:none; }
+  .chill-season{ padding:4px 0 8px; border-bottom:1px dashed var(--paper-2); margin-bottom:2px; }
+  .chill-season-k{ font-family:'Inter',sans-serif; font-size:13.5px; font-weight:600; color:var(--ink); margin-bottom:4px; }
+  .chill-season-plant{ margin-top:4px; font-size:12.5px; font-weight:600; color:#24506E; }
+  .info-pop .chill-ready{ margin:0 0 10px; padding:8px 12px; border-radius:12px; background:#E8F3FB; border:1px solid #BBD8EE; color:#24506E; font-size:17px; }
+  .info-pop .fridge-field{ margin-top:4px; font-size:16px; }
+  .info-pop .fridge-input-row{ gap:8px; }
+  .info-pop .fridge-input-row input[type="date"]{ font-size:16px; min-height:44px; }
+  .info-pop .chill-tip{ margin-top:12px; padding:10px 12px; border-radius:12px; background:#E8F3FB; border:1px solid #BBD8EE; color:#24506E; }
+  .info-pop{ max-height:calc(100vh - 40px); overflow:auto; }
+  .store-note{ margin:8px 0 4px; padding:8px 12px; border-radius:12px; background:linear-gradient(180deg,#F6EBDC 0%,#EBD8BC 100%); border:1px solid #D2B48C; color:#5A3412; font-size:14px; line-height:1.4; }
+  .store-box{ margin-top:8px; background:#FBF5EC; border:1px solid #E2CBAB; border-radius:12px; padding:12px; font-size:14px; line-height:1.4; color:#4A3420; }
+  .store-intro{ font-weight:600; margin-bottom:6px; }
+  .store-window{ font-size:13px; color:#6B4A2A; margin-bottom:8px; }
+  .store-days{ display:flex; flex-direction:column; gap:6px; margin:6px 0 10px; }
+  .store-day{ display:grid; grid-template-columns:auto 1fr auto; column-gap:8px; row-gap:2px; align-items:center; padding:7px 10px; border-radius:10px; background:linear-gradient(180deg,#F1E4D1 0%,#E2CBAB 100%); border:1px solid #C4A07A; color:#5A3412; }
+  .store-day b{ white-space:nowrap; }
+  .store-day small{ grid-column:2 / -1; min-width:0; font-size:12px; color:#7A5532; }
+  .store-day.passed{ opacity:.45; }
+  .store-day .store-next{ flex:none; font-size:11px; font-weight:700; background:#5A3412; color:#fff; border-radius:999px; padding:1px 8px; }
+  .store-tip{ font-size:13px; margin-top:6px; }
+  .store-empty{ font-size:13px; color:#7A5532; font-style:italic; }
+  button.store-cal-btn{ display:flex; align-items:center; gap:8px; width:100%; margin-top:10px; padding:8px 10px; border-radius:10px; cursor:pointer;
+    font-family:'Inter',sans-serif; font-size:14px; font-weight:600; border:1px solid #141C3A; }
   .sub-tile-fert{ background:#FBF3E6; border-color:#E8D3B0; color:#8A5A2B; }
   .sub-tile-opc{ background:#EEF6E8; border-color:#C9E0B8; color:#3E6B2A; }
   .sub-panel[hidden]{ display:none !important; }
@@ -4487,13 +4536,13 @@ nav.tabbar .tabbtn-icon svg.tb-wc{ width:29px !important; height:29px !important
 </style>
 <style>
 /* Close: plain small capital text instead of a round × button, everywhere */
-.modal-top-close, .sx-close, #bgAllClose.text-close{
+.modal-top-close, .sx-close, #bgAllClose.text-close, #coldCloseBtn, #sunClose, .tv-close, .info-pop-x, .actual-field.af-open > .af-close{
   width:auto !important; height:auto !important; min-width:0 !important; min-height:0 !important;
   border-radius:0 !important; padding:4px 2px !important; margin-top:0 !important; margin-right:0 !important;
   background:none !important; border:none !important; box-shadow:none !important; text-shadow:none !important;
   color:var(--ink-soft) !important; font:400 11px 'Inter',sans-serif !important; letter-spacing:.08em; line-height:1 !important;
   transform:none !important; cursor:pointer; }
-.modal-top-close:active, .sx-close:active, #bgAllClose.text-close:active{ transform:none !important; box-shadow:none !important; opacity:.6; }
+.modal-top-close:active, .sx-close:active, #bgAllClose.text-close:active, #coldCloseBtn:active, #sunClose:active, .tv-close:active, .info-pop-x:active, .af-close:active{ transform:none !important; box-shadow:none !important; opacity:.6; }
 #calendarModalBackdrop .modal-top-close{ color:#fff !important; background:none !important; }
 
   /* Coming Up 📌+ and By Month temperature button: identical size, centered on the heading line */
@@ -4634,7 +4683,14 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:center !important; m
 /* Sweet potatoes: "Plant sweet potato slips" button + short form (Dec 2026) */
 .slips-card .af-stack > .af-reveal.af-pottedup, .slips-card .af-stack > .af-reveal.af-transplant, .slips-card .af-stack > .af-reveal.af-sprouted{ display:none !important; }
 .slips-card .actual-row > .actual-field.slip-hide{ display:none !important; }
-.slips-card .tidy-season.slips-empty{ display:none !important; }
+.slips-card .tidy-season.slips-empty, .tidy-season.slips-empty{ display:none !important; }
+.season-actions-row.fresh-pair{ display:grid !important; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch; }
+.season-actions-row.fresh-pair > *{ margin:0 !important; width:100% !important; min-height:46px; display:flex !important; align-items:center; justify-content:center; gap:7px;
+  border-radius:10px !important; font-family:'Inter',sans-serif !important; font-size:14px !important; font-weight:600 !important; padding:9px !important; }
+.season-actions-row.fresh-pair > .af-reveal.af-fresh{ background:linear-gradient(160deg,#FFF8DC 0%,#F6E3A1 100%) !important; color:#6B4E0E !important;
+  border:1px solid #E3CC7A !important; box-shadow:0 2px 0 #CDB15A !important; }
+.season-actions-row.fresh-pair > .af-reveal.af-fresh .af-icon{ display:inline !important; background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; width:auto !important; height:auto !important; font-size:16px !important; }
+.season-actions-row.fresh-pair > .af-reveal.af-fresh:not(.af-show){ display:none !important; }
 .slips-card .af-stack > .af-reveal.af-sow.af-show:not(.af-is-open){ background:linear-gradient(160deg,#E9F6EC 0%,#CFEBD6 100%); color:#24583A; border-color:#B4DCBF; }
 .slips-card .af-stack > .af-reveal.af-sow{ grid-column:1 / -1 !important; flex:1 1 100% !important; width:100% !important; max-width:none !important; justify-content:center; }
 .slips-card .sow-variety-dtm-input, .slips-card .actual-field:first-child .temp-select,
@@ -4996,7 +5052,7 @@ body.read-only-mode .page-lock{ display:none !important; }
 
       <h2 class="section-title" style="margin-top:22px; position:relative;">By Month<button type="button" class="cold-snow" id="coldSnowBtn" aria-label="Cold Night Log" title="Cold Night Log" aria-expanded="false">❄️</button></h2>
       <div id="coldBody" class="home-tab-body cold-panel" style="display:none;">
-        <div class="cold-panel-h">❄️ Cold Night Log<button type="button" id="coldCloseBtn" aria-label="Close Cold Night Log">✕</button></div>
+        <div class="cold-panel-h">❄️ Cold Night Log<button type="button" id="coldCloseBtn" aria-label="Close Cold Night Log">CLOSE</button></div>
         <p class="backup-hint">Records the nights the garden gets cold, so year after year you can see which weeks need frost cloth. Lows come from a free weather service for Odessa, FL (needs internet) — or type your own thermometer reading.</p>
         <div class="cold-thresh">
           <span>Count a night as cold at or below</span>
@@ -5338,7 +5394,7 @@ body.read-only-mode .page-lock{ display:none !important; }
         <div class="bgsz-body"><div id="bgSummary" class="bg-summary-under"></div></div>
       </div>
       <div class="sun-modal" id="bgSunBox" role="dialog" aria-label="Sun Exposure">
-        <div class="sun-sheet"><div class="sun-top"><b>☀️ Sun Exposure</b><button type="button" id="sunClose" aria-label="Close">✕</button></div><div id="bgSun"></div></div>
+        <div class="sun-sheet"><div class="sun-top"><b>☀️ Sun Exposure</b><button type="button" id="sunClose" aria-label="Close">CLOSE</button></div><div id="bgSun"></div></div>
       </div>
       <div id="bgSaves" class="bg-saves" hidden></div>
       <div class="bgsz" id="bgSize">
@@ -7722,7 +7778,7 @@ function tomatoVarietyTiles(box, names, list, scoreOf, crop, part, clean, row){
         <div class="tv-meta">${ty ? `<i class="tv-ty-${ty[0]}">${ty[1]}</i>` : ""}${it.dtm ? `<i class="tv-dtm">${fertEsc(it.dtm)} days</i>` : ""}${it.f1 ? `<i class="tv-f1">F1</i>` : ""}</div>
         <a class="tv-google" href="${varietySearchUrl(nm, crop)}" target="_blank" rel="noopener" title="Search Google for ${fertEsc(nm)} seeds">🔍 Google</a>
       </div>`;
-      const sh = i === rowEnd ? `<div class="tv-sheet ft-prof"><div class="ft-prof-t"><span class="pv-ic">🍅</span> ${fertEsc(clean(items[openIdx].n))}<button type="button" class="tv-close" aria-label="Close">✕</button></div>${sheet(items[openIdx])}</div>` : "";
+      const sh = i === rowEnd ? `<div class="tv-sheet ft-prof"><div class="ft-prof-t"><span class="pv-ic">🍅</span> ${fertEsc(clean(items[openIdx].n))}<button type="button" class="tv-close" aria-label="Close">CLOSE</button></div>${sheet(items[openIdx])}</div>` : "";
       return tile + sh;
     }).join("") + `</div>`;
     box.querySelectorAll(".tv-google").forEach(a => a.addEventListener("click", e => e.stopPropagation()));
@@ -7802,6 +7858,7 @@ const GERM_TRACKED_CROPS = DIRECT_SOW_CROPS.concat(["squash", "cucumbers", "wate
 // (cloves, slips and bare-root plants don't germinate, so they're left out).
 const NOT_FROM_SEED = ["garlic", "onionslips", "strawberries", "sweetpotatoslips"];
 // Crops planted from slips: no seed form, one "Plant slips" button + short form.
+const FRESH_SOW_LABEL = "🌱 Start this season";
 const SLIP_CROPS = {
   sweetpotatoslips:{ btn:"🍠 Plant sweet potato slips", eg:"Tainung #64" },
   onionslips:{ btn:"🧅 Plant onion slips", eg:"Texas Grano 1015Y" }
@@ -10294,6 +10351,10 @@ function tidyCard(card){
   };
   addTile("notes", "📝", "Notes", notes);
   addTile("packets", "📦", "Finished packets", packets);
+  { const sl = card.id.replace(/^plant-card-/, ""); if(STORE_CROPS[sl]) storeNote(card, sl);
+    // Garlic: the fridge log is a small button like Planted / Fruiting.
+    const ff = sl === "garlic" && body.querySelector(".fridge-field");
+    if(ff && wrap && !wrap.querySelector('.sub-tile[data-k="fridge"]')){ addTile("fridge", "❄️", "Cloves in fridge", ff); garlicFridgeTile(wrap, ff); } }
   // 4) the add-more buttons sit at the bottom, under the small buttons
   const stack = body.querySelector(".af-stack");
   if(stack && wrap) wrap.after(stack);
@@ -10321,6 +10382,175 @@ function slipsTidy(body, slug){
   });
   const v = body.querySelector(`#sow-variety-${slug}`); if(v) v.placeholder = `Variety (e.g. ${(SLIP_CROPS[slug] || {}).eg || "name"}), press Enter`;
   const add = body.querySelector(`#sow-add-${slug}`); if(add && /Add sow entry/.test(add.textContent)) add.textContent = "+ Plant slips";
+}
+/* Store-keeping crops (onions, garlic, sweet potatoes) are harvested on Root
+   days so they keep longer. A "Root-day harvest" tile lists the Root-day
+   windows from the Biodynamic Calendar inside the expected harvest time,
+   plus how to tell they're ready and how to cure and store them. */
+const STORE_CROPS = {
+  onionslips:{ ic:"🧅", note:"onions picked on Root days cure better and keep longer in storage.", what:"Onions are bulbs", it:"they keep", dtm:[100,120],
+    signs:"About half the tops have fallen over and started to yellow.",
+    cure:"Dry 2–3 weeks in shade with good airflow until the necks are papery, then trim and keep cool, dry and airy (mesh bags)." },
+  garlic:{ ic:"🧄", note:"garlic picked on Root days cures better and keeps longer in storage.", what:"Garlic is a bulb", it:"it keeps", months:[4,5],
+    signs:"The lower 3–4 leaves are brown but 5–6 green leaves remain.",
+    cure:"Hang 3–4 weeks in shade with airflow, then trim roots and stems and keep cool and dry." },
+  sweetpotatoslips:{ ic:"🍠", note:"sweet potatoes dug on Root days cure better and keep longer in storage.", what:"Sweet potatoes are roots", it:"they keep", dtm:[90,120],
+    signs:"90–120 days after planting, before the soil turns cold. Dig gently so the skins don't bruise.",
+    cure:"Cure 7–10 days warm (80–85°F) and humid, then store at 55–60°F — never in the fridge." }
+};
+const STORE_MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const storeFmt = d => `${STORE_MON[d.getMonth()]} ${d.getDate()}`;
+function storeHarvestInfo(body, slug){
+  const c = STORE_CROPS[slug];
+  // Planting date: the latest one logged this season, else the planned date.
+  let plant = null, logged = false;
+  body.querySelectorAll(`#sow-chips-${slug} .sow-card[data-date]`).forEach(el => {
+    const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(el.dataset.date || ""); if(!m) return;
+    const d = new Date(+m[1], +m[2] - 1, +m[3]); if(!plant || d > plant){ plant = d; logged = true; }
+  });
+  if(!plant){
+    const sd = (SEASONS[activeSeason] && SEASONS[activeSeason].data) || {};
+    let pd = null; Object.keys(sd).forEach(k => (sd[k] || []).forEach(p => { if(p.slug === slug && !pd) pd = p; }));
+    const wave = pd && pd.dates && pd.dates[0]; const t = wave && wave[wave.length - 1];
+    if(t) plant = new Date(seasonYearForMonth(activeSeason, t.m), t.m - 1, t.d);
+  }
+  let from, to;
+  if(c.months){ const y = seasonYearForMonth(activeSeason, c.months[0]); from = new Date(y, c.months[0] - 1, 1); to = new Date(y, c.months[1], 0); }
+  else if(plant){ from = new Date(plant); from.setDate(from.getDate() + c.dtm[0]); to = new Date(plant); to.setDate(to.getDate() + c.dtm[1]); }
+  else return { c, plant, logged, runs:[] };
+  // Root-day windows (days with at least 4 usable hours) inside the harvest time.
+  const runs = []; let cur = null, covered = false;
+  for(const d = new Date(from); d <= to; d.setDate(d.getDate() + 1)){
+    const y = d.getFullYear(), m = d.getMonth() + 1;
+    if(BC_MONTH_NAMES_BY_YEAR[y] && BC_MONTH_NAMES_BY_YEAR[y][m]) covered = true;
+    const e = bcEntryFor("root", y, m, d.getDate());
+    if(e && bcHours(e.time) >= 4){
+      if(!cur){ cur = { a:new Date(d), b:new Date(d), times:[] }; runs.push(cur); }
+      cur.b = new Date(d); cur.times.push(`${storeFmt(d)} ${e.time}`);
+    } else cur = null;
+  }
+  return { c, plant, logged, from, to, runs, covered };
+}
+function storeHarvestHTML(body, slug){
+  const h = storeHarvestInfo(body, slug), c = h.c;
+  const today = new Date(); today.setHours(0,0,0,0);
+  let html = `<div class="store-intro">🧺 ${c.what} for storing — harvest on a <b>Root day</b> 🥕 so ${c.it} longer.</div>`;
+  if(h.from){
+    const yr = h.to.getFullYear();
+    const why = c.months ? "the usual garlic harvest in Florida" : `${c.dtm[0]}–${c.dtm[1]} days after ${h.logged ? "your" : "the planned"} planting on ${storeFmt(h.plant)}`;
+    html += `<div class="store-window">Expected harvest: <b>${storeFmt(h.from)} – ${storeFmt(h.to)}, ${yr}</b> (${why})</div>`;
+  }
+  if(h.runs.length){
+    const next = h.runs.find(r => r.b >= today);
+    html += `<div class="store-days">${h.runs.map(r => {
+      const same = r.a.getTime() === r.b.getTime();
+      const lab = same ? storeFmt(r.a) : (r.a.getMonth() === r.b.getMonth() ? `${storeFmt(r.a)}–${r.b.getDate()}` : `${storeFmt(r.a)} – ${storeFmt(r.b)}`);
+      return `<div class="store-day${r.b < today ? " passed" : ""}"><span>${c.ic}</span><b>${lab}</b>${r === next ? '<span class="store-next">Next</span>' : "<span></span>"}<small>${r.times.join(" · ")}</small></div>`;
+    }).join("")}</div>`;
+  } else if(h.from){
+    html += `<div class="store-empty">${h.covered ? "No Root days fall inside this harvest time — pick the closest Root day on the Biodynamic Calendar." : "These months aren't on the Biodynamic Calendar yet — add them with 📷 Snap your biodynamic calendar in Settings."}</div>`;
+  } else {
+    html += `<div class="store-empty">Plant your slips first — the Root days will show here.</div>`;
+  }
+  html += `<div class="store-tip"><b>Ready when:</b> ${c.signs}</div><div class="store-tip"><b>Cure &amp; store:</b> ${c.cure}</div>`;
+  html += `<button type="button" class="store-cal-btn"><span>🌙</span><span>See all Root days 🥕 in the Biodynamic Calendar</span></button>`;
+  return html;
+}
+function storeNote(card, slug){
+  if(card.querySelector(".store-note")) return;
+  const c = STORE_CROPS[slug], g = card.querySelector(".plant-germtemp"); if(!g) return;
+  const n = document.createElement("div"); n.className = "store-note";
+  n.innerHTML = `${c.ic} <b>Harvest on a Root day</b> 🥕 on the Biodynamic Calendar — ${c.note}`;
+  g.after(n);
+  // Both notes fold into two small side-by-side buttons that open a pop-up.
+  g.hidden = true; n.hidden = true;
+  const row = document.createElement("div"); row.className = "info-pills";
+  row.innerHTML = `<button type="button" class="info-pill info-pill-germ"><span class="info-pill-ic">🌡️</span><span>Germination</span></button>`
+    + `<button type="button" class="info-pill info-pill-root"><span class="info-pill-ic">${c.ic}</span><span>Harvest tip</span></button>`;
+  g.before(row);
+  const germText = g.innerHTML.replace(/^\s*🌡️\s*<b>[^<]*<\/b>\s*/, "");
+  if(slug === "garlic"){
+    row.querySelector(".info-pill-germ").addEventListener("click", () => infoPop("🌡️ Germination", germText + GARLIC_CHILL_TIP));
+  } else row.querySelector(".info-pill-germ").addEventListener("click", () => infoPop("🌡️ Germination", germText));
+  row.querySelector(".info-pill-root").addEventListener("click", () => infoPop(`${c.ic} Harvest on a Root day`, `🥕 On the Biodynamic Calendar, ${c.note}`));
+}
+/* Garlic only: cloves are chilled in the fridge 6–8 weeks before planting.
+   The Germination pop-up explains it and logs the date they went in.
+   Saved under "garlicchill:<season>" as [{ date, addedAt }]; each entry
+   locks 48h after it's added (same EDIT_LOCK_MS / global unlock). */
+const GARLIC_CHILL_TIP = `<div class="chill-tip">❄️ <b>Chill first:</b> keep the cloves in the fridge for <b>6–8 weeks</b> before planting (about 40°F, in a paper bag, away from fruit). It helps garlic form bulbs in Florida.</div>`;
+function chillDate(iso){ const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function chillPlus(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function chillFmt(d){ return d.toLocaleDateString("en-US", { month:"short", day:"numeric" }); }
+/* Garlic: "❄️ Cloves in fridge" sits with Planted / Fruiting and opens the
+   app's garlic fridge log (date + where the cloves came from) right on the
+   card. Once a date is logged the button reads "In fridge <date>" with a ✅
+   and the panel shows when they're ready to plant (6–8 weeks later). */
+function chillRange(a, b){ return a.getMonth() === b.getMonth() ? `${chillFmt(a)}–${b.getDate()}` : `${chillFmt(a)} – ${chillFmt(b)}`; }
+function garlicFridgeTile(wrap, ff){
+  const tile = wrap.querySelector('.sub-tile[data-k="fridge"]'); if(!tile) return;
+  tile.classList.add("sub-tile-fridge");
+  const ready = document.createElement("div"); ready.className = "chill-ready"; ready.hidden = true; ff.before(ready);
+  const sub = document.createElement("div"); sub.className = "chill-sub"; sub.textContent = "Chill the cloves 6–8 weeks before planting. Log the day they went in the fridge:"; ready.before(sub);
+  const update = async () => {
+    const log = await getFridgeLog("garlic"), f = log && log[0], d = f && chillDate(f.dateISO || f.date);
+    const nm = tile.querySelector(".sub-tile-name"); const want = d ? `In fridge ${chillFmt(d)}` : "Cloves in fridge";
+    if(nm.textContent !== want) nm.textContent = want;
+    tile.classList.toggle("done", !!d);
+    const ic = tile.querySelector(".sub-tile-ic"), icw = d ? "✅" : "❄️"; if(ic && ic.textContent !== icw) ic.textContent = icw;
+    ready.hidden = !d; sub.hidden = !!d;
+    const r = d ? `Ready to plant <b>${chillRange(chillPlus(d, 42), chillPlus(d, 56))}</b>` : "";
+    if(ready.innerHTML !== r) ready.innerHTML = r;
+    // Also shown at the top of "Your season", above Transplanted.
+    const box = wrap.closest(".card-body") && wrap.closest(".card-body").querySelector(".tidy-season");
+    if(box){
+      let row = box.querySelector(".chill-season");
+      if(!row){ row = document.createElement("div"); row.className = "chill-season"; const t = box.querySelector(".tidy-season-title"); t ? t.after(row) : box.prepend(row); }
+      row.hidden = !d;
+      const h = d ? `<div class="chill-season-k">❄️ In fridge</div><span class="tag-green">🌱 in fridge ${chillFmt(d)}${f.source ? ` · cloves from ${f.source}` : ""}</span><div class="chill-season-plant">🌱 Ready to plant ${chillRange(chillPlus(d, 42), chillPlus(d, 56))}</div>` : "";
+      if(row.innerHTML !== h){
+        row.innerHTML = h;
+        // Let the season box re-check whether it should stay open.
+        const ar = box.querySelector(".actual-row"); if(ar){ const c = document.createComment(""); ar.appendChild(c); c.remove(); }
+      }
+    }
+  };
+  update();
+  new MutationObserver(() => setTimeout(update, 300)).observe(ff, { childList:true, subtree:true });
+}
+function infoPop(title, html, onClose){
+  let bd = document.getElementById("infoPopBackdrop");
+  if(!bd){
+    bd = document.createElement("div"); bd.id = "infoPopBackdrop"; bd.className = "info-pop-bd";
+    bd.innerHTML = `<div class="info-pop" role="dialog" aria-modal="true"><button type="button" class="info-pop-x" aria-label="Close">CLOSE</button><div class="info-pop-t"></div><div class="info-pop-b"></div></div>`;
+    bd.addEventListener("click", e => { if(e.target === bd || e.target.closest(".info-pop-x")){ bd.classList.remove("open"); const f = bd._onClose; bd._onClose = null; if(f) f(); } });
+    document.body.appendChild(bd);
+  }
+  if(bd._onClose){ const f = bd._onClose; bd._onClose = null; f(); }
+  bd._onClose = onClose || null;
+  bd.querySelector(".info-pop-t").textContent = title;
+  bd.querySelector(".info-pop-b").innerHTML = html;
+  bd.classList.add("open");
+}
+function storeHarvestTile(wrap, body, slug){
+  if(wrap.querySelector('.sub-tile[data-k="store"]')) return;
+  const tiles = wrap.querySelector(".sub-tiles"); if(!tiles) return;
+  const tile = document.createElement("button");
+  tile.type = "button"; tile.className = "sub-tile sub-tile-store"; tile.dataset.k = "store"; tile.setAttribute("aria-expanded", "false");
+  tile.innerHTML = `<span class="sub-tile-ic">${STORE_CROPS[slug].ic}</span><span class="sub-tile-name">Harvest days</span><span class="sub-tile-count"></span>`;
+  const fruitTile = tiles.querySelector('.sub-tile[data-k="fruit"]');
+  if(fruitTile) fruitTile.after(tile); else tiles.appendChild(tile);
+  const panel = document.createElement("div"); panel.className = "sub-panel"; panel.dataset.k = "store"; panel.hidden = true;
+  const box = document.createElement("div"); box.className = "store-box"; panel.appendChild(box);
+  wrap.appendChild(panel);
+  const draw = () => { box.innerHTML = storeHarvestHTML(body, slug); };
+  draw();
+  tile.addEventListener("click", draw);
+  box.addEventListener("click", e => {
+    if(!e.target.closest(".store-cal-btn")) return;
+    const tb = document.querySelector('.tabbtn[data-tab="biodynamic"]'); if(tb) tb.click();
+    setTimeout(() => { const rb = document.querySelector('#tab-biodynamic nav.bc-tabs button[data-bctype="root"]'); if(rb) rb.click(); }, 60);
+  });
 }
 function initSubTiles(root){
   root.querySelectorAll(".sub-wrap").forEach(wrap => {
@@ -12574,7 +12804,7 @@ async function renderGrid(sectionKey, containerId){
               if(p.slug === "tomatoes") vs.sort(varietyDtmCompare);
               const varietiesLine = vs.length ? `<div class="sow-card-varieties">${vs.map((v, vi) => `<span class="variety-chip${locked ? " locked" : ""}${varietyNoGerm(v) ? " no-germ" : ""}${varietyNoGermReason(v) ? " no-germ-temp" : ""}" data-i="${i}" data-vi="${vi}" data-src="${fertEsc(varietySourceText(v))}">${varietyName(v)}${varietyNoGermReason(v) ? " 🌡️" : ""}<span class="variety-meta-badge">${varietyMetaText(v, p.slug)}</span><a class="variety-search-link" href="${varietySearchUrl(varietyName(v), p.name)}" target="_blank" rel="noopener" title="Search for this variety online">🌐</a></span>`).join("")}</div>` : "";
               const failed = !!(d && typeof d === "object" && d.noGerm) || (vs.length > 0 && vs.every(varietyNoGerm));
-              return `<div class="sow-card${locked ? " locked" : ""}${varietiesLine ? "" : " bare"}${failed ? " sow-failed" : ""}" data-i="${i}">
+              return `<div class="sow-card${locked ? " locked" : ""}${varietiesLine ? "" : " bare"}${failed ? " sow-failed" : ""}" data-i="${i}" data-date="${entryDate(d) || ""}">
                 <div class="sow-card-head"><span class="tag-green">🌱 ${p.slug === "garlic" ? "planted" : "seeded"} ${fmtTagDate(entryDate(d))}${fmtTagTemp(entryTemp(d))}${locked ? ' <span class="done-tag-lock">🔒</span>' : ""}</span>${d && d.where ? ` <span class="sow-where-badge ${d.where}">${d.where === "indoor" ? "🏠 Indoors" : "🌤️ Direct"}</span>` : ""}</div>
                 ${varietiesLine}
               </div>`;
@@ -17346,10 +17576,10 @@ async function openBugSheet(p, onChange, editId, icon){
     const sig = chips.textContent.replace(/\s+/g, " ").trim();
     if(field.dataset.afSig !== undefined && sig !== field.dataset.afSig && field.dataset.afOpen === "1" && count > 0) field.dataset.afOpen = "";
     field.dataset.afSig = sig;
-    // A ✕ in the open entry boxes' top-right corner closes them.
+    // A "CLOSE" word in the open entry boxes' top-right corner closes them.
     if(!field._afClose){
       const x = document.createElement("button");
-      x.type = "button"; x.className = "af-close"; x.setAttribute("aria-label", "Close"); x.title = "Close"; x.textContent = "✕";
+      x.type = "button"; x.className = "af-close"; x.setAttribute("aria-label", "Close"); x.title = "Close"; x.textContent = "CLOSE";
       x.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); field.dataset.afOpen = ""; field.classList.remove("af-open"); apply(field); });
       field.appendChild(x); field._afClose = x;
     }
@@ -17377,22 +17607,32 @@ async function openBugSheet(p, onChange, editId, icon){
       (isPot && !!(tChips && tChips.children.length)) ||
       ((isPot || isOut) && !!(sChips && sChips.children.length)));
     // Sweet potatoes: the slip form always waits behind its button, even before the first planting.
-    const has = count > 0 || passed || (slips && btn.classList.contains("af-sow"));
+    // A crop with nothing logged yet this season: the whole "Your season" box
+    // waits behind one wide button, so the card stays short until you start.
+    const tsBox = field.closest(".tidy-season");
+    const fresh = btn.classList.contains("af-sow") && count === 0 && !(tChips && tChips.children.length) && !(sChips && sChips.children.length)
+      && !(tsBox && tsBox.querySelector(".chill-season:not([hidden])"));
+    const has = count > 0 || passed || (slips && btn.classList.contains("af-sow")) || fresh;
     const collapse = formHere && has && !open;
     // Slip crops: hide the empty "Slips planted" box until a planting is logged or the form is opened.
-    if(slips && btn.classList.contains("af-sow")){ const ts = field.closest(".tidy-season"); if(ts) ts.classList.toggle("slips-empty", count === 0 && !open); }
+    if(btn.classList.contains("af-sow")){ const ts = field.closest(".tidy-season"); if(ts) ts.classList.toggle("slips-empty", (slips ? count === 0 : fresh) && !open); }
+    btn.classList.toggle("af-fresh", fresh && !slips);
+    // Not started yet: "Start this season" sits next to "Season DONE", same size.
+    { const card = field.closest(".plant-card"), sar = card && card.querySelector(".season-actions-row");
+      if(fresh && !slips && sar){ if(btn.parentElement !== sar) sar.prepend(btn); sar.classList.add("fresh-pair"); }
+      else if(sar && btn.parentElement === sar){ const st = stackFor(field); if(st) st.prepend(btn); sar.classList.remove("fresh-pair"); } }
     field.classList.toggle("af-collapsed", collapse);
     field.classList.toggle("af-none", formHere && passed && !open);
     field.classList.toggle("af-open", formHere && has && open && !btn.classList.contains("af-sprouted"));
     const FIRST = { pottedup: "🪴 Pot up seedlings", transplant: "🏡 Move to the garden" };
     const firstKey = isPot ? "pottedup" : isOut ? "transplant" : "";
-    const nextLabel = open ? "▲ Hide entry boxes" : (count === 0 && FIRST[firstKey]) ? FIRST[firstKey] : btn.dataset.openLabel;
+    const nextLabel = open ? "▲ Hide entry boxes" : (count === 0 && FIRST[firstKey]) ? FIRST[firstKey] : (fresh && !slips) ? FRESH_SOW_LABEL : btn.dataset.openLabel;
     if(btn.dataset.shownLabel !== nextLabel){ setBtnLabel(btn, nextLabel); btn.dataset.shownLabel = nextLabel; }
     const show = formHere && has && !btn.classList.contains("af-sprouted");
     btn.classList.toggle("af-show", show);
     btn.classList.toggle("af-is-open", show && open);
     // Keep the stack in section order (sow, pot up, transplant) and hide it when empty.
-    const stack = btn.parentElement;
+    const stack = btn.classList.contains("af-fresh") ? stackFor(field) : btn.parentElement;
     if(stack && stack.classList.contains("af-stack")){
       const row = field.closest(".actual-row");
       const order = [...row.querySelectorAll(":scope > .actual-field")].map(f => f._afBtn).filter(b => b && b.parentElement === stack);
@@ -22918,8 +23158,183 @@ function peaSVG(name, pickedHex){
 const MORE_TILE_CROPS = {
   bushbeans:"bean", longbeans:"bean", wingedbeans:"bean", puertoricanblackbeans:"bean",
   beets:"root", carrots:"root", radishes:"root", turnips:"root",
-  broccoli:"broc", cauliflower:"broc", fennel:"fennel", parsley:"parsley", basil:"basil", dill:"dill", cilantro:"cilantro", nasturtium:"nasturtium", roselle:"roselle", snappeas:"pea", peas:"pea", snowpeas:"pea"
+  broccoli:"broc", cauliflower:"broc", fennel:"fennel", parsley:"parsley", basil:"basil", dill:"dill", cilantro:"cilantro", nasturtium:"nasturtium", roselle:"roselle", snappeas:"pea", peas:"pea", snowpeas:"pea",
+  rattlesnake:"bean", pigeonpeas:"bean",
+  squash:"squash", cucumbers:"cuke", luffa:"cuke", muskmelon:"melon", watermelon:"melon",
+  zinnia:"flower", cosmos:"flower", marigold:"flower", sunnhemp:"flower",
+  spinach:"leaf", nigerianspinach:"leaf", peanuts:"peanut"
 };
+/* More picture tiles: squash, cucumbers, luffa, melons, flowers, peanuts and
+   sunn hemp — each drawn from its variety name (shape + color). Colors you
+   pick for a variety win. */
+let CUC_UID = 0;
+function cucHex(h, f){ // f<0 darker, f>0 lighter
+  const n = parseInt(String(h).slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const m = c => Math.max(0, Math.min(255, Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f)));
+  return "#" + [m(r), m(g), m(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function cucGrad(id, col, rad){
+  return rad ? `<radialGradient id="${id}" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="${cucHex(col, .38)}"/><stop offset=".55" stop-color="${col}"/><stop offset="1" stop-color="${cucHex(col, -.32)}"/></radialGradient>`
+             : `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cucHex(col, .35)}"/><stop offset=".55" stop-color="${col}"/><stop offset="1" stop-color="${cucHex(col, -.3)}"/></linearGradient>`;
+}
+const CUC_WORD_HEX = { white:"#EFEBD8", yellow:"#F2C230", golden:"#E9B12C", gold:"#E9B12C", orange:"#E8782A", red:"#C8422A", green:"#4F8A35", "dark green":"#2F5A2A", blue:"#7C9AA6", gray:"#B9BFA8", grey:"#B9BFA8", tan:"#D9B07A", striped:"" };
+function cucWordCol(name){
+  const n = String(name).toLowerCase();
+  for(const k of ["dark green","white","yellow","golden","gold","orange","red","blue","gray","grey","tan"]) if(new RegExp("\\b" + k + "\\b").test(n)) return CUC_WORD_HEX[k];
+  return "";
+}
+function squashInfo(name){
+  const n = String(name).toLowerCase(); let o;
+  if(/butternut|waltham|honeynut/.test(n)) o = { shape:"butternut", col:"#E0A458" };
+  else if(/seminole/.test(n)) o = { shape:"bell", col:"#D9A35E" };
+  else if(/zucchini|courgette|cocozelle|costata|black beauty|dark star|grey squash|cousa|lebanese/.test(n)) o = { shape:"long", col:/golden|gold|yellow/.test(n) ? "#E9B12C" : /cousa|lebanese|grey|gray/.test(n) ? "#A9C27A" : "#3F7A35", fleck:!/golden|gold|yellow/.test(n) };
+  else if(/tromboncino|trombetta|zucchetta/.test(n)) o = { shape:"trombone", col:"#B7C97A" };
+  else if(/crookneck|straightneck|yellow summer|summer squash/.test(n)) o = { shape:"crook", col:"#F2C230" };
+  else if(/patty ?pan|scallop|sunburst|custard/.test(n)) o = { shape:"pan", col:/white/.test(n) ? "#EFEBD8" : /green/.test(n) ? "#7FA94A" : "#F2D04A" };
+  else if(/acorn|table queen|carnival|sweet dumpling|delicata/.test(n)) o = { shape:/delicata/.test(n) ? "long" : "acorn", col:/carnival|dumpling|delicata/.test(n) ? "#E9D9A8" : "#2F4A2A", stripe:/carnival|dumpling|delicata/.test(n) ? "#3F7A35" : "" };
+  else if(/spaghetti/.test(n)) o = { shape:"oval", col:"#F2D27A" };
+  else if(/kabocha|buttercup|hubbard|red kuri|kuri|marina/.test(n)) o = { shape:"kabocha", col:/red kuri|kuri/.test(n) ? "#D9642A" : /hubbard|blue/.test(n) ? "#7C9AA6" : "#3F5E3A", spot:!/kuri/.test(n) };
+  else if(/cushaw/.test(n)) o = { shape:"crook", col:"#E9E2C8", stripe:"#4F8A35" };
+  else if(/sikil|pepita|mayan/.test(n)) o = { shape:"pumpkin", col:"#6E9A52", stripe:"#E9E2C8" };
+  else if(/calabaza|tropical pumpkin|la primera|cuban/.test(n)) o = { shape:"pumpkin", col:"#B8873A", stripe:"#7FA05A" };
+  else if(/moschata|long island cheese|cheese/.test(n)) o = { shape:"pumpkin", col:"#E3C08A" };
+  else o = { shape:"pumpkin", col:"#E8782A" };
+  const w = cucWordCol(name); if(w && !/butternut|seminole/.test(n)) o.col = w;
+  return o;
+}
+function squashSVG(name, picked){
+  const o = squashInfo(name); if(picked && picked.length) o.col = picked[0];
+  const id = "sq" + (CUC_UID++), dk = cucHex(o.col, -.38), stem = `<path d="M20 9.5Q20.5 6 23 4.5" stroke="#6B5A2A" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  let d = `<defs>${cucGrad(id, o.col, true)}</defs>`, g = "";
+  if(o.shape === "pumpkin" || o.shape === "kabocha"){
+    const ry = o.shape === "kabocha" ? 10.5 : 12.5, cy = 24;
+    [[-10, 6.5], [10, 6.5], [-5, 8], [5, 8], [0, 8.5]].forEach(([dx, rx]) => { g += `<ellipse cx="${20 + dx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})" stroke="${dk}" stroke-width=".5"/>`; });
+    if(o.stripe) [-10, -5, 0, 5, 10].forEach(dx => { g += `<path d="M${20 + dx} ${cy - ry + 1.5}Q${20 + dx * 1.15} ${cy} ${20 + dx} ${cy + ry - 1.5}" stroke="${o.stripe}" stroke-width="1.3" fill="none" opacity=".85"/>`; });
+    if(o.spot) for(let i = 0; i < 9; i++) g += `<circle cx="${10 + (i * 7) % 21}" cy="${17 + (i * 5) % 14}" r=".7" fill="${cucHex(o.col, .45)}"/>`;
+    g = stem.replace("9.5", String(cy - ry + 1.5)) + g;
+  } else if(o.shape === "bell"){
+    g = `<path d="M20 9Q14 9 14 15Q14 19 11 23Q8 28 11 32Q15 36 20 36Q25 36 29 32Q32 28 29 23Q26 19 26 15Q26 9 20 9Z" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/>`
+      + `<path d="M17 12Q16 24 15 34M23 12Q24 24 25 34" stroke="${dk}" stroke-width=".5" fill="none" opacity=".6"/>` + stem.replace("9.5", "9.5");
+  } else if(o.shape === "butternut"){
+    g = `<path d="M18 7Q15.5 7 15.5 11L15.5 19Q11 22 11 28Q11 36 20 36Q29 36 29 28Q29 22 24.5 19L24.5 11Q24.5 7 22 7Z" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/>`
+      + `<path d="M20 7Q20.3 4.5 22 3.5" stroke="#6B5A2A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  } else if(o.shape === "long"){
+    g = `<g transform="rotate(-35 20 21)"><rect x="4" y="16" width="32" height="10" rx="5" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/>`
+      + (o.fleck ? `<path d="M8 19H32M8 23H32" stroke="${cucHex(o.col, .3)}" stroke-width=".8" stroke-dasharray="2 1.6" opacity=".8"/>` : "")
+      + (o.stripe ? `<path d="M9 18V24M14 17V25M19 17V25M24 17V25M29 18V24" stroke="${o.stripe}" stroke-width="1.2"/>` : "")
+      + `<rect x="34" y="19" width="4" height="4" rx="1" fill="#6B8A3A"/></g>`;
+  } else if(o.shape === "crook"){
+    g = `<path d="M12 35Q4 33 7 25Q10 18 18 16Q22 15 23 11Q24 7 27 6Q31 6 30 10Q29 14 27 18Q24 25 20 30Q17 35 12 35Z" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/>`
+      + (o.stripe ? `<path d="M23 12Q20 20 12 30M27 9Q24 20 17 32" stroke="${o.stripe}" stroke-width="1.2" fill="none"/>` : `<g fill="${cucHex(o.col, -.15)}"><circle cx="12" cy="27" r=".8"/><circle cx="16" cy="23" r=".8"/><circle cx="11" cy="31" r=".8"/></g>`)
+      + `<path d="M28 6.5Q29 4 31 3.5" stroke="#6B8A3A" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  } else if(o.shape === "trombone"){
+    g = `<path d="M10 35Q4 34 5 28Q6 24 11 24Q14 24 16 20Q19 13 22 8Q24 4 27 5Q29 6 28 9Q24 17 21 25Q18 33 14 35Q12 36 10 35Z" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/>`;
+  } else if(o.shape === "pan"){
+    let p = ""; for(let i = 0; i < 12; i++){ const a = i / 12 * Math.PI * 2, a2 = (i + .5) / 12 * Math.PI * 2;
+      p += `${i ? "Q" : "M"}${i ? `${(20 + Math.cos(a2 - Math.PI / 12) * 15.5).toFixed(1)} ${(23 + Math.sin(a2 - Math.PI / 12) * 9.5).toFixed(1)} ` : ""}${(20 + Math.cos(a) * 13).toFixed(1)} ${(23 + Math.sin(a) * 8).toFixed(1)}`; }
+    g = `<path d="${p}Z" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/><ellipse cx="20" cy="21" rx="3" ry="1.8" fill="${cucHex(o.col, -.25)}"/>`;
+  } else if(o.shape === "acorn"){
+    g = `<path d="M20 9Q10 9 8 19Q7 28 20 36Q33 28 32 19Q30 9 20 9Z" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/>`
+      + `<path d="M14 10Q11 22 20 36M26 10Q29 22 20 36M20 9V36" stroke="${o.stripe || dk}" stroke-width="${o.stripe ? 1.4 : .7}" fill="none" opacity=".8"/>` + stem.replace("9.5", "9.5");
+  } else { // oval
+    g = `<ellipse cx="20" cy="22" rx="15" ry="10" transform="rotate(-20 20 22)" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/><path d="M33 15Q35 13 36 12" stroke="#6B5A2A" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${d}${g}</svg>`;
+}
+function cukeSVG(name, slug, picked){
+  const n = String(name).toLowerCase(), id = "cu" + (CUC_UID++);
+  let col = "#3F7A35", kind = "slicer";
+  if(slug === "luffa"){ kind = /angled|ridged|acutangula|silk/.test(n) ? "angled" : "luffa"; col = "#5E8F3A"; }
+  else if(/lemon|crystal apple|round/.test(n)){ kind = "round"; col = "#EAD45A"; }
+  else if(/armenian|snake|yard ?long|metki/.test(n)){ kind = "armenian"; col = "#A9C27A"; }
+  else if(/pickl|boston|national|cornichon|gherkin|calypso|homemade/.test(n)){ kind = "pickle"; col = "#4F8A35"; }
+  else if(/white|miniature white|salt and pepper/.test(n)){ col = "#EFEBD8"; }
+  else if(/suyo|japanese|burpless|english|telegraph|tasty green/.test(n)){ kind = "long"; }
+  const w = cucWordCol(name); if(w && kind !== "round") col = w;
+  if(picked && picked.length) col = picked[0];
+  const dk = cucHex(col, -.4); let g;
+  if(kind === "round") g = `<circle cx="20" cy="22" r="12" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/><g fill="${cucHex(col, -.2)}"><circle cx="15" cy="18" r=".8"/><circle cx="24" cy="17" r=".8"/><circle cx="19" cy="26" r=".8"/><circle cx="26" cy="25" r=".8"/></g><path d="M20 10Q21 7 23 6" stroke="#6B8A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  else {
+    const len = kind === "pickle" ? 22 : kind === "armenian" ? 34 : kind === "long" || kind === "luffa" || kind === "angled" ? 33 : 28, h = kind === "pickle" ? 10 : kind === "luffa" || kind === "angled" ? 8.5 : 8;
+    const x0 = 20 - len / 2, y0 = 21 - h / 2;
+    g = `<g transform="rotate(-35 20 21)"><rect x="${x0}" y="${y0}" width="${len}" height="${h}" rx="${h / 2}" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/>`;
+    if(kind === "armenian" || kind === "angled") for(let i = 1; i < 3; i++) g += `<path d="M${x0 + 2} ${y0 + h * i / 3}H${x0 + len - 2}" stroke="${dk}" stroke-width=".7" opacity=".7"/>`;
+    else if(kind === "luffa") g += `<path d="M${x0 + 3} ${y0 + h * .35}H${x0 + len - 3}M${x0 + 3} ${y0 + h * .7}H${x0 + len - 3}" stroke="${cucHex(col, .3)}" stroke-width=".6" opacity=".8"/>`;
+    else { for(let i = 0; i < (kind === "pickle" ? 7 : 5); i++) g += `<circle cx="${x0 + 3 + i * (len - 6) / (kind === "pickle" ? 6 : 4)}" cy="${y0 + (i % 2 ? h * .32 : h * .68)}" r="${kind === "pickle" ? .9 : .6}" fill="${cucHex(col, kind === "pickle" ? -.35 : .35)}"/>`; }
+    g += `<rect x="${x0 + len - 1}" y="${21 - 1.6}" width="3" height="3.2" rx="1" fill="#6B8A3A"/>`;
+    if(kind === "luffa" || kind === "angled") g += `<path d="M${x0 - 1} 21q-2 -1 -3 0" stroke="#E9C93A" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    g += `</g>`;
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${cucGrad(id, col, kind === "round")}</defs>${g}</svg>`;
+}
+function melonSVG(name, slug, picked){
+  const n = String(name).toLowerCase(), id = "ml" + (CUC_UID++);
+  let g = "", col;
+  if(slug === "watermelon"){
+    const dark = /sugar baby|black|dark|moon|blacktail|bush sugar/.test(n), pale = /charleston|gray|grey|tendersweet/.test(n), long = /charleston|jubilee|long|allsweet|congo|tendersweet|carolina cross/.test(n);
+    col = dark ? "#26431F" : pale ? "#B9C9A0" : "#7FB04A"; if(picked && picked.length) col = picked[0];
+    const rx = long ? 16 : 13, ry = long ? 10.5 : 12.5, dk = cucHex(col, -.45);
+    g = `<clipPath id="${id}c"><ellipse cx="20" cy="22" rx="${rx}" ry="${ry}"/></clipPath><ellipse cx="20" cy="22" rx="${rx}" ry="${ry}" fill="url(#${id})"/><g clip-path="url(#${id}c)">`;
+    if(!dark) for(let i = -2; i <= 2; i++) g += `<path d="M${20 + i * rx * .38} ${22 - ry + 1}Q${20 + i * rx * .45 + 1.5} 22 ${20 + i * rx * .38} ${22 + ry - 1}" stroke="${pale ? "#6E8A5A" : "#2F5A23"}" stroke-width="${pale ? .8 : 2.2}" fill="none" stroke-linejoin="round" opacity=".9"/>`;
+    if(/moon/.test(n)) g += `<circle cx="15" cy="18" r="3" fill="#E9C93A"/><g fill="#E9C93A"><circle cx="24" cy="25" r="1.2"/><circle cx="27" cy="18" r=".9"/><circle cx="19" cy="28" r=".8"/></g>`;
+    g += `</g><ellipse cx="20" cy="22" rx="${rx}" ry="${ry}" fill="none" stroke="${dk}" stroke-width=".6"/>`;
+    g += `<path d="M${20 - rx + .5} 22q-2.5 -1 -3.5 -3" stroke="#6B8A3A" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${cucGrad(id, col, true)}</defs>${g}</svg>`;
+  }
+  const honey = /honeydew|casaba|crenshaw|canary|juan canary|santa claus|piel de sapo/.test(n), canary = /canary/.test(n);
+  col = canary ? "#EFC93A" : honey ? "#DCE3B8" : "#D8B57A"; if(picked && picked.length) col = picked[0];
+  const dk = cucHex(col, -.4);
+  g = `<clipPath id="${id}c"><circle cx="20" cy="22" r="13"/></clipPath><circle cx="20" cy="22" r="13" fill="url(#${id})"/><g clip-path="url(#${id}c)">`;
+  if(!honey){ // netted rind
+    let net = ""; for(let i = 0; i < 8; i++){ const a = i * Math.PI / 4; net += `M${(20 + Math.cos(a) * 12.5).toFixed(1)} ${(22 + Math.sin(a) * 12.5).toFixed(1)}Q${(20 + Math.cos(a + .8) * 5).toFixed(1)} ${(22 + Math.sin(a + .8) * 5).toFixed(1)} ${(20 + Math.cos(a + 1.6) * 12.5).toFixed(1)} ${(22 + Math.sin(a + 1.6) * 12.5).toFixed(1)}`; }
+    g += `<path d="${net}" stroke="#F3E6C4" stroke-width=".9" fill="none" opacity=".9"/>`;
+    if(/ribbed|charentais|athena|hale|hearts of gold|ananas/.test(n)) for(let i = -2; i <= 2; i++) g += `<path d="M${20 + i * 5} 9.5Q${20 + i * 6} 22 ${20 + i * 5} 34.5" stroke="#7FA05A" stroke-width=".9" fill="none"/>`;
+  }
+  g += `</g><circle cx="20" cy="22" r="13" fill="none" stroke="${dk}" stroke-width=".6"/>`;
+  g += `<path d="M20 9.3Q21 6.5 23.5 5.5" stroke="#6B8A3A" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${cucGrad(id, col, true)}</defs>${g}</svg>`;
+}
+const FLOWER_WORD_HEX = { red:"#D1291F", scarlet:"#D1291F", crimson:"#B0123A", pink:"#E879A8", rose:"#E06A8E", magenta:"#C2257A", purple:"#8A3FB0", lavender:"#B79AD9", lilac:"#B79AD9", orange:"#F07E1C", yellow:"#F4C21E", lemon:"#F4D84A", gold:"#E9A81C", golden:"#E9A81C", white:"#F6F3EA", cream:"#F3E9C8", salmon:"#F2957A", peach:"#F6B48A", coral:"#F2735A", lime:"#B5D84A", green:"#9CC85A", burgundy:"#7E1F3A", wine:"#7E1F3A", apricot:"#F6A85A", copper:"#C8642A", bronze:"#B5652A", mahogany:"#7A2A1E" };
+function flowerCol(name, slug){
+  const n = String(name).toLowerCase();
+  for(const k of Object.keys(FLOWER_WORD_HEX)) if(new RegExp("\\b" + k).test(n)) return FLOWER_WORD_HEX[k];
+  if(slug === "marigold") return /french|durango|bonanza|queen sophia|harlequin/.test(n) ? "#E8781E" : "#F4A81E";
+  if(slug === "cosmos") return /sulphur|klondike|bright lights|cosmic/.test(n) ? "#F07E1C" : /sensation|versailles|picotee|seashell/.test(n) ? "#E879A8" : "#E879A8";
+  if(slug === "sunnhemp") return "#F4C21E";
+  return /benary|queen|lime/.test(n) ? "#E06A8E" : /zahara|profusion/.test(n) ? "#F07E1C" : "#E0457A";
+}
+function flowerSVG(name, slug, picked){
+  const col = (picked && picked.length) ? picked[0] : flowerCol(name, slug), dk = cucHex(col, -.35), lt = cucHex(col, .3), n = String(name).toLowerCase();
+  let g = `<path d="M20 26Q19 32 20 39" stroke="#4F8A35" stroke-width="1.8" fill="none"/><path d="M20 33Q15 30 12 32Q15 35 20 34Z" fill="#5E9A3E"/>`;
+  if(slug === "sunnhemp"){
+    g = `<path d="M20 39V10" stroke="#4F8A35" stroke-width="1.6"/>`;
+    [[13,"l"],[17,"r"],[21,"l"],[25,"r"],[29,"l"]].forEach(([y, s]) => { const x = s === "l" ? 15 : 25; g += `<path d="M20 ${y + 2}L${x} ${y}" stroke="#4F8A35" stroke-width="1"/><path d="M${x} ${y - 3}q3.5 0 3.5 3q0 3 -3.5 3q-3.5 0 -3.5 -3q0 -3 3.5 -3Z" fill="${col}" stroke="${dk}" stroke-width=".4"/><path d="M${x - 2} ${y + 1}q2 2 4 0" fill="${cucHex(col, -.2)}"/>`; });
+    g += `<ellipse cx="20" cy="8" rx="2" ry="3" fill="${lt}" stroke="${dk}" stroke-width=".4"/>`;
+    return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+  }
+  if(slug === "cosmos"){
+    for(let i = 0; i < 8; i++) g += `<ellipse cx="20" cy="9" rx="3.6" ry="7.2" transform="rotate(${i * 45} 20 16)" fill="${col}" stroke="${dk}" stroke-width=".4"/>`;
+    if(/picotee/.test(n)) for(let i = 0; i < 8; i++) g += `<path d="M18 3Q20 1.6 22 3" transform="rotate(${i * 45} 20 16)" stroke="#B0123A" stroke-width="1.2" fill="none"/>`;
+    g += `<circle cx="20" cy="16" r="3.6" fill="#F2C230" stroke="#C99A1A" stroke-width=".5"/>`;
+  } else if(slug === "marigold"){
+    for(let r = 0; r < 3; r++){ const rad = 10 - r * 3; for(let i = 0; i < 12; i++){ const a = (i + r * .5) / 12 * Math.PI * 2; g += `<circle cx="${(20 + Math.cos(a) * rad * .8).toFixed(1)}" cy="${(15 + Math.sin(a) * rad * .8).toFixed(1)}" r="${(3.4 - r * .5).toFixed(1)}" fill="${r === 1 ? lt : r === 2 ? cucHex(col, .15) : col}" stroke="${dk}" stroke-width=".35"/>`; } }
+    if(/harlequin|durango|bonanza|french|sophia/.test(n)) g += `<circle cx="20" cy="15" r="4.5" fill="#B5371E" opacity=".55"/>`;
+    g += `<circle cx="20" cy="15" r="2.2" fill="${dk}"/>`;
+  } else { // zinnia: layered rows of petals
+    for(let r = 0; r < 3; r++){ const k = 14 - r * 2, len = 9 - r * 2.4; for(let i = 0; i < k; i++) g += `<ellipse cx="20" cy="${16 - len}" rx="${2.6 - r * .4}" ry="${len * .62}" transform="rotate(${(i + r * .5) * 360 / k} 20 16)" fill="${r === 0 ? col : r === 1 ? cucHex(col, .12) : lt}" stroke="${dk}" stroke-width=".35"/>`; }
+    g += `<circle cx="20" cy="16" r="2.6" fill="#F2C230" stroke="${dk}" stroke-width=".4"/><g fill="#B5371E"><circle cx="19" cy="15.4" r=".5"/><circle cx="21.2" cy="16.4" r=".5"/><circle cx="19.6" cy="17.2" r=".5"/></g>`;
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${g}</svg>`;
+}
+function peanutSVG(name, picked){
+  const n = String(name).toLowerCase(), col = (picked && picked.length) ? picked[0] : "#D9B07A", dk = cucHex(col, -.4), id = "pn" + (CUC_UID++);
+  const pod = (x, y, r) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 9} ${y}q0 -5 5 -5q3 0 4 2q1 -2 4 -2q5 0 5 5q0 5 -5 5q-3 0 -4 -2q-1 2 -4 2q-5 0 -5 -5Z" fill="url(#${id})" stroke="${dk}" stroke-width=".6"/>`
+    + `<path d="M${x - 7} ${y - 1.5}h14M${x - 7} ${y + 1.5}h14" stroke="${dk}" stroke-width=".4" stroke-dasharray="1 1.2" opacity=".7"/></g>`;
+  let g = pod(17, 15, -20) + pod(23, 27, 15);
+  if(/valencia|red|tennessee|spanish/.test(n)) g += `<ellipse cx="30" cy="12" rx="2.8" ry="2" fill="${/red|tennessee|valencia/.test(n) ? "#A2342A" : "#E7B9A0"}" stroke="${dk}" stroke-width=".4"/><ellipse cx="34" cy="15" rx="2.6" ry="1.9" fill="${/red|tennessee|valencia/.test(n) ? "#A2342A" : "#E7B9A0"}" stroke="${dk}" stroke-width=".4"/>`;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${cucGrad(id, col, false)}</defs>${g}</svg>`;
+}
+
 function moreChipTiles(){
   Object.keys(MORE_TILE_CROPS).forEach(slug => {
     document.querySelectorAll(`#sow-chips-${slug} .sow-card:not(.editing) .sow-card-varieties`).forEach(box => {
@@ -22935,12 +23350,15 @@ function moreChipTiles(){
         const dtm = (bits.find(x => /^\d+(\s*[–-]\s*\d+)?\s*d$/i.test(x)) || "").replace(/\s*d$/i, "");
         const flags = bits.filter(x => /^(F1|OP|H)$/.test(x));
         const clean = name.replace(/[❤️]/g, "").replace(/\(.*?\)/g, " ").trim();
-        const pickMap = MORE_TILE_CROPS[slug] === "root" ? ROOT_PICK_HEX : (typeof PE_PICK_HEX !== "undefined" ? PE_PICK_HEX : {});
+        const pickMap = MORE_TILE_CROPS[slug] === "root" ? ROOT_PICK_HEX : MORE_TILE_CROPS[slug] === "leaf" ? LEAF_PICK_HEX : MORE_TILE_CROPS[slug] === "flower" ? FLOWER_WORD_HEX : (typeof PE_PICK_HEX !== "undefined" ? PE_PICK_HEX : {});
         const picked = swatches.map(sw => pickMap[String(sw.title || "").toLowerCase()]).filter(Boolean);
         const pic = document.createElement("span"); pic.className = "tv-pic";
         const kind = MORE_TILE_CROPS[slug];
         pic.innerHTML = kind === "root" ? rootSVG(name, slug, picked) : kind === "broc" ? brocSVG(slug === "cauliflower" ? "cauliflower " + name : name, picked)
-          : kind === "fennel" ? fennelSVG(name, picked) : kind === "parsley" ? parsleySVG(name, picked) : kind === "basil" ? basilSVG(name, picked) : kind === "dill" ? dillSVG(name, picked) : kind === "cilantro" ? cilantroSVG(name, picked) : kind === "nasturtium" ? nasturtiumSVG(name, picked) : kind === "roselle" ? roselleSVG(name, picked) : kind === "pea" ? peaSVG(name, picked) : beanSVG(clean || name, slug, picked);
+          : kind === "fennel" ? fennelSVG(name, picked) : kind === "parsley" ? parsleySVG(name, picked) : kind === "basil" ? basilSVG(name, picked) : kind === "dill" ? dillSVG(name, picked) : kind === "cilantro" ? cilantroSVG(name, picked) : kind === "nasturtium" ? nasturtiumSVG(name, picked) : kind === "roselle" ? roselleSVG(name, picked) : kind === "pea" ? peaSVG(name, picked)
+          : kind === "squash" ? squashSVG(clean || name, picked) : kind === "cuke" ? cukeSVG(clean || name, slug, picked) : kind === "melon" ? melonSVG(clean || name, slug, picked)
+          : kind === "flower" ? flowerSVG(clean || name, slug, picked) : kind === "peanut" ? peanutSVG(clean || name, picked) : kind === "leaf" ? leafPicSVG(clean || name, picked, "leafygreens")
+          : beanSVG(clean || name, slug, picked);
         const nm = document.createElement("span"); nm.className = "tv-name"; nm.textContent = name;
         const tags = document.createElement("span"); tags.className = "tv-meta";
         tags.innerHTML = `${dtm ? `<i class="tv-dtm">${fertEsc(dtm)} days</i>` : ""}${flags.map(f => `<i class="tv-f1">${f}</i>`).join("")}`;
@@ -23552,8 +23970,14 @@ async function loadGardenName(){
 
 /* ===== Settings ▸ How to use this app — short guide. UPDATE "HOWTO" WITH EVERY APP CHANGE (new version + What's new). ===== */
 const HOWTO = {
-  ver: "2026.12.17-325",
+  ver: "2026.12.18-326",
   news: [
+    "Variety drawings now on every seeded crop: squash, cucumbers, luffa, melons, watermelon, zinnia, cosmos, marigold, spinach, peanuts, pigeon peas, rattlesnake beans and sunn hemp",
+    "Every window now closes with the word CLOSE instead of an ✕",
+    "Garlic: your fridge date now also shows at the top of \"Your season\", above Transplanted, with when to plant",
+    "Crops not started yet: the big \"Your season\" box stays closed behind a yellow 🌱 Start this season button, side by side with the green Season DONE — tap it to log your first sowing",
+    "Garlic: the 🌡️ Germination pop-up explains chilling cloves in the fridge 6–8 weeks; tap the ❄️ Cloves in fridge button (next to Planted / Fruiting) to log the date and where the cloves came from; it then reads \"In fridge <date>\" ✅ and shows when to plant",
+    "Onions, garlic and sweet potatoes: two small buttons, 🌡️ Germination and Harvest tip, open a pop-up with the tip (harvest on a Root day so they keep longer in storage)",
     "New Home Screen icon background: soft yellow on top fading to dark green at the bottom (re-add the app to your Home Screen to see it)",
     "HOSS added to the seed company choices (for slips and seeds)",
     "Onion slips and sweet potatoes: the empty \"Slips planted\" box is hidden until you plant slips; the Plant slips button is one wide green bar",
@@ -23585,6 +24009,9 @@ const HOWTO = {
       "Tap a crop card to open it and log the day you <b>seeded</b> and <b>transplanted</b>.",
       "Empty boxes show a light hint of what to type; date boxes say <b>Date</b> until you pick one.",
       "Sweet potatoes and onion slips: tap <b>🍠 Plant sweet potato slips</b> or <b>🧅 Plant onion slips</b> to log a planting — date, variety and seed company only.",
+      "Crops you haven't started yet show a yellow <b>🌱 Start this season</b> button next to Season DONE — tap it to open the sowing boxes (CLOSE closes them).",
+      "Garlic: log the date the cloves went in the fridge with the <b>❄️ Cloves in fridge</b> button on the garlic card — they need 6–8 weeks of chilling before planting.",
+      "Onions, garlic and sweet potatoes keep best when harvested on a Root day — check the Root days on the Biodynamic Calendar.",
       "Each variety tile shows where the seeds came from with a purple <b>🏷️ seed company</b> tag.",
       "<b>+ Add</b> puts in a new crop; type in the box at the top to find one.",
       "Cards sort by the next date coming up and flag <b>Overdue</b> if a date has passed." ]},
