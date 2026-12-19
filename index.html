@@ -13415,8 +13415,14 @@ async function renderGrid(sectionKey, containerId){
             const cols = (v && typeof v === "object" && Array.isArray(v.colors)) ? v.colors.filter(c => fHex[c]) : [];
             if(cols.length && !(fColors.get(k) || []).length) fColors.set(k, cols);
           };
-          try{ (await getActualDatesFor(activeSeason, p.slug, "sow")).forEach(d => entryVarieties(d).forEach(add)); }catch(e){}
-          try{ (await getVarieties(p.slug)).forEach(add); }catch(e){}
+          // Varieties marked "didn't germinate" (struck through) have no fruit coming,
+          // so they stay off this list unless another sowing of them did come up.
+          const goodK = new Set(), failK = new Set();
+          try{ (await getActualDatesFor(activeSeason, p.slug, "sow")).forEach(d => entryVarieties(d).forEach(v => {
+            const k = fKeyOf(cleanV(v)); if(!k) return;
+            if((d && d.noGerm) || varietyNoGerm(v)) failK.add(k); else { goodK.add(k); add(v); }
+          })); }catch(e){}
+          try{ (await getVarieties(p.slug)).forEach(v => { const k = fKeyOf(cleanV(v)); if(!(failK.has(k) && !goodK.has(k))) add(v); }); }catch(e){}
           // Perennials that came back (e.g. strawberries): last seasons' varieties count too.
           if(!seen.size){
             for(const sk of Object.keys(SEASONS)){
@@ -13451,10 +13457,17 @@ async function renderGrid(sectionKey, containerId){
               }
             }
           }
+          failK.forEach(k => { if(!goodK.has(k) && !fLog.some(e => fKeyOf(e.variety) === k)) seen.delete(k); });
           fVarieties = [...seen.values()].sort((a, b) => a.localeCompare(b, undefined, { sensitivity:"base" }));
           const keep = fSel.value;
           fSel.innerHTML = fVarieties.length
-            ? `<option value="">Pick a variety…</option>` + fVarieties.map(v => `<option value="${fertEsc(v)}">${fertEsc(v)}</option>`).join("")
+            ? `<option value="">Pick a variety…</option>` + fVarieties.map(v => {
+                // Show each variety's fruit so far: 🔴 ripe already, 🟢 green only, nothing = no fruit yet.
+                const k = fKeyOf(v), mine = fLog.filter(e => fKeyOf(e.variety) === k).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+                const ripe = mine.find(e => e.stage === "ripe"), green = mine.find(e => e.stage !== "ripe");
+                const tag = ripe ? `🔴 ${v}` : green ? `🟢 ${v}` : `⚪ ${v}`;
+                return `<option value="${fertEsc(v)}">${fertEsc(tag)}</option>`;
+              }).join("")
             : `<option value="${fertEsc(p.name)}">${fertEsc(p.name)} (no variety logged)</option>`;
           if(keep && fVarieties.includes(keep)) fSel.value = keep;
           fSel.disabled = false;
@@ -13522,7 +13535,7 @@ async function renderGrid(sectionKey, containerId){
           fList.querySelectorAll(".fruit-del").forEach(btn => btn.addEventListener("click", async ev => {
             ev.stopPropagation();
             const i = Number(btn.dataset.i), removed = fLog[i];
-            fLog.splice(i, 1); await fSave(); renderFruit();
+            fLog.splice(i, 1); await fSave(); renderFruit(); loadVarieties();
             showUndoToast(`Removed ${removed.variety} — ${removed.stage === "ripe" ? "ripe" : "green"} ${fFmt(removed.date)}`, async () => { fLog.splice(i, 0, removed); await fSave(); renderFruit(); });
           }));
         };
@@ -13559,7 +13572,7 @@ async function renderGrid(sectionKey, containerId){
             if(!ok) return;
           }
           fLog.push({ variety: fSel.value, date: fDate.value, stage: fStage, addedAt: Date.now() });
-          await fSave(); renderFruit();
+          await fSave(); renderFruit(); loadVarieties();
           showUndoToast(`${fruitIconFor(p)} ${fSel.value}: ${fStage === "ripe" ? "ripe" : "green"} fruit on ${fFmt(fDate.value)}`, null, "OK");
         });
         await loadVarieties();
@@ -23972,6 +23985,8 @@ async function loadGardenName(){
 const HOWTO = {
   ver: "2026.12.18-326",
   news: [
+    "Fruiting: varieties marked \"didn't germinate\" no longer show in the variety list",
+    "Fruiting: the variety drop-down shows 🔴 ripe, 🟢 green or ⚪ no fruit yet next to each variety",
     "Variety drawings now on every seeded crop: squash, cucumbers, luffa, melons, watermelon, zinnia, cosmos, marigold, spinach, peanuts, pigeon peas, rattlesnake beans and sunn hemp",
     "Every window now closes with the word CLOSE instead of an ✕",
     "Garlic: your fridge date now also shows at the top of \"Your season\", above Transplanted, with when to plant",
@@ -24010,6 +24025,8 @@ const HOWTO = {
       "Empty boxes show a light hint of what to type; date boxes say <b>Date</b> until you pick one.",
       "Sweet potatoes and onion slips: tap <b>🍠 Plant sweet potato slips</b> or <b>🧅 Plant onion slips</b> to log a planting — date, variety and seed company only.",
       "Crops you haven't started yet show a yellow <b>🌱 Start this season</b> button next to Season DONE — tap it to open the sowing boxes (CLOSE closes them).",
+      "Fruiting: varieties you marked \"didn't germinate\" are left off the Fruiting list.",
+      "Fruiting: in the variety list, 🔴 = ripe, 🟢 = green, ⚪ = no fruit yet.",
       "Garlic: log the date the cloves went in the fridge with the <b>❄️ Cloves in fridge</b> button on the garlic card — they need 6–8 weeks of chilling before planting.",
       "Onions, garlic and sweet potatoes keep best when harvested on a Root day — check the Root days on the Biodynamic Calendar.",
       "Each variety tile shows where the seeds came from with a purple <b>🏷️ seed company</b> tag.",
