@@ -7195,6 +7195,14 @@ async function getActualDates(slug, kind){
 }
 async function setActualDates(slug, kind, arr){
   try{ await window.storage.set(`actual:${kind}:${activeSeason}:${slug}`, JSON.stringify(arr), false); }catch(e){}
+  ledgerRecheckSoon();
+}
+// Home "Coming up": re-check which tasks / 📌 reminders are done whenever a
+// sowing or transplant is saved (so each one gets its 🌱 right away).
+let ledgerRecheckT = null;
+function ledgerRecheckSoon(){
+  clearTimeout(ledgerRecheckT);
+  ledgerRecheckT = setTimeout(() => { try{ ledgerDoneSig = ""; renderLedger(); }catch(e){} }, 400);
 }
 // Actual sow/transplant entries used to be plain ISO date strings; they now
 // carry an optional temperature too. These helpers read either shape so
@@ -14153,6 +14161,7 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
     btn.classList.add("active");
     const panel = document.getElementById("tab-"+btn.dataset.tab);
     panel.classList.add("active");
+    if(btn.dataset.tab === "today") ledgerRecheckSoon();
     panel.classList.add("tab-anim"); // fade-in on tab switches only — see CSS comment above
     document.querySelectorAll(".plant-head.open").forEach(toggle => {
       const body = document.getElementById(toggle.dataset.body);
@@ -23991,6 +24000,8 @@ async function loadGardenName(){
 const HOWTO = {
   ver: "2026.12.18-326",
   news: [
+    "Home \"Coming up\": a task or 📌 reminder now gets its 🌱 Done right after you log the sowing (it used to wait for the app to reload)",
+    "Words are never cut in half anymore: crop names, variety tiles and buttons wrap between whole words, and a long word shrinks a little to fit",
     "Cold Night Log: when editing a night, Save changes and Cancel now sit side by side under Get low from weather (Cancel was cut off)",
     "Fruiting: varieties marked \"didn't germinate\" no longer show in the variety list",
     "Fruiting: the variety drop-down shows 🔴 ripe, 🟢 green or ⚪ no fruit yet next to each variety",
@@ -24662,6 +24673,35 @@ async function renderAsparagusCard(gridEl){
   window.gardenVisitor = { butterfly: flyButterfly, ladybug: crawlLadybug };
   function schedule(ms){ setTimeout(() => { visit(); schedule(180000 + Math.random()*240000); }, ms); }
   schedule(25000);   // first visit ~25 s after opening, then every 3–7 minutes
+})();
+</script>
+<style id="noCutWords">
+/* Never cut words: names wrap only between whole words; a word that's too
+   long for its space shrinks slightly (see fitWords below) instead of splitting. */
+.plant-head .name, .tv-name, .tv-chips .tv-name, .tom-tile .tom-name, .fruit-chip-name, .sub-tile-name, .info-pill span:not(.info-pill-ic){
+  overflow-wrap:normal !important; word-break:normal !important; hyphens:manual !important; text-overflow:clip !important; }
+</style>
+<script>
+(function(){
+  const SEL = ".plant-head .name, .tv-name, .tom-tile .tom-name, .fruit-chip-name, .sub-tile-name, .info-pill span:not(.info-pill-ic)";
+  const base = new WeakMap();
+  function fit(el){
+    if(!el.isConnected || !el.offsetParent) return;
+    el.style.fontSize = "";
+    let b = base.get(el); if(!b){ b = parseFloat(getComputedStyle(el).fontSize) || 14; base.set(el, b); }
+    let size = b; const min = Math.max(9, b * .68);
+    while(el.scrollWidth > el.clientWidth + 1 && size > min){ size -= .5; el.style.fontSize = size + "px"; }
+  }
+  const ro = new ResizeObserver(list => list.forEach(e => fit(e.target)));
+  const seen = new WeakSet();
+  function scan(root){
+    (root.querySelectorAll ? root : document).querySelectorAll(SEL).forEach(el => { if(!seen.has(el)){ seen.add(el); ro.observe(el); } fit(el); });
+  }
+  let t = null;
+  new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => scan(document), 120); }).observe(document.body, { childList:true, subtree:true, characterData:true });
+  window.addEventListener("load", () => scan(document));
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => scan(document));
+  scan(document);
 })();
 </script>
 </body></html>
