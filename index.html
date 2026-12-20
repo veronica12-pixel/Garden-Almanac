@@ -2282,6 +2282,10 @@
   .cold-form input{ width:100%; box-sizing:border-box; min-height:40px; font-size:16px; border:1px solid var(--line); border-radius:10px; padding:6px 10px; -webkit-appearance:none; appearance:none; background:#fff; }
   .cold-form .cold-wide{ grid-column:1 / -1; }
   .cold-fill{ font-size:13px !important; padding:6px 10px !important; min-height:0 !important; }
+  /* Editing a cold night: weather button on its own line, Save changes + Cancel side by side below it. */
+  #coldActions.cold-editing{ display:grid !important; grid-template-columns:1fr 1fr; gap:8px; }
+  #coldActions.cold-editing > button{ width:100% !important; min-width:0 !important; margin:0 !important; white-space:nowrap; }
+  #coldActions.cold-editing > #coldFillBtn{ grid-column:1 / -1; }
   .cold-tbl-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
   .cold-tbl{ border-collapse:collapse; font-size:12.5px; min-width:100%; }
   .cold-tbl th, .cold-tbl td{ padding:6px 6px; text-align:center; border-bottom:1px solid #E5ECF2; white-space:nowrap; }
@@ -5067,9 +5071,9 @@ body.read-only-mode .page-lock{ display:none !important; }
           <div class="cold-form">
             <label>Date<input type="date" id="coldDate"></label>
             <label>Lowest temp (°F)<input type="number" id="coldTemp" inputmode="decimal" step="0.1" placeholder="e.g. 34"></label>
-            <label class="cold-wide">What I did to protect the plants<input type="text" id="coldNote" placeholder="e.g. Covered tomatoes &amp; peppers with frost cloth" autocomplete="off"></label>
+            <label class="cold-wide">What I did to protect the plants<input type="text" id="coldNote" placeholder="e.g. Covered with frost cloth" autocomplete="off"></label>
           </div>
-          <div class="harvest-add-actions" style="margin-top:8px;">
+          <div class="harvest-add-actions" id="coldActions" style="margin-top:8px;">
             <button id="coldFillBtn" type="button" class="h-cancel-btn cold-fill">🌡️ Get low from weather</button>
             <button id="coldAddBtn" type="button" class="h-add-btn">Record</button>
             <button id="coldCancelBtn" type="button" class="h-cancel-btn" style="display:none;">Cancel</button>
@@ -8442,6 +8446,7 @@ async function renderColdLog(){
     document.getElementById("coldNote").value = e.note || "";
     document.getElementById("coldAddBtn").textContent = "Save changes";
     document.getElementById("coldCancelBtn").style.display = "";
+    document.getElementById("coldActions").classList.add("cold-editing");
     renderColdLog();
     document.getElementById("coldFormWrap").scrollIntoView({ behavior:"smooth", block:"center" });
   }));
@@ -8459,6 +8464,7 @@ function coldResetForm(){
   document.getElementById("coldNote").value = "";
   document.getElementById("coldAddBtn").textContent = "Record";
   document.getElementById("coldCancelBtn").style.display = "none";
+  document.getElementById("coldActions").classList.remove("cold-editing");
 }
 
 function wireColdLog(){
@@ -23985,6 +23991,7 @@ async function loadGardenName(){
 const HOWTO = {
   ver: "2026.12.18-326",
   news: [
+    "Cold Night Log: when editing a night, Save changes and Cancel now sit side by side under Get low from weather (Cancel was cut off)",
     "Fruiting: varieties marked \"didn't germinate\" no longer show in the variety list",
     "Fruiting: the variety drop-down shows 🔴 ripe, 🟢 green or ⚪ no fruit yet next to each variety",
     "Variety drawings now on every seeded crop: squash, cucumbers, luffa, melons, watermelon, zinnia, cosmos, marigold, spinach, peanuts, pigeon peas, rattlesnake beans and sunn hemp",
