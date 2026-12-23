@@ -1277,6 +1277,15 @@
   .ur-day small{ display:block; font-size:9px; opacity:.8; }
   .ur-day.sel{ border-color:#3A2C28; box-shadow:0 2px 6px rgba(0,0,0,.22); }
   .ur-day.best{ outline:2px dashed #a6362c; outline-offset:-5px; }
+  .ur-day{ position:relative; }
+  .ur-day.sel::after{ content:"✓"; position:absolute; top:-6px; right:-5px; width:17px; height:17px; border-radius:50%; background:#3A2C28; color:#fff; font:700 11px/17px Inter,sans-serif; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+  .ur-strip{ padding-top:8px !important; }
+  .ur-hint{ font-size:11.5px; color:#7a6a65; margin:-2px 0 4px; }
+  .ur-picked{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 2px; align-items:center; }
+  .ur-picked:empty{ display:none; }
+  .ur-picked .ur-pk-k{ font-size:12px; font-weight:700; color:#3A2C28; margin-right:2px; }
+  .ur-picked .ur-chip{ display:inline-flex; align-items:center; gap:4px; font:600 12px Inter,sans-serif; color:#3A2C28; background:#F3ECF8; border:1px solid #D9C8E6; border-radius:999px; padding:3px 9px; cursor:pointer; }
+  .ur-picked .ur-chip span{ font-size:10px; opacity:.6; }
   .ur-tip{ font-size:12.5px; color:#3A4A2A; background:#EEF6E4; border-radius:10px; padding:7px 10px; margin-top:8px; line-height:1.4; }
   .ur-lock{ font-size:12.5px; color:#6B3550; background:#FCE4EF; border-radius:10px; padding:7px 10px; margin-top:4px; }
   .ur-btns{ display:flex; gap:8px; margin-top:14px; }
@@ -1629,6 +1638,22 @@
   /* A sowing that didn't come up: crossed out in red on the crop window. */
   .sow-card.sow-failed .tag-green{ text-decoration:line-through; text-decoration-color:#D62828; text-decoration-thickness:2px; }
   .date-chip-menu button.nogerm{ background:#FBE9E7; color:#A93226; border-color:#E7B0A8; }
+  /* ⛔ Do not plant again (+ 📝 why) */
+  .date-chip-menu button.noreplant{ background:#FDE6D8 !important; color:#A4572A !important; border-color:#F5CBAE !important; }
+  .date-chip-menu button.noreplant.on{ box-shadow:inset 0 0 0 2px #E59A66; }
+  #noReplantSheet{ z-index:38; }
+  #noReplantSheet h3{ font-size:20px; }
+  #noReplantNote{ width:100%; box-sizing:border-box; font:15px/1.4 'Inter',sans-serif; color:var(--entry-text); background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; resize:vertical; margin-bottom:10px; }
+  #noReplantNote::placeholder{ color:var(--entry-placeholder); }
+  #noReplantNote:focus{ outline:none; border-color:var(--sage); }
+  #noReplantSheet .modal-close{ min-height:50px; }
+  #noReplantSheet #noReplantSaveBtn{ background:linear-gradient(180deg,#FFF0E3 0%,#FCDAC0 100%) !important; color:#A4572A !important; border:1px solid #F0BF98 !important; box-shadow:0 3px 0 #E8B48C !important; }
+  #noReplantSheet #noReplantRemoveBtn{ background:linear-gradient(180deg,#EEF8EC 0%,#D3ECCF 100%) !important; color:#2E6B3A !important; border:1px solid #B5D9B0 !important; }
+  #noReplantSheet #noReplantCloseBtn{ background:linear-gradient(180deg,#F5F0FA 0%,#E6DDF0 100%) !important; color:#4A4058 !important; border:1px solid #D8CDE4 !important; box-shadow:0 3px 0 #CFC2DE !important; }
+  .variety-chip{ position:relative; }
+  .variety-chip.no-replant{ box-shadow:inset 0 0 0 2px #E59A66 !important; }
+  .variety-chip .vnr-badge{ display:inline-flex; align-items:center; gap:2px; margin-left:4px; padding:1px 6px; border-radius:999px; background:#FDE6D8; border:1px solid #E59A66; color:#A4572A; font:700 10.5px 'Inter',sans-serif; white-space:nowrap; cursor:pointer; vertical-align:middle; }
+  .tv-chips .variety-chip > .vnr-badge{ position:absolute; top:4px; left:4px; margin:0; z-index:3; }
   .sow-card.bare:hover{ background:none; }
   .sow-card-head{
     font-family:'Inter',sans-serif; font-size:13px; font-weight:700; color:#000;
@@ -4319,6 +4344,27 @@
   .orch-lockmap.unlocked{ background:#F9D7E6; border-color:#E7A3C2; }
   .orch-movehint{ font-size:12.5px; font-weight:600; color:#8A3B66; background:#FCEAF3; border:1px solid #F0C2D8; border-radius:10px; padding:7px 10px; margin:0 0 8px; }
   .orch-movehint[hidden]{ display:none; }
+  /* Confirm / Undo window after dragging a tree */
+  #orchMoveConfirm{ z-index:46; align-items:center; padding:16px; }
+  #orchMoveConfirm .omc-box{ max-width:360px; border-radius:20px; padding:20px 18px 18px; text-align:center; font-family:'Inter',sans-serif; }
+  #orchMoveConfirm h3{ font-size:20px; margin:0 0 10px; }
+  .omc-what{ display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 16px; font-size:15px; color:var(--ink); line-height:1.4; }
+  .omc-what .omc-ic{ font-size:34px; line-height:1; }
+  .omc-what .orch-ic{ width:46px; height:46px; font-size:38px; } .omc-what .orch-ic svg{ width:44px; height:44px; }
+  .omc-what .omc-route{ display:flex; align-items:center; gap:8px; font-weight:800; font-size:17px; }
+  .omc-what .omc-route span{ padding:4px 10px; border-radius:10px; background:var(--paper-2); border:1px solid var(--line); }
+  .omc-what .omc-route span.to{ background:#E3F2E1; border-color:#9FCDA9; color:#24583A; }
+  .omc-btns{ display:flex; gap:10px; }
+  .omc-btns button{ flex:1 1 0; min-height:50px; border-radius:14px; font:700 16px 'Inter',sans-serif; cursor:pointer; }
+  #omcUndo{ background:linear-gradient(180deg,#FFF0E3 0%,#FCDAC0 100%); color:#A4572A; border:1px solid #F0BF98; box-shadow:0 3px 0 #E8B48C; }
+  #omcOk{ background:linear-gradient(180deg,#EEF8EC 0%,#CFEBD6 100%); color:#24583A; border:1px solid #9FCDA9; box-shadow:0 3px 0 #94C49F; }
+  #omcUndo:active, #omcOk:active{ transform:translateY(2px); box-shadow:none; }
+  /* ✋ Move trees: drag with a finger (phone) or the mouse (computer) */
+  #orchMoveBtn{ background:linear-gradient(180deg,#FFF0E3 0%,#FCDAC0 100%) !important; color:#A4572A !important; border-color:#F0BF98 !important; font-weight:700 !important; }
+  #orchMoveBtn.on{ background:linear-gradient(180deg,#EEF8EC 0%,#CFEBD6 100%) !important; color:#24583A !important; border-color:#9FCDA9 !important; box-shadow:inset 0 0 0 2px #7FBF8C; }
+  .orch-svg.can-drag .o-tree{ animation:orchWiggle 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 60%; }
+  .orch-svg.can-drag .o-tree.dragging{ animation:none; }
+  @keyframes orchWiggle{ 0%,100%{ rotate:0deg; } 25%{ rotate:-2.5deg; } 75%{ rotate:2.5deg; } }
   body.night-mode .orch-movehint{ background:#3A2532; color:#F0C2D8; border-color:#6E4558; }
   .orch-svg .o-tree.dim{ opacity:.14; }
   .orch-svg .o-tree:hover circle.dot{ stroke:#333; }
@@ -4587,6 +4633,21 @@ nav.tabbar .tabbtn-icon svg.tb-wc{ width:29px !important; height:29px !important
   .hyr-save-v{ font-size:16px; font-weight:800; color:#2E6B3A; line-height:1.1; font-variant-numeric:tabular-nums; }
   .hyr-save-more{ margin-top:8px; padding:12px 14px; border-radius:16px; background:linear-gradient(135deg,#FFFBEA 0%,#EEF7E4 100%); border:1px solid #DCCB86; }
   .hyr-save-more[hidden]{ display:none; }
+  /* Same "Saved $" ribbon, small, on the Harvest Year in Review button */
+  #tab-fruits .hv-card > #harvestYearToggle{ position:relative; overflow:visible !important; }
+  #tab-fruits .hv-card > #harvestYearToggle .rain-toggle-right:has(.hyr-btn-rib:not(:empty)){ display:flex !important; align-items:center; align-self:center; margin-left:auto; flex:none; }
+  #harvestYearToggle .rain-toggle-right .rain-chevron{ display:none !important; }
+  #harvestYearToggle .hyr-btn-rib{ display:inline-flex; align-items:center; margin-right:2px; pointer-events:none; }
+  #harvestYearToggle .hyr-btn-rib:empty{ display:none; }
+  #harvestYearToggle .hyr-btn-rib .hyr-rib-wrap{ margin:0 10px; }
+  #harvestYearToggle .hyr-btn-rib .hyr-rib{ padding:3px 8px 3px 4px !important; border-width:1.5px !important; }
+  #harvestYearToggle .hyr-btn-rib .hyr-rib-in{ align-items:center; gap:5px; }
+  #harvestYearToggle .hyr-btn-rib .hyr-coin{ width:24px; height:24px; flex:none; display:block; filter:drop-shadow(0 1px 1px rgba(90,60,0,.3)); }
+  #harvestYearToggle .hyr-btn-rib .hyr-rib-tail{ top:7px; width:13px; }
+  #harvestYearToggle .hyr-btn-rib .hyr-rib-tail.l{ left:-11px; } #harvestYearToggle .hyr-btn-rib .hyr-rib-tail.r{ right:-11px; }
+  #harvestYearToggle .hyr-btn-rib .hyr-save-ic{ font-size:12px; }
+  #harvestYearToggle .hyr-btn-rib .hyr-save-k{ font-size:8.5px; }
+  #harvestYearToggle .hyr-btn-rib .hyr-save-v{ font-size:15px; }
   .hyr-save-sub{ font-size:13px; color:#5B5540; font-weight:600; }
   .hyr-save-rows{ margin-top:6px; display:grid; gap:3px; font-size:13.5px; }
   .hyr-save-rows div{ display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed rgba(0,0,0,.08); padding:2px 0; }
@@ -5599,6 +5660,7 @@ body.read-only-mode .page-lock{ display:none !important; }
         <button type="button" id="harvestYearToggle" class="rain-toggle">
           <span class="legend-title" style="margin-bottom:0; color:var(--clay-dark);">Harvest Year in Review</span>
           <span class="rain-toggle-right">
+            <span class="hyr-btn-rib" id="hyrBtnRib" aria-hidden="true"></span>
             <span id="harvestYearChevron" class="rain-chevron">▾</span>
           </span>
         </button>
@@ -5888,6 +5950,7 @@ body.read-only-mode .page-lock{ display:none !important; }
     <div class="modal-top-close-wrap"><button type="button" class="modal-top-close" id="orchClose" aria-label="Close">CLOSE</button></div>
     <h3 id="orchTitle">Orchard Layout</h3>
         <div class="orch-tools">
+      <button type="button" id="orchMoveBtn">✋ Move trees</button>
       <button type="button" id="orchFit" hidden>🔍 Fit to screen</button>
       <span class="orch-count" id="orchCount"></span>
     </div>
@@ -5899,6 +5962,16 @@ body.read-only-mode .page-lock{ display:none !important; }
   </div>
 </div>
 
+<div class="modal-backdrop" id="orchMoveConfirm">
+  <div class="modal omc-box" role="alertdialog" aria-modal="true" aria-labelledby="omcTitle">
+    <h3 id="omcTitle">Move this tree?</h3>
+    <div class="omc-what" id="omcWhat"></div>
+    <div class="omc-btns">
+      <button type="button" class="omc-undo" id="omcUndo">↩️ Undo</button>
+      <button type="button" class="omc-ok" id="omcOk">✅ Confirm</button>
+    </div>
+  </div>
+</div>
 <div class="modal-backdrop" id="orchEdit">
   <div class="modal orch-edit" role="dialog" aria-modal="true" aria-labelledby="orchEditTitle">
     <div class="modal-top-close-wrap"><button type="button" class="modal-top-close" id="orchEditClose" aria-label="Close">CLOSE</button></div>
@@ -5978,6 +6051,17 @@ body.read-only-mode .page-lock{ display:none !important; }
     <div class="score-scale"><span>1 = never again</span><span>10 = grow it every year</span></div>
     <button type="button" class="modal-close" id="scoreClearBtn">Remove score</button>
     <button type="button" class="modal-close" id="scoreCancelBtn">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="noReplantSheet">
+  <div class="modal">
+    <h3 id="noReplantTitle">⛔ Do not plant again</h3>
+    <p style="margin:-4px 0 10px; font-size:14.5px;">Write down why, so you remember next season.</p>
+    <textarea id="noReplantNote" rows="4" placeholder="Why not again? e.g. split in the rain, bitter, low yield, lots of pests"></textarea>
+    <button type="button" class="modal-close nr-save" id="noReplantSaveBtn">⛔ Save — don't plant again</button>
+    <button type="button" class="modal-close nr-undo" id="noReplantRemoveBtn">✅ Plant it again (take the mark off)</button>
+    <button type="button" class="modal-close" id="noReplantCloseBtn">Close</button>
   </div>
 </div>
 
@@ -7348,6 +7432,25 @@ function varietyDisplay(v, slug){ return `${varietyName(v)}${varietyMetaText(v, 
 // — set per-variety, from the checkbox inside that variety's own Rename
 // editor, so checking it never affects any other variety in the entry.
 function varietyNoGerm(v){ return (typeof v === "object" && v && v.noGerm) ? true : false; }
+// "⛔ Do not plant again" — set from the variety's tap menu, with an optional 📝 note saying why.
+function varietyNoReplant(v){ return (typeof v === "object" && v && v.noReplant) ? true : false; }
+function openNoReplantSheet(varietyLabel, cur, onDone){
+  const sheet = document.getElementById("noReplantSheet");
+  const isSet = varietyNoReplant(cur);
+  document.getElementById("noReplantTitle").textContent = `⛔ Do not plant ${varietyLabel} again`;
+  const ta = document.getElementById("noReplantNote");
+  ta.value = (cur && cur.noReplantNote) || "";
+  const close = () => sheet.classList.remove("show");
+  const rm = document.getElementById("noReplantRemoveBtn");
+  rm.style.display = isSet ? "" : "none";
+  document.getElementById("noReplantSaveBtn").textContent = isSet ? "📝 Save note" : "⛔ Save — don't plant again";
+  document.getElementById("noReplantSaveBtn").onclick = async () => { close(); await onDone("set", ta.value.trim()); };
+  rm.onclick = async () => { close(); await onDone("remove", ""); };
+  document.getElementById("noReplantCloseBtn").onclick = close;
+  sheet.onclick = e => { if(e.target === sheet) close(); };
+  sheet.classList.add("show");
+  setTimeout(() => { try{ ta.focus(); }catch(e){} }, 60);
+}
 // Whether that failure was specifically flagged as likely wrong soil
 // temperature / bad timing, as opposed to seed quality or unknown cause.
 function varietyNoGermReason(v){ return (typeof v === "object" && v && v.noGermReason === "temp") ? true : false; }
@@ -9589,11 +9692,12 @@ function hyrSavingsParts(entries){
     total += v; if(pr.est) anyEst = true; if(pr.orgAvg) anyAvg = true;
     const k = nm.toLowerCase(); (byCrop[k] = byCrop[k] || { name: nm, v: 0, est: pr.est, avg: pr.orgAvg }).v += v;
   });
-  if(!(total > 0)) return { rib: "", more: "" };
+  if(!(total > 0)) return { rib: "", more: "", total: 0 };
   const money = v => "$" + (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(2));
   const top = Object.values(byCrop).sort((a, b) => b.v - a.v);
   const tail = side => `<svg class="hyr-rib-tail ${side}" viewBox="0 0 20 26" aria-hidden="true"><path d="${side === "l" ? "M19 1 H1 L7 13 L1 25 H19 Z" : "M1 1 H19 L13 13 L19 25 H1 Z"}" fill="#B9DFA0" stroke="#7FAE5A" stroke-width="2" stroke-linejoin="round"/></svg>`;
   return {
+    total, totalTxt: money(total), tailHTML: tail("l") + tail("r"),
     rib: `<div class="hyr-save">
     <span class="hyr-rib-wrap">${tail("l")}${tail("r")}<button type="button" class="hyr-rib" aria-expanded="${hyrSaveOpen}" aria-label="Saved ${money(total)} (estimated) — tap for details">
       <span class="hyr-rib-in"><span class="hyr-save-ic">💰</span><span class="hyr-save-k">Saved</span><span class="hyr-save-v">${money(total)}</span></span>
@@ -9610,7 +9714,9 @@ async function renderHarvestYear(){
   if(!el) return;
   const entries = await getAllHarvestEntries();
   const years = [...new Set(entries.map(e => hchartParseDate(e.date).getFullYear()))].sort();
+  const btnRib = document.getElementById("hyrBtnRib");
   if(!years.length){
+    if(btnRib) btnRib.innerHTML = "";
     el.innerHTML = `<div class="harvest-empty">Nothing logged yet — this fills in as you add harvests above.</div>`;
     return;
   }
@@ -9695,6 +9801,8 @@ async function renderHarvestYear(){
   const otherUnitEntries = yearEntries.filter(e => harvestAmount(e).type === (mode === "lbs" ? "count" : "weight")).length;
 
   const hyrSv = hyrSavingsParts(yearEntries);
+  // Small copy of the ribbon on the Harvest Year in Review button itself.
+  if(btnRib) btnRib.innerHTML = hyrSv.total > 0 ? `<span class="hyr-rib-wrap">${hyrSv.tailHTML}<span class="hyr-rib"><span class="hyr-rib-in"><svg class="hyr-coin" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="hyrCoinG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3A6"/><stop offset=".55" stop-color="#F6C431"/><stop offset="1" stop-color="#C98A0B"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#hyrCoinG)" stroke="#A8700A" stroke-width="1.2"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#B57D0C" stroke-width=".9" opacity=".7"/><text x="12" y="16.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#7A4E00">$</text></svg><span class="hyr-save-k">Saved</span><span class="hyr-save-v">${hyrSv.totalTxt}</span></span></span></span>` : "";
   el.innerHTML = `
     <div class="hyr-controls">
       <div class="hyr-years">${years.map(y => `<button type="button" data-y="${y}" class="${y === hyrYear ? "on" : ""}">${y}</button>`).join("")}</div>
@@ -12825,7 +12933,7 @@ async function renderGrid(sectionKey, containerId){
               // the click handlers below (and by setActualDates on save)
               // always matches what's on screen.
               if(p.slug === "tomatoes") vs.sort(varietyDtmCompare);
-              const varietiesLine = vs.length ? `<div class="sow-card-varieties">${vs.map((v, vi) => `<span class="variety-chip${locked ? " locked" : ""}${varietyNoGerm(v) ? " no-germ" : ""}${varietyNoGermReason(v) ? " no-germ-temp" : ""}" data-i="${i}" data-vi="${vi}" data-src="${fertEsc(varietySourceText(v))}">${varietyName(v)}${varietyNoGermReason(v) ? " 🌡️" : ""}<span class="variety-meta-badge">${varietyMetaText(v, p.slug)}</span><a class="variety-search-link" href="${varietySearchUrl(varietyName(v), p.name)}" target="_blank" rel="noopener" title="Search for this variety online">🌐</a></span>`).join("")}</div>` : "";
+              const varietiesLine = vs.length ? `<div class="sow-card-varieties">${vs.map((v, vi) => `<span class="variety-chip${locked ? " locked" : ""}${varietyNoGerm(v) ? " no-germ" : ""}${varietyNoGermReason(v) ? " no-germ-temp" : ""}${varietyNoReplant(v) ? " no-replant" : ""}" data-i="${i}" data-vi="${vi}" data-src="${fertEsc(varietySourceText(v))}">${varietyName(v)}${varietyNoGermReason(v) ? " 🌡️" : ""}${varietyNoReplant(v) ? `<span class="vnr-badge" role="button" tabindex="0" title="${fertEsc(v.noReplantNote ? "Don't plant again: " + v.noReplantNote : "Don't plant again — tap to add why")}">⛔ No again${v.noReplantNote ? " 📝" : ""}</span>` : ""}<span class="variety-meta-badge">${varietyMetaText(v, p.slug)}</span><a class="variety-search-link" href="${varietySearchUrl(varietyName(v), p.name)}" target="_blank" rel="noopener" title="Search for this variety online">🌐</a></span>`).join("")}</div>` : "";
               const failed = !!(d && typeof d === "object" && d.noGerm) || (vs.length > 0 && vs.every(varietyNoGerm));
               return `<div class="sow-card${locked ? " locked" : ""}${varietiesLine ? "" : " bare"}${failed ? " sow-failed" : ""}" data-i="${i}" data-date="${entryDate(d) || ""}">
                 <div class="sow-card-head"><span class="tag-green">🌱 ${p.slug === "garlic" ? "planted" : "seeded"} ${fmtTagDate(entryDate(d))}${fmtTagTemp(entryTemp(d))}${locked ? ' <span class="done-tag-lock">🔒</span>' : ""}</span>${d && d.where ? ` <span class="sow-where-badge ${d.where}">${d.where === "indoor" ? "🏠 Indoors" : "🌤️ Direct"}</span>` : ""}</div>
@@ -12936,6 +13044,23 @@ async function renderGrid(sectionKey, containerId){
               chip.addEventListener("click", (e) => {
                 if(e.target.closest(".variety-search-link")) return;
                 e.stopPropagation();
+                const nrOpen = () => {
+                  const i0 = Number(chip.dataset.i), vi0 = Number(chip.dataset.vi);
+                  const cur0 = dates[i0].varieties[vi0];
+                  openNoReplantSheet(varietyName(cur0), cur0, async (act, note) => {
+                    const before = dates[i0].varieties[vi0];
+                    const obj = (typeof before === "object" && before) ? { ...before } : { name: before };
+                    if(act === "remove"){ delete obj.noReplant; delete obj.noReplantNote; delete obj.noReplantAt; }
+                    else { obj.noReplant = true; if(note) obj.noReplantNote = note; else delete obj.noReplantNote; if(!obj.noReplantAt) obj.noReplantAt = Date.now(); }
+                    dates[i0].varieties[vi0] = obj;
+                    renderDateChips();
+                    await setActualDates(p.slug, kind, dates);
+                    showUndoToast(act === "remove" ? `${varietyName(obj)}: OK to plant again.` : `⛔ ${varietyName(obj)}: don't plant again${note ? " — note saved" : ""}.`, async () => {
+                      dates[i0].varieties[vi0] = before; renderDateChips(); await setActualDates(p.slug, kind, dates);
+                    });
+                  });
+                };
+                if(e.target.closest(".vnr-badge")){ document.querySelectorAll(".date-chip-menu").forEach(m => m.remove()); nrOpen(); return; }
                 const already = chip.querySelector(".date-chip-menu");
                 document.querySelectorAll(".date-chip-menu").forEach(m => m.remove());
                 if(already) return;
@@ -12945,7 +13070,7 @@ async function renderGrid(sectionKey, containerId){
                 const menu = document.createElement("div");
                 menu.className = "date-chip-menu";
                 const vNoGerm = varietyNoGerm(dates[i].varieties[vi]);
-                menu.innerHTML = `${chipLocked ? "" : `<button type="button" class="edit">✏️ Edit</button>`}${chipLocked ? `<button type="button" class="nogerm">${vNoGerm ? "🌱 It came up after all" : "🚫 Didn't germinate"}</button>` : ""}<button type="button" class="score">⭐ Score</button><button type="button" class="cancel">Cancel</button>`;
+                menu.innerHTML = `${chipLocked ? "" : `<button type="button" class="edit">✏️ Edit</button>`}${chipLocked ? `<button type="button" class="nogerm">${vNoGerm ? "🌱 It came up after all" : "🚫 Didn't germinate"}</button>` : ""}<button type="button" class="score">⭐ Score</button><button type="button" class="noreplant${varietyNoReplant(dates[i].varieties[vi]) ? " on" : ""}">${varietyNoReplant(dates[i].varieties[vi]) ? "⛔ Don't plant again · 📝 Why" : "⛔ Do not plant again"}</button><button type="button" class="cancel">Cancel</button>`;
                 const ngV = menu.querySelector(".nogerm");
                 if(ngV) ngV.addEventListener("click", async (ev) => {
                   ev.stopPropagation();
@@ -12963,6 +13088,7 @@ async function renderGrid(sectionKey, containerId){
                   showUndoToast(obj.noGerm ? `${varietyName(obj)}: didn't germinate.` : `${varietyName(obj)}: un-marked.`, flip);
                 });
                 chip.appendChild(menu);
+                menu.querySelector(".noreplant").addEventListener("click", (ev) => { ev.stopPropagation(); menu.remove(); nrOpen(); });
                 menu.querySelector(".score").addEventListener("click", (ev) => {
                   ev.stopPropagation();
                   menu.remove();
@@ -15581,7 +15707,7 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
   const newId = () => `o${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
 
   const openZones = new Set();
-  let geo = [], dragJustEnded = false;
+  let geo = [], dragJustEnded = false, moveMode = false;
   let trees = [], fit = false, names = true, vert = true, filter = "", editId = null, addAt = null;
 
   const load = async () => {
@@ -15807,6 +15933,10 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
       if(!start) return;
       if(!moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6) return;
       if(!moved){ moved = true; g.classList.add("dragging"); svg.appendChild(g); line = document.createElementNS("http://www.w3.org/2000/svg", "line"); line.setAttribute("class", "o-dropline"); svg.appendChild(line); }
+      // Near the top/bottom (or sides) of the screen: scroll the map so you can drag further.
+      const scr = g.closest(".orch-modal"), hs = g.closest(".orch-scroll"), edge = 70, vh = window.innerHeight, vw = window.innerWidth;
+      if(scr){ if(e.clientY > vh - edge) scr.scrollTop += 14; else if(e.clientY < edge + 40) scr.scrollTop -= 14; }
+      if(hs && hs.scrollWidth > hs.clientWidth){ if(e.clientX > vw - 40) hs.scrollLeft += 14; else if(e.clientX < 40) hs.scrollLeft -= 14; }
       const p = svgPt(svg, e);
       g.setAttribute("transform", `translate(${p.x - start.p.x} ${p.y - start.p.y})`);
       tgt = dropTarget(p, g.dataset.id);
@@ -15829,9 +15959,21 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
       if(!list.length) trees.push(t);
       else if(tgt.idx >= list.length) trees.splice(trees.indexOf(list[list.length - 1]) + 1, 0, t);
       else trees.splice(trees.indexOf(list[tgt.idx]), 0, t);
-      await save(); render();
-      if(typeof window.__ftOrchMoved === "function") window.__ftOrchMoved(t);
-      if(typeof showUndoToast === "function") showUndoToast(`Moved ${full(t)} (${from} → ${t.zone}${t.row}, #${tgt.idx + 1})`, async () => { trees = before; t.zone = +from[0]; t.row = from[1]; await save(); render(); });
+      render();
+      // Ask first: nothing is saved until Confirm. Undo puts the tree back.
+      const cw = $("orchMoveConfirm"), to = `${t.zone}${t.row}`, pos = tgt.idx + 1;
+      $("omcWhat").innerHTML = `<span class="omc-ic">${iconHTML(t.name)}</span><b>${esc(full(t))}</b><span class="omc-route"><span>${from}</span>→<span class="to">${to}</span></span><span>${from === to ? `New place in the row: tree #${pos}` : `Tree #${pos} in row ${to}`}</span>`;
+      cw.classList.add("show");
+      $("omcOk").onclick = async () => {
+        cw.classList.remove("show");
+        await save(); render();
+        if(typeof window.__ftOrchMoved === "function") window.__ftOrchMoved(t);
+        if(typeof showUndoToast === "function") showUndoToast(`✅ Moved ${full(t)} (${from} → ${to})`, null, "OK");
+      };
+      $("omcUndo").onclick = () => {
+        cw.classList.remove("show");
+        trees = before; t.zone = +from[0]; t.row = from.slice(1); render();
+      };
     };
     g.addEventListener("pointerdown", e => {
       if(e.button > 0) return;
@@ -15867,7 +16009,9 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
       }).join("")}</div></div>`).join("") : `<div class="orch-row-empty">No trees in Zone ${openZ} yet.</div>`) + `</div>`;
     })() : "");
     sc.querySelectorAll(".o-tree").forEach(g => g.addEventListener("click", () => { if(dragJustEnded) return; openEdit(g.dataset.id); }));
-    const canDrag = !ro() && typeof GLOBAL_UNLOCK !== "undefined" && GLOBAL_UNLOCK;
+    const canDrag = !ro() && (moveMode || (typeof GLOBAL_UNLOCK !== "undefined" && GLOBAL_UNLOCK));
+    const mb = $("orchMoveBtn"); if(mb){ mb.hidden = ro(); mb.classList.toggle("on", moveMode); mb.textContent = moveMode ? "✅ Done moving" : "✋ Move trees"; }
+    $("orchMoveHint").textContent = moveMode ? "✋ Press a tree and drag it to its new spot — with your finger on the phone, or the mouse on the computer. A pink line shows where it will go. Let go to drop it, then tap ✅ Done moving." : "✋ Editing unlocked — press and drag a tree to move it. Lock it again in Settings → Editing lock when you're done.";
     const svg = sc.querySelector("svg"); svg.classList.toggle("can-drag", canDrag);
     if(canDrag) sc.querySelectorAll(".o-tree").forEach(g => wireDrag(svg, g));
     $("orchMoveHint").hidden = !canDrag || ro();
@@ -15888,7 +16032,7 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
     };
     requestAnimationFrame(() => { toSouth(); setTimeout(toSouth, 60); });
   };
-  const close = () => $("orchModal").classList.remove("show");
+  const close = () => { $("orchModal").classList.remove("show"); moveMode = false; };
 
   /* ---------- tree editor (Save window) ---------- */
   const ftCardFor = t => {
@@ -16050,6 +16194,7 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
   $("orchEditClose").addEventListener("click", closeEdit);
   $("orchEdit").addEventListener("click", e => { if(e.target === $("orchEdit")) closeEdit(); });
   $("orchFit").addEventListener("click", () => { fit = !fit; render(); });
+  $("orchMoveBtn").addEventListener("click", () => { moveMode = !moveMode; render(); });
 
   // Keep the 🔒 marks right when the header padlock is used.
   const ug = $("globalUnlockToggle"); if(ug) ug.addEventListener("click", () => setTimeout(() => { if($("orchModal").classList.contains("show")) render(); }, 0));
@@ -21930,6 +22075,8 @@ function urOpen(id){
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
   let selDate = editing ? urISO(urParse(editing.date)) : urISO(tomorrow);
+  // More than one day can be picked: each picked day gets its own reminder.
+  let selDates = [selDate];
   let slug = editing ? (editing.slug || "") : "";
   // Crop list: every crop in this season's almanac, A–Z.
   const crops = [];
@@ -21945,8 +22092,10 @@ function urOpen(id){
     <div class="ur-l">What to do</div>
     <textarea class="ur-in ur-text" id="urText" rows="2" placeholder="e.g. Re-sow — poor germination"${locked ? " disabled" : ""}>${editing ? fertEsc(editing.text) : "Start (direct)"}</textarea>
     <div class="ur-l">Pick a day · Biodynamic Calendar</div>
+    ${locked ? "" : `<div class="ur-hint">Tap one or more days — tap a day again to take it off.</div>`}
     <div class="ur-strip" id="urStrip"></div>
-    <input type="date" class="ur-in" id="urDate" value="${selDate}" style="margin-top:4px"${locked ? " disabled" : ""}>
+    <input type="date" class="ur-in" id="urDate" value="${selDate}" style="margin-top:4px" title="Pick a date to add it"${locked ? " disabled" : ""}>
+    <div class="ur-picked" id="urPicked"></div>
     <div class="ur-tip" id="urTip" hidden></div>
     <div class="ur-btns">
       ${editing && !locked ? `<button type="button" class="ur-del" id="urDel">Delete</button>` : ""}
@@ -21969,12 +22118,24 @@ function urOpen(id){
       const tm = e && e.time && !/all day/i.test(e.time) ? e.time : "";
       const isBest = !!best && types.includes(best);
       if(isBest) bestDays.push(`${MONTHS[m - 1]} ${dd}${tm ? ` (${tm})` : ""}`);
-      html += `<div class="ur-day${urISO(d) === selDate ? " sel" : ""}${isBest ? " best" : ""}" data-iso="${urISO(d)}" style="background:${bg}">
+      html += `<div class="ur-day${selDates.includes(urISO(d)) ? " sel" : ""}${isBest ? " best" : ""}" data-iso="${urISO(d)}" style="background:${bg}">
         <small>${i === 0 ? "Today" : i === 1 ? "Tomorrow" : DOW[d.getDay()]}</small><b>${dd}</b>
         <i style="color:${show ? UR_DAY_INK[show] : "#7a6a65"}">${types.length ? types.map(bioSym).join("") + " " + urTypeLabel(types[0]) + (types.length > 1 ? "+" : "") : "—"}</i>${tm ? `<small>${tm}</small>` : ""}</div>`;
     }
     $("#urStrip").innerHTML = html;
-    if(!locked) $("#urStrip").querySelectorAll(".ur-day").forEach(el => el.addEventListener("click", () => { selDate = el.dataset.iso; $("#urDate").value = selDate; draw(); }));
+    if(!locked) $("#urStrip").querySelectorAll(".ur-day").forEach(el => el.addEventListener("click", () => {
+      const iso = el.dataset.iso, k = selDates.indexOf(iso);
+      if(k >= 0){ if(selDates.length > 1){ selDates.splice(k, 1); if(selDate === iso) selDate = selDates[selDates.length - 1]; } }
+      else { selDates.push(iso); selDate = iso; }
+      $("#urDate").value = selDate; draw();
+    }));
+    selDates.sort();
+    const pk = $("#urPicked");
+    pk.innerHTML = selDates.length > 1 ? `<span class="ur-pk-k">${selDates.length} days:</span>` + selDates.map(iso => { const x = urParse(iso); return `<span class="ur-chip" data-iso="${iso}" role="button" tabindex="0" title="Tap to take this day off">${DOW[x.getDay()]} ${MONTHS[x.getMonth()]} ${x.getDate()}${locked ? "" : " <span>✕</span>"}</span>`; }).join("") : "";
+    if(!locked) pk.querySelectorAll(".ur-chip").forEach(c => c.addEventListener("click", () => {
+      const k = selDates.indexOf(c.dataset.iso); if(k < 0 || selDates.length < 2) return;
+      selDates.splice(k, 1); if(selDate === c.dataset.iso) selDate = selDates[selDates.length - 1]; $("#urDate").value = selDate; draw();
+    }));
     const sd = urParse(selDate), st = getDayBioTypes(sd.getFullYear(), sd.getMonth() + 1, sd.getDate());
     const selTxt = `${MONTHS[sd.getMonth()]} ${sd.getDate()} is ${st.length ? st.map(t => bioSym(t) + " " + urTypeLabel(t)).join(" / ") + " day" : "not on the Biodynamic Calendar"}`;
     const tip = $("#urTip");
@@ -21995,15 +22156,21 @@ function urOpen(id){
   $("#urCancel").addEventListener("click", close);
   if(!locked){
     $("#urCrop").addEventListener("change", e => { slug = e.target.value; draw(); });
-    $("#urDate").addEventListener("change", e => { if(e.target.value){ selDate = e.target.value; draw.scrolled = false; draw(); } });
+    $("#urDate").addEventListener("change", e => { if(e.target.value){ selDate = e.target.value; if(!selDates.includes(selDate)) selDates.push(selDate); draw.scrolled = false; draw(); } });
     $("#urSave").addEventListener("click", async () => {
       const text = $("#urText").value.trim();
       if(!text){ $("#urText").focus(); $("#urText").style.borderColor = "#C0392B"; return; }
-      if(editing){ editing.text = text; editing.slug = slug; editing.date = selDate; }
-      else USER_REMINDERS.push({ id: "r" + Date.now().toString(36), date: selDate, slug, text, at: Date.now() });
+      const days = [...new Set(selDates)].sort();
+      if(!days.length) return;
+      // Editing keeps this reminder on its own day (or the first picked day); every other picked day gets a copy.
+      const keep = editing && days.includes(urISO(urParse(editing.date))) ? urISO(urParse(editing.date)) : days[0];
+      const extra = editing ? days.filter(x => x !== keep) : days;
+      if(editing){ editing.text = text; editing.slug = slug; editing.date = keep; }
+      const stamp = Date.now();
+      extra.forEach((iso, i) => USER_REMINDERS.push({ id: "r" + stamp.toString(36) + (i ? "-" + i : ""), date: iso, slug, text, at: stamp }));
       await urStore(); close(); urRefresh();
-      const d = urParse(selDate);
-      try{ showUndoToast(`📌 Reminder saved for ${MONTHS[d.getMonth()]} ${d.getDate()}`, null, "OK"); }catch(e){}
+      const lbl = days.map(iso => { const d = urParse(iso); return `${MONTHS[d.getMonth()]} ${d.getDate()}`; });
+      try{ showUndoToast(`📌 Reminder saved for ${lbl.length > 3 ? lbl.slice(0, 3).join(", ") + ` + ${lbl.length - 3} more` : lbl.join(", ")}`, null, "OK"); }catch(e){}
     });
     if(editing) $("#urDel").addEventListener("click", async () => {
       const idx = USER_REMINDERS.indexOf(editing); if(idx < 0) return;
@@ -24007,9 +24174,14 @@ async function loadGardenName(){
 
 /* ===== Settings ▸ How to use this app — short guide. UPDATE "HOWTO" WITH EVERY APP CHANGE (new version + What's new). ===== */
 const HOWTO = {
-  ver: "2026.12.21-327",
+  ver: "2026.12.23-332",
   news: [
-    "Sprouted: the Date and Temperature boxes now sit side by side on one row, both the same size",
+    "Orchard Layout: after you drop a tree, a window asks ✅ Confirm or ↩️ Undo — the move is saved only when you Confirm",
+    "Orchard Layout: tap ✋ Move trees, then press a tree and drag it to a new spot — finger on the phone, mouse on the computer. A pink line shows where it lands; Undo if needed; tap ✅ Done moving when finished",
+    "Harvest Year in Review button: the Saved ribbon now sits in the middle of the button, with a big gold $ coin that's easy to see",
+    "⛔ Do not plant again: tap a variety → ⛔ Do not plant again, and write 📝 why in the note. The variety gets an orange outline and a ⛔ No again tag — tap the tag to read or change the note, or to take the mark off",
+    "📌 Reminders: pick more than one day — tap each day you want (a ✓ shows on it), tap again to take it off; every picked day gets its own reminder",
+        "Sprouted: the Date and Temperature boxes now sit side by side on one row, both the same size",
     "Home \"Coming up\": a task or 📌 reminder now gets its 🌱 Done right after you log the sowing (it used to wait for the app to reload)",
     "Words are never cut in half anymore: crop names, variety tiles and buttons wrap between whole words, and a long word shrinks a little to fit",
     "Cold Night Log: when editing a night, Save changes and Cancel now sit side by side under Get low from weather (Cancel was cut off)",
@@ -24050,6 +24222,9 @@ const HOWTO = {
       "The colored buttons open the logs: Daily Journal, Rain, Germination, Fertilizer, Pest Control, Seeds to Reorder and more." ]},
     { tab:"vegetables", t:"Vegetables · Herbs · Flowers · Cover Crops", s:"Your crop cards and dates", tips:[
       "Tap a crop card to open it and log the day you <b>seeded</b> and <b>transplanted</b>.",
+      "Fruit Trees ▸ Orchard Layout: tap <b>✋ Move trees</b>, then drag any tree (finger or mouse) to its new row or zone, and tap <b>✅ Confirm</b> (or <b>↩️ Undo</b>) in the window that pops up. Tap <b>✅ Done moving</b> when finished.",
+      "Tap a variety for its menu: ✏️ Edit, ⭐ Score, ⛔ Do not plant again (with a 📝 note on why), Cancel.",
+      "📌 New reminder: tap one or more days on the Biodynamic strip (or add more with the date box), then Save — each day gets its own reminder.",
       "When seedlings come up, fill in the <b>Sprouted</b> row: the Date and Temperature boxes sit side by side — the days to germinate are counted for you.",
       "Empty boxes show a light hint of what to type; date boxes say <b>Date</b> until you pick one.",
       "Sweet potatoes and onion slips: tap <b>🍠 Plant sweet potato slips</b> or <b>🧅 Plant onion slips</b> to log a planting — date, variety and seed company only.",
