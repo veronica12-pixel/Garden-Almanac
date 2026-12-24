@@ -4273,6 +4273,31 @@
   body.night-mode .ft-prof{ background:#2E2A24; border-color:#5A4A33; } body.night-mode .ft-prof-row{ border-color:#5A4A33; }
   body.night-mode .ft-prof-t, body.night-mode .ft-prof-row span{ color:#E3C9A0; }
   /* Fruit Trees: climate needs */
+  /* 🌡️ USDA zone: Settings badge, tree tags, zone + chill card */
+  .gn-zone{ margin:8px 0 2px; font-family:'Inter',sans-serif; }
+  .gn-zone .gz-k{ font-size:13.5px; color:var(--ink-soft); }
+  .gz-badge{ display:flex; align-items:center; gap:10px; background:linear-gradient(180deg,#F1F9EE 0%,#E1F1DC 100%); border:1px solid #A9D29C; border-radius:14px; padding:8px 12px; }
+  .gz-z{ flex:none; min-width:46px; height:46px; padding:0 6px; border-radius:12px; background:linear-gradient(180deg,#5FAE5F,#3F8A47); color:#fff; font:800 20px/46px 'Inter',sans-serif; text-align:center; box-shadow:0 2px 0 #2F6E37, inset 0 1px 0 rgba(255,255,255,.35); }
+  .gz-t{ display:flex; flex-direction:column; min-width:0; }
+  .gz-t b{ font-size:16px; color:#24583A; }
+  .gz-t small{ font-size:13px; color:#3E6B4A; line-height:1.35; }
+  .gz-src{ font-size:12px; color:var(--ink-soft); margin:6px 2px 0; line-height:1.4; }
+  .gz-put{ display:block; width:100%; margin-top:8px; padding:9px 12px; border-radius:12px; background:#F3ECF8; border:1px solid #D9C8E6; color:#5B3F7A; font:600 14px 'Inter',sans-serif; text-align:left; cursor:pointer; }
+  .ft-ztag{ flex:none; margin-left:auto; font:700 11px 'Inter',sans-serif; border-radius:999px; padding:3px 8px; white-space:nowrap; border:1px solid; }
+  .ft-ztag + .ft-gcount{ margin-left:0; }
+  .ft-ztag.ok{ background:#E6F4E1; color:#2E6B3A; border-color:#A9D29C; }
+  .ft-ztag.warn{ background:#FFF1D9; color:#8A5A12; border-color:#EBC27A; }
+  .ft-ztag.bad{ background:#FBE3E1; color:#A93226; border-color:#E7A9A2; }
+  .ft-clim-zone b.ok{ color:#2E6B3A; } .ft-clim-zone b.warn{ color:#8A5A12; } .ft-clim-zone b.bad{ color:#A93226; }
+  .ft-clim-chill b.ok{ color:#2E6B3A; } .ft-clim-chill b.warn{ color:#8A5A12; }
+  .ft-zonecard{ display:flex; align-items:center; gap:10px; background:linear-gradient(180deg,#F3F8FC 0%,#E6F0F8 100%); border:1px solid #C9DCEB; border-radius:14px; padding:8px 12px; margin:0 0 10px; font-family:'Inter',sans-serif; }
+  .ft-zonecard[hidden]{ display:none; }
+  .ft-zonecard .gz-z{ min-width:42px; height:42px; line-height:42px; font-size:18px; }
+  .ft-zonecard .zc-t{ flex:1; min-width:0; font-size:13px; color:#2F4A63; line-height:1.4; }
+  .ft-zonecard .zc-t b{ font-size:15px; color:#24405C; }
+  .ft-zonecard .zc-ch{ display:block; margin-top:2px; }
+  body.night-mode .ft-zonecard{ background:#2A3440 !important; border-color:#44566A !important; }
+  body.night-mode .ft-zonecard .zc-t, body.night-mode .ft-zonecard .zc-t b{ color:#DCE7F2 !important; }
   .ft-clim{ background:#F3F8FC; border:1px solid #C9DCEB; border-radius:12px; padding:9px 11px; margin:10px 0 8px; font-family:'Inter',sans-serif; }
   .ft-clim-t{ font-weight:700; font-size:13.5px; color:#2F5E8A; margin-bottom:4px; }
   .ft-clim.has-critter{ position:relative; }
@@ -4361,6 +4386,12 @@
   #omcUndo:active, #omcOk:active{ transform:translateY(2px); box-shadow:none; }
   /* ✋ Move trees: drag with a finger (phone) or the mouse (computer) */
   #orchMoveBtn{ background:linear-gradient(180deg,#FFF0E3 0%,#FCDAC0 100%) !important; color:#A4572A !important; border-color:#F0BF98 !important; font-weight:700 !important; }
+  /* Same ✋ Move trees button, kept at the bottom left of the map while you scroll */
+  .orch-move-fab-wrap{ position:sticky; bottom:10px; z-index:6; height:0; overflow:visible; pointer-events:none; }
+  .orch-move-fab{ pointer-events:auto; position:absolute; left:6px; bottom:6px; padding:9px 14px !important; min-height:44px; border-radius:14px !important; font:700 14.5px 'Inter',sans-serif !important; cursor:pointer;
+    background:linear-gradient(180deg,#FFF0E3 0%,#FCDAC0 100%) !important; color:#A4572A !important; border:1px solid #F0BF98 !important; box-shadow:0 3px 0 #E8B48C, 0 6px 14px rgba(0,0,0,.18) !important; }
+  .orch-move-fab.on{ background:linear-gradient(180deg,#EEF8EC 0%,#CFEBD6 100%) !important; color:#24583A !important; border-color:#9FCDA9 !important; box-shadow:0 3px 0 #94C49F, 0 6px 14px rgba(0,0,0,.18) !important; }
+  .orch-move-fab[hidden]{ display:none; }
   #orchMoveBtn.on{ background:linear-gradient(180deg,#EEF8EC 0%,#CFEBD6 100%) !important; color:#24583A !important; border-color:#9FCDA9 !important; box-shadow:inset 0 0 0 2px #7FBF8C; }
   .orch-svg.can-drag .o-tree{ animation:orchWiggle 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 60%; }
   .orch-svg.can-drag .o-tree.dragging{ animation:none; }
@@ -5438,6 +5469,7 @@ body.read-only-mode .page-lock{ display:none !important; }
         <button type="button" class="modal-close" id="ftAddBtn">🌳 Add tree</button>
         <button type="button" class="modal-close" id="ftCancelBtn" style="display:none; background:var(--card); color:var(--ink-soft); border:1px solid var(--line); margin-top:8px;">Cancel edit</button>
       </div>
+      <div class="ft-zonecard" id="ftZoneCard" hidden></div>
       <div id="ftList" class="ft-list"></div>
     </section>
     <section class="tab-panel" id="tab-beds">
@@ -5956,6 +5988,7 @@ body.read-only-mode .page-lock{ display:none !important; }
     </div>
     <div class="orch-movehint" id="orchMoveHint" hidden>✋ Editing unlocked — press and drag a tree to move it. Lock it again in Settings → Editing lock when you're done.</div>
     <div class="orch-scroll" id="orchScroll"></div>
+    <div class="orch-move-fab-wrap"><button type="button" class="orch-move-fab" id="orchMoveFab">✋ Move trees</button></div>
     <div class="orch-legend" id="orchLegend" hidden></div>
     <div class="orch-list" id="orchList"></div>
     <button type="button" class="modal-close orch-done" id="orchDone" aria-label="Close" title="Close"><span class="rain-chevron orch-done-car">▾</span></button>
@@ -8292,6 +8325,79 @@ async function lookupGardenZip(zip){
 async function saveGardenLoc(v){
   applyGardenLoc(v);
   try{ await window.storage.set("gardenLocation", JSON.stringify(GARDEN_LOC), false); }catch(e){}
+}
+/* ---------- USDA plant hardiness zone (from the garden's ZIP code) ----------
+   Looked up from phzmapi.org (USDA 2023 map data by ZIP, from Oregon State's
+   PRISM group). If that can't be reached, it's estimated from 30 years of
+   weather history (average coldest night of the year, the same idea the
+   USDA map uses). Saved on the garden location as {zone, zoneZip, zoneSrc}.
+   Odessa 33556 = Zone 9b on the 2023 map (checked Dec 24, 2026). */
+const ZONE_KNOWN = { "33556":"9b" };
+// Each zone covers 10°F of "coldest night of the year"; a and b halves are 5°F each.
+function zoneRange(z){
+  const m = /^(\d{1,2})([ab])$/i.exec(String(z || "").trim()); if(!m) return null;
+  const lo = -60 + (+m[1] - 1) * 10 + (m[2].toLowerCase() === "b" ? 5 : 0);
+  return [lo, lo + 5];
+}
+function zoneFromLow(f){
+  const n = Math.floor((f + 60) / 10) + 1, half = ((f + 60) % 10 + 10) % 10 >= 5 ? "b" : "a";
+  return Math.max(1, Math.min(13, n)) + half;
+}
+async function lookupGardenZone(zip, lat, lon){
+  if(ZONE_KNOWN[zip]) return { zone: ZONE_KNOWN[zip], zoneSrc:"usda" };
+  try{
+    const r = await fetch(`https://phzmapi.org/${encodeURIComponent(zip)}.json`);
+    if(r.ok){ const j = await r.json(); if(j && zoneRange(j.zone)) return { zone: String(j.zone).toLowerCase(), zoneSrc:"usda" }; }
+  }catch(e){}
+  // Estimate: average of each year's coldest night, 1991–2020.
+  const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=1991-01-01&end_date=2020-12-31&daily=temperature_2m_min&temperature_unit=fahrenheit&timezone=auto`;
+  const j = await (await fetch(url)).json();
+  const t = j && j.daily && j.daily.time, v = j && j.daily && j.daily.temperature_2m_min;
+  if(!t || !v) throw new Error("no data");
+  const yr = {}; t.forEach((d, i) => { const y = d.slice(0, 4); if(v[i] != null) yr[y] = Math.min(yr[y] ?? 999, v[i]); });
+  const lows = Object.values(yr); if(!lows.length) throw new Error("no data");
+  return { zone: zoneFromLow(lows.reduce((a, b) => a + b, 0) / lows.length), zoneSrc:"estimate" };
+}
+function gardenZone(){ return (GARDEN_LOC.zoneZip === GARDEN_LOC.zip && GARDEN_LOC.zone) || ZONE_KNOWN[GARDEN_LOC.zip] || null; }
+function zoneLine(z){ const r = zoneRange(z); return r ? `coldest winter nights about ${r[0]}–${r[1]}°F` : ""; }
+// Fill in the zone for a saved location that doesn't have one yet (quietly, in the background).
+const GARDEN_ZONE_READY = GARDEN_LOC_READY.then(async () => {
+  if(GARDEN_LOC.zone && GARDEN_LOC.zoneZip === GARDEN_LOC.zip) return;
+  try{
+    const z = await lookupGardenZone(GARDEN_LOC.zip, GARDEN_LOC.lat, GARDEN_LOC.lon);
+    await saveGardenLoc(Object.assign({}, GARDEN_LOC, z, { zoneZip: GARDEN_LOC.zip }));
+    document.dispatchEvent(new CustomEvent("garden-zone"));
+  }catch(e){}
+});
+
+/* ---------- Chill hours this winter ----------
+   Hours between 32°F and 45°F since Nov 1 (the usual Florida count for
+   peaches, plums, blueberries, apples…), from Open-Meteo hourly weather for
+   the garden. From March through October it shows last winter's total
+   (Nov 1 – end of February). Cached on this device for 3 hours. */
+let CHILL_CACHE = null;
+function chillSeason(now){
+  const d = now || new Date(), y = d.getFullYear(), m = d.getMonth();
+  if(m >= 10) return { from:`${y}-11-01`, to:null, label:`since Nov 1`, done:false };
+  if(m <= 1) return { from:`${y - 1}-11-01`, to:null, label:`since Nov 1`, done:false };
+  return { from:`${y - 1}-11-01`, to:`${y}-02-${(y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28}`, label:`last winter (Nov – Feb)`, done:true };
+}
+async function getChillHours(){
+  const ss = chillSeason(), key = `chillHours:${GARDEN_LOC.zip}:${ss.from}`;
+  if(CHILL_CACHE && CHILL_CACHE.key === key && Date.now() - CHILL_CACHE.at < 3 * 3600e3) return CHILL_CACHE;
+  try{ const c = JSON.parse(localStorage.getItem(key) || "null"); if(c && (ss.done || Date.now() - c.at < 3 * 3600e3)){ CHILL_CACHE = c; return c; } }catch(e){}
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const hrs = new Map();
+  const add = j => { const h = j && j.hourly; if(!h) return; h.time.forEach((t, i) => { if(h.temperature_2m[i] != null) hrs.set(t, h.temperature_2m[i]); }); };
+  const q = `latitude=${GARDEN_LOC.lat}&longitude=${GARDEN_LOC.lon}&hourly=temperature_2m&temperature_unit=fahrenheit&timezone=${wxTZ()}`;
+  const now = new Date(), archEnd = ss.to || iso(new Date(now.getTime() - 6 * 864e5));
+  if(archEnd >= ss.from) add(await (await fetch(`https://archive-api.open-meteo.com/v1/archive?${q}&start_date=${ss.from}&end_date=${archEnd}`)).json());
+  if(!ss.to) add(await (await fetch(`https://api.open-meteo.com/v1/forecast?${q}&past_days=7&forecast_days=1`)).json());
+  const nowKey = iso(now) + "T" + String(now.getHours()).padStart(2, "0") + ":00";
+  let n = 0; hrs.forEach((v, t) => { if(t >= ss.from && t <= nowKey && (!ss.to || t.slice(0, 10) <= ss.to) && v > 32 && v <= 45) n++; });
+  const c = { key, at: Date.now(), hours: n, label: ss.label, done: ss.done };
+  CHILL_CACHE = c; try{ localStorage.setItem(key, JSON.stringify(c)); }catch(e){}
+  return c;
 }
 const COLD_DEFAULT_THRESHOLD = 40;
 let coldThreshold = COLD_DEFAULT_THRESHOLD;
@@ -15201,14 +15307,70 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
       <div class="ft-prof-src">${(p.src || []).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${fertEsc(n)}</a>`).join(" · ")}</div></details>`;
   };
   const climateFor = n => { const t = String(n).toLowerCase(); const hit = FT_CLIMATE.find(([ks]) => ks.some(k => t.includes(k))); return hit ? hit[1] : null; };
+  // Zone check: about where cold starts hurting the tree (°F, established trees;
+  // young trees are more tender) and the winter chill it needs (hours 32–45°F).
+  // Same UF/IFAS & extension sources as the climate table above.
+  const FT_ZONE = [
+    [["mango"], { hurt:30 }], [["avocado"], { hurt:28 }], [["banana","plantain"], { hurt:32, regrow:true }],
+    [["fig"], { hurt:20, chill:[100, 300] }], [["mulberr"], { hurt:10 }], [["loquat"], { hurt:12 }],
+    [["lime"], { hurt:31 }], [["meyer"], { hurt:23 }], [["lemon"], { hurt:29 }],
+    [["kumquat"], { hurt:18 }], [["calamondin","calamodin","satsuma","mandarin","tangerine"], { hurt:21 }],
+    [["orange","grapefruit","pomelo","citrus"], { hurt:25 }],
+    [["peach","nectarine"], { hurt:10, chill:[150, 400] }], [["plum"], { hurt:10, chill:[150, 400] }],
+    [["papaya"], { hurt:32 }], [["guava"], { hurt:28 }], [["starfruit","carambola"], { hurt:28 }],
+    [["passion","passiflora","maracuja","lilikoi"], { hurt:29, regrow:true }],
+    [["lychee","litchi"], { hurt:28 }], [["longan"], { hurt:28 }],
+    [["persimmon"], { hurt:0, chill:[100, 400] }], [["pomegranate"], { hurt:12, chill:[100, 200] }],
+    [["jaboticaba"], { hurt:27 }], [["blueberr"], { hurt:10, chill:[150, 600] }], [["olive"], { hurt:22, chill:[200, 400] }],
+    [["atemoya"], { hurt:27 }], [["sugar apple","sugarapple","custard apple","cherimoya","soursop"], { hurt:31 }],
+    [["apple"], { hurt:0, chill:[250, 400] }], [["pear"], { hurt:0, chill:[350, 500] }],
+    [["sapodilla"], { hurt:28 }], [["june plum","juneplum","ambarella"], { hurt:30 }], [["dragon","pitaya","pitahaya"], { hurt:32 }],
+    [["jujube"], { hurt:-10, chill:[100, 300] }], [["barbados cherry","acerola"], { hurt:28 }], [["surinam cherry","pitanga"], { hurt:26 }],
+    [["macadamia"], { hurt:26 }], [["mamey"], { hurt:30 }], [["jackfruit"], { hurt:32 }], [["miracle"], { hurt:32 }],
+    [["coconut"], { hurt:32 }], [["pineapple"], { hurt:30 }], [["grumichama"], { hurt:27 }]
+  ];
+  const zoneInfoFor = n => { const t = String(n).toLowerCase(); const hit = FT_ZONE.find(([ks]) => ks.some(k => t.includes(k))); return hit ? hit[1] : null; };
+  // ✅ fine all winter · ⚠️ cover on the coldest nights · ❌ too cold for this zone
+  const zoneCheck = (name, variety) => {
+    const z = typeof gardenZone === "function" ? gardenZone() : null, r = z && zoneRange(z);
+    const c = zoneInfoFor(`${variety || ""} ${name}`) || zoneInfoFor(name);
+    if(!r || !c) return null;
+    const Z = z.toUpperCase();
+    if(c.hurt <= r[0]) return { cls:"ok", tag:`✅ Good for ${Z}`, text:`Handles your coldest nights (about ${r[0]}–${r[1]}°F)${c.hurt <= r[0] - 10 ? " with room to spare" : ""}.` };
+    if(c.hurt <= r[1] + 4) return { cls:"warn", tag:`⚠️ Cover below ${c.hurt + 2}°F`, text:`Starts getting hurt near ${c.hurt}°F, and Zone ${Z} winters can dip to ${r[0]}–${r[1]}°F — cover it (young trees most of all) when a night is forecast below ${c.hurt + 2}°F.${c.regrow ? " Usually grows back from the base if it's frozen." : ""}` };
+    return { cls:"bad", tag:`❌ Too cold for ${Z}`, text:`Gets hurt near ${c.hurt}°F, well above Zone ${Z}'s usual coldest nights (${r[0]}–${r[1]}°F) — best in a pot you can bring inside, or a greenhouse.` };
+  };
+  const zoneTagHTML = (name, variety) => { const k = zoneCheck(name, variety); return k ? `<span class="ft-ztag ${k.cls}" title="${fertEsc(k.text)}">${k.tag}</span>` : ""; };
+  // ❄️ Chill hours this winter vs. what the tree needs (filled in after the weather loads).
+  let ftChill = null, ftChillErr = false;
+  const chillRowHTML = name => {
+    const c = zoneInfoFor(name);
+    if(!c || !c.chill) return "";
+    const need = `needs about ${c.chill[0]}–${c.chill[1]}`;
+    if(!ftChill) return `<div class="ft-clim-row ft-clim-chill"><span>❄️ This winter</span><b>${ftChillErr ? "Chill hours need a connection — try again later" : "Counting chill hours…"} (${need})</b></div>`;
+    const h = ftChill.hours, ok = h >= c.chill[0];
+    return `<div class="ft-clim-row ft-clim-chill"><span>❄️ This winter</span><b class="${ok ? "ok" : "warn"}">${h} chill hours ${ftChill.label} · ${need}${ok ? " ✅ enough for low-chill types" : ftChill.done ? " — a short winter, expect a lighter bloom" : " — still counting"}</b></div>`;
+  };
+  const zoneCardRender = () => {
+    const el = $("ftZoneCard"); if(!el) return;
+    const z = typeof gardenZone === "function" ? gardenZone() : null;
+    if(!z){ el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = `<span class="gz-z">${fertEsc(z.toUpperCase())}</span><span class="zc-t"><b>USDA Zone ${fertEsc(z.toUpperCase())}</b> · ${zoneLine(z)}<span class="zc-ch">❄️ ${ftChill ? `<b>${ftChill.hours}</b> chill hours ${ftChill.label} (hours 32–45°F)` : ftChillErr ? "Chill hours show when the weather can be reached." : "Counting chill hours this winter…"}</span></span>`;
+  };
+  const loadChill = async () => {
+    try{ await (typeof GARDEN_ZONE_READY !== "undefined" ? GARDEN_ZONE_READY : null); ftChill = await getChillHours(); ftChillErr = false; }catch(e){ ftChillErr = !ftChill; }
+    zoneCardRender();
+    document.querySelectorAll("#ftList .ft-clim-chill").forEach(row => { const box = row.closest(".ft-clim"); if(box && box.dataset.kind) row.outerHTML = chillRowHTML(box.dataset.kind); });
+  };
   const climateHTML = n => {
     const c = climateFor(n);
     if(!c) return "";
-    return `<div class="ft-clim"><div class="ft-clim-t">🌡️ Climate needs</div>
+    const zc = zoneCheck(n);
+    return `<div class="ft-clim" data-kind="${fertEsc(n)}"><div class="ft-clim-t">🌡️ Climate needs</div>
+      ${zc ? `<div class="ft-clim-row ft-clim-zone"><span>📍 Your Zone ${fertEsc(gardenZone().toUpperCase())}</span><b class="${zc.cls}">${zc.tag} — ${fertEsc(zc.text)}</b></div>` : ""}
       <div class="ft-clim-row"><span>❄️ Chill hours</span><b>${fertEsc(c.chill)}</b></div>
-      <div class="ft-clim-row"><span>🌸 Best for flowering</span><b>${fertEsc(c.flower)}</b></div>
-      <div class="ft-clim-row"><span>🍊 Best for fruit</span><b>${fertEsc(c.fruit)}</b></div>
-      <div class="ft-clim-row ft-clim-cold"><span>🥶 Cold damage</span><b>${fertEsc(c.cold)}</b></div>
+      ${chillRowHTML(n)}
       <div class="ft-clim-src">Approximate guide (UF/IFAS & extension fact sheets) — varies by variety, tree age and how long the cold lasts.</div></div>`;
   };
   const colorsFor = n => { const t = String(n).toLowerCase(); const hit = FT_COLORS.find(([ks]) => ks.some(k => t.includes(k))); return hit ? hit[1] : Object.keys(FT_HEX); };
@@ -15288,6 +15450,7 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
       <button type="button" class="ft-head${open ? " open" : ""}" aria-expanded="${open}">
         <span class="ft-ic" aria-hidden="true">${treeIcon(t)}</span>
         <span class="ft-name">${fertEsc(title)}${inMulti ? "" : t.died ? `<small>🪦 died ${fmt(t.died, true)}${t.where ? ` · was in ${fertEsc(t.where)}` : ""}</small>` : inGroup && t.where ? `<small>📍 ${fertEsc(t.where)}</small>` : ""}</span>
+        ${!inGroup && !t.died ? zoneTagHTML(t.name, t.variety) : ""}
       </button>
       <div class="ft-body"${open ? "" : " hidden"}>${open ? (t.__solo = !inGroup, bodyHTML(t)) : ""}</div>
     </div>`;
@@ -15337,6 +15500,8 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
           <span class="ft-ic" aria-hidden="true">🪦</span><span class="ft-name">Trees that died</span>
           <span class="ft-gcount">${dead.length}</span></button>
         <div class="ft-gbody"${deadOpen ? "" : " hidden"}>${deadOpen ? dead.slice().sort((a, b) => String(b.died).localeCompare(String(a.died))).map(t => cardHTML(t, true)).join("") : ""}</div></div>` : "";
+    zoneCardRender();
+    if(!render.__chill){ render.__chill = true; loadChill(); document.addEventListener("garden-zone", () => { ftChill = null; render(); loadChill(); }); }
     el.innerHTML = `<div class="ft-count">${alive.length} ${alive.length === 1 ? "tree" : "trees"}</div>` + keys.map(k => {
       const list = groups.get(k).sort((a, b) => (a.variety || "").localeCompare(b.variety || "", undefined, { sensitivity:"base" }));
       if(list.length === 1) return cardHTML(list[0], false);
@@ -15345,6 +15510,7 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
         <button type="button" class="ft-ghead${open ? " open" : ""}" aria-expanded="${open}">
           <span class="ft-ic" aria-hidden="true">${kindIcon(nm)}</span>
           <span class="ft-name">${fertEsc(nm)}</span>
+          ${zoneTagHTML(nm)}
           <span class="ft-gcount">${list.length} ${list.length === 1 ? "tree" : "trees"}</span>
         </button>
         <div class="ft-gbody"${open ? "" : " hidden"}>${open ? climateHTML(nm) + compareHTML(list) + varCards(list) : ""}</div>
@@ -15756,19 +15922,22 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
     try{ await window.storage.set(FLIP_KEY, "1", false); for(const c of NORTH_FIRST) await window.storage.set(fixKey(c), "1", false); await window.storage.set("orchardLayoutFixes", String(FIXES.length), false); }catch(e){}
   };
   // Rows that were dictated driving north to south (no flip needed).
-  const NORTH_FIRST = ["2B", "3B", "4B"];
+  const NORTH_FIRST = ["2B", "3B", "4B", "1B"];
   const fixKey = cell => `orchardLayoutFix${cell}`;
   const reverseCell = cell => {
     const idx = []; trees.forEach((t, i) => { if(t.zone + t.row === cell) idx.push(i); });
     const rev = idx.map(i => trees[i]).reverse(); idx.forEach((i, j) => { trees[i] = rev[j]; });
   };
   // One-time per row: put north-to-south rows back the right way
-  // (2B: Kumquat Nagami north, Mango Kent south · 3B: Mango Pickering north, June plum south · 4B: Banana north, Persimmon Saijo south).
+  // (2B: Kumquat Nagami north, Mango Kent south · 3B: Mango Pickering north, June plum south · 4B: Banana north, Persimmon Saijo south
+  //  · 1B: Avocado Ooh La La north, Jaboticaba Sabará south).
   const fix2BOnce = async () => {
     for(const cell of NORTH_FIRST){
       let done = null; try{ done = await window.storage.get(fixKey(cell), false); }catch(e){}
       if(done && done.value) continue;
-      reverseCell(cell); await save();
+      // 1B (Dec 24): flip only if it's still Jaboticaba on top, so a row already moved by hand isn't undone.
+      const top = inCell(+cell[0], cell[1])[0];
+      if(cell !== "1B" || (top && kk(top.name) === kk("Jaboticaba"))){ reverseCell(cell); await save(); }
       try{ await window.storage.set(fixKey(cell), "1", false); }catch(e){}
     }
   };
@@ -16026,7 +16195,7 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
     })() : "");
     sc.querySelectorAll(".o-tree").forEach(g => g.addEventListener("click", () => { if(dragJustEnded) return; openEdit(g.dataset.id); }));
     const canDrag = !ro() && (moveMode || (typeof GLOBAL_UNLOCK !== "undefined" && GLOBAL_UNLOCK));
-    const mb = $("orchMoveBtn"); if(mb){ mb.hidden = ro(); mb.classList.toggle("on", moveMode); mb.textContent = moveMode ? "✅ Done moving" : "✋ Move trees"; }
+    [$("orchMoveBtn"), $("orchMoveFab")].forEach(mb => { if(mb){ mb.hidden = ro(); mb.classList.toggle("on", moveMode); mb.textContent = moveMode ? "✅ Done moving" : "✋ Move trees"; } });
     $("orchMoveHint").textContent = moveMode ? "✋ Press a tree and drag it to its new spot — with your finger on the phone, or the mouse on the computer. A pink line shows where it will go. Let go to drop it, then tap ✅ Done moving." : "✋ Editing unlocked — press and drag a tree to move it. Lock it again in Settings → Editing lock when you're done.";
     const svg = sc.querySelector("svg"); svg.classList.toggle("can-drag", canDrag);
     if(canDrag) sc.querySelectorAll(".o-tree").forEach(g => wireDrag(svg, g));
@@ -16211,6 +16380,7 @@ document.querySelectorAll(".tabbtn").forEach(btn => {
   $("orchEdit").addEventListener("click", e => { if(e.target === $("orchEdit")) closeEdit(); });
   $("orchFit").addEventListener("click", () => { fit = !fit; render(); });
   $("orchMoveBtn").addEventListener("click", () => { moveMode = !moveMode; render(); });
+  $("orchMoveFab").addEventListener("click", () => { moveMode = !moveMode; render(); });
 
   // Keep the 🔒 marks right when the header padlock is used.
   const ug = $("globalUnlockToggle"); if(ug) ug.addEventListener("click", () => setTimeout(() => { if($("orchModal").classList.contains("show")) render(); }, 0));
@@ -24190,8 +24360,13 @@ async function loadGardenName(){
 
 /* ===== Settings ▸ How to use this app — short guide. UPDATE "HOWTO" WITH EVERY APP CHANGE (new version + What's new). ===== */
 const HOWTO = {
-  ver: "2026.12.23-334",
+  ver: "2026.12.24-337",
   news: [
+    "Orchard Layout: a second ✋ Move trees button now stays at the bottom left of the map while you scroll — it works together with the one at the top",
+    "🌡️ USDA zone: a 9B badge under the ZIP code in Settings ▸ My garden (it looks up the zone for any ZIP you type)",
+    "Fruit Trees: every tree shows ✅ Good for 9B, ⚠️ Cover below …°F, or ❌ Too cold — and Climate needs now shows just your zone and chill hours",
+    "❄️ Chill hours: Fruit Trees counts this winter's hours between 32–45°F since Nov 1, and peaches, persimmons and other low-chill trees show if they've had enough",
+    "Orchard Layout: row 1B is now in the right order — Avocado Ooh La La at the top, then Mango Carrie, Starfruit Kari, and Jaboticaba Sabará at the bottom",
     "🔔 Settings ▸ Reminder sound: a switch to turn the jingle on the reminder pop-ups on or off (set on each device)",
     "🍅 Black Strawberry tomato picture fixed: now a small round cocktail tomato with purple-black shoulders over red-pink, marbled green and gold (per Baker Creek)",
     "Orchard Layout: after you drop a tree, a window asks ✅ Confirm or ↩️ Undo — the move is saved only when you Confirm",
@@ -24240,8 +24415,9 @@ const HOWTO = {
       "The colored buttons open the logs: Daily Journal, Rain, Germination, Fertilizer, Pest Control, Seeds to Reorder and more." ]},
     { tab:"vegetables", t:"Vegetables · Herbs · Flowers · Cover Crops", s:"Your crop cards and dates", tips:[
       "Tap a crop card to open it and log the day you <b>seeded</b> and <b>transplanted</b>.",
+      "Settings ▸ My garden: type your ZIP and the <b>USDA zone</b> badge shows up under it. Fruit Trees then tags each tree ✅ / ⚠️ / ❌ for your zone and shows ❄️ chill hours this winter.",
       "Settings ▸ <b>🔔 Reminder sound</b>: flip the switch to turn the jingle on the reminder pop-ups off or on (each device has its own setting).",
-      "Fruit Trees ▸ Orchard Layout: tap <b>✋ Move trees</b>, then drag any tree (finger or mouse) to its new row or zone, and tap <b>✅ Confirm</b> (or <b>↩️ Undo</b>) in the window that pops up. Tap <b>✅ Done moving</b> when finished.",
+      "Fruit Trees ▸ Orchard Layout: tap <b>✋ Move trees</b> (at the top, or bottom left of the map), then drag any tree (finger or mouse) to its new row or zone, and tap <b>✅ Confirm</b> (or <b>↩️ Undo</b>) in the window that pops up. Tap <b>✅ Done moving</b> when finished.",
       "Tap a variety for its menu: ✏️ Edit, ⭐ Score, ⛔ Do not plant again (with a 📝 note on why), Cancel.",
       "📌 New reminder: tap one or more days on the Biodynamic strip (or add more with the date box), then Save — each day gets its own reminder.",
       "When seedlings come up, fill in the <b>Sprouted</b> row: the Date and Temperature boxes sit side by side — the days to germinate are counted for you.",
@@ -24431,13 +24607,45 @@ function buildSettings(){
       <label>Line under the name<input type="text" id="gnSub" maxlength="40" placeholder="e.g. Zone 9B, Odessa, FL" autocomplete="off"></label>
       <label>ZIP code (for weather)<input type="text" id="gnZip" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="e.g. 33556" autocomplete="postal-code"></label>
       <div class="gn-zip-now" id="gnZipNow"></div>
+      <div class="gn-zone" id="gnZone" hidden></div>
     </div>
     <div class="gn-btns"><button type="button" class="gn-reset" id="gnReset">Use original name</button><button type="button" class="h-add-btn gn-save" id="gnSave">Save</button></div>
     <div class="backup-status" id="gnStatus"></div>`;
-  const gnZipNow = () => { const el = document.getElementById("gnZipNow"); if(el) el.textContent = `🌦️ Weather, rain and cold nights come from ${GARDEN_LOC.place} (${GARDEN_LOC.zip}).`; };
+  const gnZipNow = () => { const el = document.getElementById("gnZipNow"); if(el) el.textContent = `🌦️ Weather, rain and cold nights come from ${GARDEN_LOC.place} (${GARDEN_LOC.zip}).`; gnZoneShow(); };
+  // 🌡️ USDA zone badge: for the saved ZIP, or for a new ZIP while it's being typed.
+  let gnZoneTyped = null;
+  const gnZoneShow = () => {
+    const el = document.getElementById("gnZone"); if(!el) return;
+    const typed = gnZoneTyped, z = typed ? typed.zone : gardenZone(), src = typed ? typed.zoneSrc : GARDEN_LOC.zoneSrc;
+    if(typed && typed.busy){ el.hidden = false; el.innerHTML = `<span class="gz-k">🌡️ Looking up the USDA zone for ${fertEsc(typed.zip)}…</span>`; return; }
+    if(!z){ el.hidden = true; return; }
+    const sub = (document.getElementById("gnSub") || {}).value || "", has = new RegExp(`zone\\s*${z}\\b`, "i").test(sub);
+    el.hidden = false;
+    el.innerHTML = `<div class="gz-badge"><span class="gz-z">${fertEsc(z.toUpperCase())}</span><span class="gz-t"><b>USDA Zone ${fertEsc(z.toUpperCase())}</b><small>${zoneLine(z)}${typed ? ` · ZIP ${fertEsc(typed.zip)} — tap Save to use it` : ""}</small></span></div>`
+      + `<div class="gz-src">${src === "estimate" ? "Estimated from 30 years of local weather (the USDA lookup wasn't reachable)." : "From the USDA 2023 Plant Hardiness Zone Map."} Fruit Trees uses it to tell you which trees need cover on cold nights.</div>`
+      + (has ? "" : `<button type="button" class="gz-put" id="gnZonePut">✏️ Put “Zone ${fertEsc(z.toUpperCase())}” in the line under the name</button>`);
+    const put = document.getElementById("gnZonePut");
+    if(put) put.addEventListener("click", () => {
+      const inp = document.getElementById("gnSub"), cur = inp.value.trim(), lab = `Zone ${z.toUpperCase()}`;
+      inp.value = /zone\s*\d{1,2}[ab]?/i.test(cur) ? cur.replace(/zone\s*\d{1,2}[ab]?/i, lab) : (cur ? `${lab}, ${cur}` : `${lab}, ${(typed && typed.place) || GARDEN_LOC.place}`);
+      gnZoneShow(); document.getElementById("gnStatus").textContent = "Tap Save to keep the new line.";
+    });
+  };
   const gnFill = () => { document.getElementById("gnName").value = gardenNameNow(); document.getElementById("gnSub").value = GARDEN_SUB; document.getElementById("gnZip").value = GARDEN_LOC.zip; gnZipNow(); };
   GARDEN_LOC_READY.then(() => { const z = document.getElementById("gnZip"); if(z && document.activeElement !== z) z.value = GARDEN_LOC.zip; gnZipNow(); });
   gnFill();
+  document.addEventListener("garden-zone", gnZoneShow);
+  document.getElementById("gnSub").addEventListener("input", gnZoneShow);
+  document.getElementById("gnZip").addEventListener("input", async e => {
+    const zip = e.target.value.trim();
+    if(!/^\d{5}$/.test(zip) || zip === GARDEN_LOC.zip){ gnZoneTyped = null; gnZoneShow(); return; }
+    gnZoneTyped = { zip, busy:true }; gnZoneShow();
+    try{
+      const loc = zip === GARDEN_LOC_DEFAULT.zip ? GARDEN_LOC_DEFAULT : await lookupGardenZip(zip);
+      const z = await lookupGardenZone(zip, loc.lat, loc.lon);
+      if(document.getElementById("gnZip").value.trim() === zip){ gnZoneTyped = Object.assign({ zip, place: loc.place }, z); gnZoneShow(); }
+    }catch(err){ if(document.getElementById("gnZip").value.trim() === zip){ gnZoneTyped = null; const el = document.getElementById("gnZone"); el.hidden = false; el.innerHTML = `<span class="gz-k">🌡️ Couldn't find the zone for ${fertEsc(zip)} — check the ZIP code.</span>`; } }
+  });
   document.getElementById("gnSave").addEventListener("click", async () => {
     const name = document.getElementById("gnName").value.trim(), sub = document.getElementById("gnSub").value.trim();
     if(!name){ document.getElementById("gnName").focus(); document.getElementById("gnStatus").textContent = "Type a name for your garden."; return; }
@@ -24448,7 +24656,10 @@ function buildSettings(){
       document.getElementById("gnStatus").textContent = "Looking up that ZIP code…";
       try{
         const loc = zip === GARDEN_LOC_DEFAULT.zip ? GARDEN_LOC_DEFAULT : await lookupGardenZip(zip);
-        await saveGardenLoc(loc);
+        let zz = gnZoneTyped && gnZoneTyped.zip === zip && gnZoneTyped.zone ? { zone: gnZoneTyped.zone, zoneSrc: gnZoneTyped.zoneSrc } : null;
+        if(!zz){ try{ zz = await lookupGardenZone(zip, loc.lat, loc.lon); }catch(e){} }
+        await saveGardenLoc(Object.assign({}, loc, zz ? Object.assign(zz, { zoneZip: zip }) : {}));
+        gnZoneTyped = null; CHILL_CACHE = null; document.dispatchEvent(new CustomEvent("garden-zone"));
         zipNote = ` Weather now comes from ${GARDEN_LOC.place}.`;
         gnZipNow();
       }catch(err){ document.getElementById("gnStatus").textContent = err.message || "Couldn't look up that ZIP code."; return; }
